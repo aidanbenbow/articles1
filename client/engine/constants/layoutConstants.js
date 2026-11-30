@@ -68,7 +68,12 @@ export function getResponsiveLayout(screenWidth, screenHeight) {
         gap: mobile ? 18 : 30,
 
         
-lessonIntro: getLessonIntroLayout(compact),
+lessonIntro: {
+    ...getLessonIntroLayout(compact),
+    ...DESIGN_TOKENS.lessonIntro,
+    padding: compact ? 16 : DESIGN_TOKENS.lessonIntro.padding,
+    titleSize: compact ? 24 : DESIGN_TOKENS.lessonIntro.titleSize
+},
 lessonHeader: getLessonHeaderLayout(compact, mobile),
 button:{
 height: compact ? 32 : 40,

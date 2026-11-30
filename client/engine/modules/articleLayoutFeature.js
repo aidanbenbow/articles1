@@ -248,7 +248,7 @@ return lines * 20 + 20
 
 async ensureLessonAnalyticsLoaded(articleNodes) {
     const userId =
-        this.engine.context.app?.getState()?.user?.userId
+        this.engine.context.app?.getState()?.user?.id
 
     if (!userId) return
 
@@ -283,7 +283,7 @@ async ensureLessonAnalyticsLoaded(articleNodes) {
 
             // Check that the same learner is still signed in.
             const currentUserId =
-                this.engine.context.app?.getState()?.user?.userId
+                this.engine.context.app?.getState()?.user?.id
 
             if (currentUserId !== userId) return
 

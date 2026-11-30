@@ -155,4 +155,18 @@ categoryCardSpacingY: 12,
         weight: 600,
     },
   },
+  lessonIntro: {
+    padding: 24,
+    gap: 16,
+    radius: 16,
+    shadowBlur: 12,
+    shadowOffsetY: 3,
+    borderWidth: 1,
+
+    titleSize: 28,
+    descriptionSize: 16,
+
+    statsBackground: "#f9fafb",
+    statsRadius: 10
+},
 };

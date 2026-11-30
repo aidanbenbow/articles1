@@ -12,6 +12,8 @@ export function createQuizOptionNode({
 
     color = '#d0d0d0',
     text = '',
+    lines = [],
+    lineHeight = 20,
 
     answer = null,
 selected = false,
@@ -42,6 +44,8 @@ correct = false,
 
         color,
         text,
+        lines,
+        lineHeight,
         answer,
 selected,
 answered,

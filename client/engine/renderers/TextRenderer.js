@@ -27,7 +27,9 @@ const text =
                 : String(node.text);
 
     ctx.save();
-
+ctx.beginPath()
+ctx.rect(rect.x, rect.y, node.width, node.height)
+ctx.clip()
     ctx.fillStyle = color;
     ctx.font = font
    

@@ -48,7 +48,7 @@ export function getTextColor(context, role = "body") {
 }
 
 export function resolveNodeColor(nodeColor, context, role = "body") {
-    const colors = context?.responsive?.colors ?? {};
+    const colors = context?.responsive?.colors?? context?.metrics?.colors ?? {};
 
     if (!nodeColor) {
         return getTextColor(context, role);

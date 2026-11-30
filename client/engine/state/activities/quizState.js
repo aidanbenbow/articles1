@@ -9,7 +9,7 @@ export class QuizState extends ActivityState {
         this.answers = {}
         this.score = 0
         this.feedback = section.feedback || ''
-        
+        this.pointsPerCorrectAnswer = SCORING_CONFIG.activities.quiz.pointsPerCorrectAnswer
     }
 
     answerQuestion(questionId, selectedOptionIndex, correctAnswerIndex) {
@@ -18,16 +18,18 @@ export class QuizState extends ActivityState {
         }
 
         const isCorrect = selectedOptionIndex === correctAnswerIndex
-
+const feedback = isCorrect
+        ? this.section.correctFeedback || this.feedback
+        : this.section.incorrectFeedback || this.feedback
         this.answers[questionId] = {
             selected: selectedOptionIndex,
             correct: correctAnswerIndex,
             isCorrect,
-            feedback: this.feedback
+            feedback
         }
 
         if (isCorrect) {
-            this.score+= SCORING_CONFIG.activities.quiz.pointsPerCorrectAnswer
+            this.score+= this.pointsPerCorrectAnswer
         }
 this.completed = true
         return this.answers[questionId]
@@ -75,7 +77,7 @@ getAnswers() {
     this.answers = { ...answers }
 
     this.score = Object.values(this.answers).reduce(
-        (total, answer) => total + (answer.isCorrect ? 10 : 0),
+        (total, answer) => total + (answer.isCorrect ? this.pointsPerCorrectAnswer : 0),
         0
     )
 

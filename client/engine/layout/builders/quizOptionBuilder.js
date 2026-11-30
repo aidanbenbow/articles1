@@ -1,3 +1,4 @@
+import { calculateTextLayout } from "../engineLayout/calculateTextLayout.js"
 import { createQuizOptionNode } from "../nodeFactories/quizOptionNode.js"
 import { resolveValue } from "./resolveValue.js"
 
@@ -13,6 +14,31 @@ export function buildQuizOptionNode(config, context) {
 const optionIndex = resolveValue(config.optionIndex, context)
 const answer = activity?.getAnswer?.(section.id)
 
+const text = resolveValue(config.text, context) ?? ''
+    const padding = config.padding ?? 10
+
+    const width = config.width ?? context.contentWidth
+
+    const textLayout = calculateTextLayout(
+        {
+            ...config,
+            text,
+            padding: 0,
+            typography: config.typography ?? 'body'
+        },
+        context,
+        width - 56 - padding * 2
+    )
+
+    const minimumHeight = metrics.quiz.optionHeight
+    const height = Math.max(
+        minimumHeight,
+        textLayout.height + padding * 2
+    )
+
+const answered = Boolean(answer)
+const selected = answered && answer.selected === optionIndex
+const correct = answered && answer.correct === optionIndex
     const node = createQuizOptionNode({
         id: config.id,
         owner: config.owner ?? owner,
@@ -23,15 +49,18 @@ const answer = activity?.getAnswer?.(section.id)
         
         x: config.x ?? context.contentX,
         worldY: config.worldY ?? currentY,
-        width: config.width ?? context.contentWidth/2,
-        height: config.height ?? metrics.quiz.optionHeight,
+        width,
+        height,
 
         text: resolveValue(config.text, context),
+        lines: textLayout.lines,
+        lineHeight: textLayout.lineHeight,
+        color: resolveValue(config.color, context) ?? '#d0d0d0',
         answer: resolveValue(config.answer, context),
-answered: Boolean(answer),
-correct: answer?.correct === optionIndex,
-selected: answer?.selected === optionIndex,
-        color: resolveValue(config.color, context),
+ answered,
+    correct,
+    selected,
+    
         padding: config.padding ?? 0,
 
         kind: config.kind ?? 'quizOption',

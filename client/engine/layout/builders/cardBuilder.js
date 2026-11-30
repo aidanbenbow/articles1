@@ -41,8 +41,8 @@ const gap =
     })
    
 
-   const contentX = node.x + padding + gap
-    const contentWidth = Math.max(0,node.width - (padding * 2) - gap)
+const contentX = node.x + padding
+const contentWidth = Math.max(0, node.width - padding * 2)
     let childY = node.worldY + padding
      
     for (const childConfig of config.children ?? []) {

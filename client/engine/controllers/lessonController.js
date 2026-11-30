@@ -46,8 +46,8 @@ export class LessonController {
         return this.lessonService.getLesson()
     }
 
-    advanceLesson() {    
-    const result = this.lessonService.advanceSection()
+   async advanceLesson() {    
+    const result = await this.lessonService.advanceSection()
 
     if (!result.success) return false
 

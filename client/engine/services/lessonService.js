@@ -395,7 +395,7 @@ const quiz = this.lesson.activities[sectionId]
     this.lesson.setCurrentSection(sectionId)
     this.syncProgress()
 }
-advanceSection() {
+async advanceSection() {
     const moved =this.lesson.advanceSection()
     if (!moved)return {
         success: true,
@@ -403,7 +403,7 @@ advanceSection() {
     }
         this.syncProgress()
     if (this.lesson.completed) {
-        const results = this.finishLesson()
+        const results = await this.finishLesson()
         return {
             success: true,
             completed: true,

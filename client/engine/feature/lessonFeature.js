@@ -6,6 +6,7 @@ import { SurveyApi } from "../api/surveyApi.js"
 import { LessonService } from "../services/lessonService.js"
 import { LessonProgressStore } from "../state/lessonProgressStore.js"
 import { LessonAnalyticsService } from "../services/lessonAnalyticsService.js"
+import { LessonDataService } from "../services/lessonDataService.js"
 
 
 
@@ -32,6 +33,12 @@ get articles() {
 
         this.lessonController = new LessonController(this.lessonService, engine)
         this.handleVisibilityChange = this.handleVisibilityChange.bind(this) 
+
+        this.lessonDataService = new LessonDataService(
+            engine,
+            this.lessonProgressStore,
+            this.lessonAnalyticsService
+        )
     }
     async attach() {
    document.addEventListener('visibilitychange', this.handleVisibilityChange)
@@ -67,7 +74,7 @@ getPlayerProgress: (userId) =>
 
 getPlayerStats: (userId) =>
     this.lessonProgressStore.getPlayerStats(userId),
-
+getLessonDataService: () => this.lessonDataService,
             startLessonFromArticle: (article) => this.startLessonFromArticle(article),
             moveOrderingItem: (sectionId, itemIndex,direction) =>
     this.lessonController.moveOrderingItem(sectionId,itemIndex,direction),

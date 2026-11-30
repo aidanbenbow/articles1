@@ -13,6 +13,7 @@ export function parseArticle(article) {
     let lessonTotal = 0
     let quizTotal = 0
     let surveyTotal = 0
+    let dragDropTotal = 0
 
     let lessonBlocks = []
 
@@ -55,6 +56,7 @@ if(text === ':::dragdrop') {
     flushLesson()
  const { dragdrop, nextIndex } = parseDragDrop(lines, i)
     sections.push(dragdrop)
+    dragDropTotal++
     i = nextIndex
     continue
 }
@@ -122,7 +124,8 @@ quizTotal++
         lessonTotal,
         quizTotal,
         surveyTotal,
-        orderingTotal
+        orderingTotal,
+        dragDropTotal
     }
 }
 
@@ -250,7 +253,10 @@ function parseQuiz(lines, startIndex) {
         question: '',
         options: [],
         answer: -1,
-        feedback: ''
+        feedback: '',
+        correctFeedback: '',
+        incorrectFeedback: '',
+        
     }
 
     let i = startIndex + 1
@@ -266,11 +272,21 @@ function parseQuiz(lines, startIndex) {
             quiz.question = line
                 .substring('question:'.length)
                 .trim()
-        } else if(line.startsWith('id:')) {
-            quiz.id = line.substring(3).trim()
-        }
-        else if (line.startsWith('- ')) {
-
+        } else if (line.startsWith('id:')) {
+            quiz.id = line.substring('id:'.length).trim()
+        } else if (line.startsWith('feedback:')) {
+            quiz.feedback = line
+                .substring('feedback:'.length)
+                .trim()
+        } else if (line.startsWith('correctFeedback:')) {
+            quiz.correctFeedback = line
+                .substring('correctFeedback:'.length)
+                .trim()
+        } else if (line.startsWith('incorrectFeedback:')) {
+            quiz.incorrectFeedback = line
+                .substring('incorrectFeedback:'.length)
+                .trim()
+        } else if (line.startsWith('- ')) {
             let option = line.substring(2).trim()
 
             const correct = option.endsWith('*')
@@ -282,10 +298,6 @@ function parseQuiz(lines, startIndex) {
 
             quiz.options.push(option)
         }
-        else if (line.startsWith('feedback:')) {
-    quiz.feedback =
-        line.substring('feedback:'.length).trim()
-}
 
         i++
     }

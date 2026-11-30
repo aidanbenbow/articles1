@@ -57,7 +57,7 @@ export class articlesModule {
 
         this.currentArticles.forEach(article => this.createArticleNode(article))
         this.groupedLessons = this.dataStore.groupedLessons
-        this.currentArticles.forEach(article => this.createArticleNode(article))
+        
         this.engine.emit('articlesDataReady', { articles: this.currentArticles })
     }
 
