@@ -1,58 +1,24 @@
-import { createActivityAnalyticsNodes } from "../../helpers/ativitiesAnalyticsNode";
+
+import { sortLessonsByPathway } from "../../helpers/lessonOrder";
+import { createLessonCardLayout } from "../createLayouts/createLessonCardLayout";
 
 
 export const CATEGORY_LESSONS_LAYOUT = {
     screen: 'category',
 
     nodes: (context) => {
-        const { selectedCategory, availableLessons, appState } = context
-  const completedLessons = availableLessons.filter(       article => article.completed );
-        
-        const nextLesson = availableLessons.find(
-            article => !article.completed
-        );
+        const { selectedCategory, availableLessons } = context
+  const lessons = sortLessonsByPathway(availableLessons)
 
+  const completed = availableLessons.filter(       article => article.completed ).length;
         const total = availableLessons.length;
-        const completed = completedLessons.length;
-
-        const percentage = total > 0
+         const percentage = total > 0
             ? Math.round((completed / total) * 100)
             : 0;
-        const lessonNodes = availableLessons.flatMap(article => {
-            const analytics = article.analytics
-            const hasAnalytics = analytics?.available === true
-
-           const summaryNodes = hasAnalytics ? [
-        {
-            id: `lesson-analytics-${article.articleId}`,
-            type: 'text',
-            typography: 'caption',
-            color: 'muted',
-            value:
-                `Cohort completion: ${analytics.completionRate}% · ` +
-                `Difficulty: ${analytics.empiricalDifficulty?.label ?? 'Unknown'} · ` +
-                `Median duration: ${analytics.duration?.medianSeconds != null
-                    ? `${analytics.duration.medianSeconds}s`
-                    : 'Unknown'}`
-        },
-        ...createActivityAnalyticsNodes(article)
-    ] : []
-
-    return [
-        {
-            id: `lesson-${article.articleId}`,
-            type: 'button',
-            kind: 'lessonOption',
-            action: 'openLesson',
-            text: article.completed
-                ? `✓ ${article.title} — Review`
-                : article.title,
-            articleId: article.articleId,
-            completed: article.completed
-        },
-        ...summaryNodes
-    ]
-        })
+        const nextLesson = lessons.find(article => !article.completed);
+const lessonNodes = lessons.map(article =>
+    createLessonCardLayout(article)
+);
 
         return [
             {

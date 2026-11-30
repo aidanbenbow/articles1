@@ -21,8 +21,8 @@ const gap =
         ? metrics.categoryCardPadding
         : 0)
 
-    const x =config.x ?? metrics.padding
-    const width = config.width ?? metrics.contentWidth
+    const x = config.x ?? context.contentX ?? metrics.padding
+const width = config.width ?? context.contentWidth ?? metrics.contentWidth
 
  const node = createCardNode({
         id: config.id,
@@ -44,14 +44,13 @@ const gap =
 const contentX = node.x + padding
 const contentWidth = Math.max(0, node.width - padding * 2)
     let childY = node.worldY + padding
-     
+    
     for (const childConfig of config.children ?? []) {
         const result = compileNode(
             childConfig,
             {
                 ...context,
-                currentY: childY,
-                
+                currentY: childY, 
                 parent: node,
                 contentX,
                 contentWidth
@@ -59,8 +58,10 @@ const contentWidth = Math.max(0, node.width - padding * 2)
         )
 
         if (!result) continue
+       
 node.children.push(...result.nodes)
 childY = result.currentY
+
 
     }
      
