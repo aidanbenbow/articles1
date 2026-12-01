@@ -47,9 +47,9 @@ children: [
     id: 'paragraphs',
     type: 'collection',
     source: ({section})=>section.paragraphs??[],
-    layout:{
-        gap: ({metrics})=>metrics.dragDrop.paragraphGap,
-    },
+    // layout:{
+    //     gap: ({metrics})=>metrics.dragDrop.paragraphGap,
+    // },
     item: {
         type: 'dragDropParagraph',
         kind: 'lessonSection',
@@ -82,15 +82,9 @@ children: [
     const checked = activity?.getChecked?.()
     const feedback = activity?.getFeedback?.()
 
-    console.log('FEEDBACK BUILD:', {
-        activity,
-        checked,
-        feedback
-    })
-
     return feedback ?? ''
 },
-   // visible:({activity})=>activity?.getChecked?.()===true,
+    visible:({activity})=>activity?.getChecked?.()===true,
     height: ({metrics})=>metrics.dragDrop.feedbackHeight,
 }
 ]

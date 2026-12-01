@@ -1,4 +1,4 @@
-import { LAYOUT } from "../constants/layoutConstants.js"
+
 import { measureText } from "../helpers/textMeasure.js"
 import { parseDragDropText } from "../parsers/dragDropText.js"
 import { createDragDropGapNode } from "./nodeFactories/dragDropGapNode.js"
@@ -38,7 +38,7 @@ const children = []
     function placeItem(itemWidth) { if (cursorX > x && cursorX + itemWidth > rightEdge) { moveToNextLine() } }
 
    function addText(word) {
-        const wordWidth = measureText(word, LAYOUT.typography.body)
+        const wordWidth = measureText(word, typography)+2
          placeItem(wordWidth)
             const textNode = createTextNode({
                 id: `${id}-${section.id}-text-${children.length}`,
@@ -59,17 +59,28 @@ const children = []
             children.push(textNode)
 
             cursorX += wordWidth
+      
         }
         function addGap(gapIndex) {
 const gapPaddingX = 10
-            const currentAnswer = answers?.[gapIndex] ?? ''
-
 const correctAnswer = section.answers?.[gapIndex] ?? ''
 
-const answerWidth = measureText(correctAnswer, LAYOUT.typography.body)
+const candidates = section.wordbank ?? []
+
+const widestCandidateWidth = candidates.reduce(
+    (max, word) => Math.max(
+        max,
+        measureText(word, typography)
+    ),
+    measureText(correctAnswer, typography)
+)
 
 const actualGapWidth = Math.max(
-    48,  answerWidth + gapPaddingX*2)
+    48,
+    widestCandidateWidth + gapPaddingX * 2
+)
+            const currentAnswer = answers?.[gapIndex] ?? ''
+
             
 placeItem(actualGapWidth + horizontalGap)
             const gapNode =createDragDropGapNode({
@@ -91,7 +102,7 @@ placeItem(actualGapWidth + horizontalGap)
             })
            children.push(gapNode)
 
-            cursorX += actualGapWidth
+            cursorX += actualGapWidth+horizontalGap
         }
     for (const part of parts) {
         if (part.type === "gap") {
@@ -104,14 +115,17 @@ placeItem(actualGapWidth + horizontalGap)
         for (const word of words) {
             if (/^\s+$/.test(word)) {
                 if (cursorX > x) {
-                    const spaceWidth = measureText(
-                        " ",
-                        LAYOUT.typography.body
-                    )
+                    const spaceWidth = measureText(   " ", typography)
 
-                    if (cursorX + spaceWidth <= rightEdge) {
-                        cursorX += spaceWidth
-                    }
+                    if (cursorX > x) {
+    const spaceWidth = measureText(" ", typography);
+
+    if (cursorX + spaceWidth > rightEdge) {
+        moveToNextLine();
+    } else {
+        cursorX += spaceWidth;
+    }
+}
                 }
 
                 continue

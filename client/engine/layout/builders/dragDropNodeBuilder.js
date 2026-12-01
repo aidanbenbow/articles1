@@ -1,14 +1,22 @@
 import{createDragDropWordNode} from '../nodeFactories/dragDropWordNode.js'
-import{measureText} from '../../helpers/textMeasure.js'
+import{measureText, measureTextWithPadding} from '../../helpers/textMeasure.js'
 import{resolveValue} from '../builders/resolveValue.js'
+import { getTypography } from '../../draw/typographyHelpers.js'
 
 export function buildDragDropNode(config, context) {
 const{metrics,owner,currentY} = context
 const dragDrop = metrics.dragDrop
 const text = String(resolveValue(config.text ?? config.value, context) ?? '')
-const textWidth = measureText(text, context.typography?.body)
+ const bodyTypography = getTypography(context, 'body')
 const paddingX = dragDrop.wordPaddingX
-const width = Math.max(dragDrop.wordMinWidth, textWidth + paddingX * 2)
+const width = Math.max(
+    dragDrop.wordMinWidth,
+    measureTextWithPadding(
+        text,
+        bodyTypography,
+        paddingX
+    )
+)
 const x = resolveValue(config.x, context) ?? context.contentX
 const worldY = resolveValue(config.worldY, context) ?? currentY
 const nodeWidth = resolveValue(config.width, context) ?? width
@@ -24,6 +32,7 @@ const node = createDragDropWordNode({
     worldY: worldY,
     width: nodeWidth,
     height: nodeHeight,
+    padding: paddingX,
     color: resolveValue(config.color, context)??'#23979d',
     kind: config.kind??'lessonSection',
     sectionType: 'dragDropWord',

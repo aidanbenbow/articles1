@@ -1,28 +1,24 @@
-const measureCanvas =
-    document.createElement('canvas')
+import { getTextMeasurementContext } from "../draw/textMeasurement.js"
 
-const measureCtx =
-    measureCanvas.getContext('2d')
+export function setMeasurementFont(ctx, typography) {
+    if (!ctx) return;
 
-export function measureText(
-    text,
-    typography
-) {
-    if (!measureCtx) {
-        return 0
-    }
+    const weight = typography?.weight ?? 400;
+    const size = typography?.size ?? 14;
+    const family = typography?.family ?? 'sans-serif';
 
-    if (!typography) {
-        return 0
-    }
+    ctx.font = `${weight} ${size}px ${family}`;
+}
 
-    measureCtx.font =
-        `${typography.weight} ` +
-        `${typography.size}px ` +
-        `${typography.family}`
+export function measureText(text, typography) {
+    if (!typography) return 0
 
-    return measureCtx.measureText(
-        text ?? ''
+    const ctx = getTextMeasurementContext()
+
+    setMeasurementFont(ctx, typography)
+
+    return ctx.measureText(
+        text == null ? '' : String(text)
     ).width
 }
 

@@ -1,5 +1,14 @@
+import { setMeasurementFont } from "../helpers/textMeasure.js"
 
-export function getWrappedLines(ctx, text, maxWidth) {
+export function getWrappedLines(
+    ctx,
+    text,
+    maxWidth,
+    typography
+) {
+    if (typography) {
+        setMeasurementFont(ctx, typography)
+    }
 
     const normalizedText =
         Array.isArray(text)
@@ -12,7 +21,10 @@ export function getWrappedLines(ctx, text, maxWidth) {
         return []
     }
 
-    if (!Number.isFinite(maxWidth) || maxWidth <= 0) {
+    if (
+        !Number.isFinite(maxWidth) ||
+        maxWidth <= 0
+    ) {
         return normalizedText.split(/\n+/)
     }
 
@@ -20,18 +32,13 @@ export function getWrappedLines(ctx, text, maxWidth) {
     const lines = []
 
     for (const paragraph of paragraphs) {
-
         const words = paragraph.trim().split(/\s+/)
-
         let line = ''
 
         for (const word of words) {
-
             if (!word) continue
 
-            // Handle words wider than the available width
             if (ctx.measureText(word).width > maxWidth) {
-
                 if (line) {
                     lines.push(line)
                     line = ''
@@ -39,7 +46,7 @@ export function getWrappedLines(ctx, text, maxWidth) {
 
                 let part = ''
 
-                for (const char of word) {
+                for (const char of Array.from(word)) {
                     const test = part + char
 
                     if (

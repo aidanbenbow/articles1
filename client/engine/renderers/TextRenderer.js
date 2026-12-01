@@ -60,6 +60,7 @@ const lineHeight = isDragDropParagraphText
 
         y += lineHeight
     }
+  
 
     ctx.restore();
 }

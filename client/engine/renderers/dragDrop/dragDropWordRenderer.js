@@ -1,3 +1,4 @@
+import { getCanvasFont, getTextColor } from "../../draw/typographyHelpers.js"
 import { getScreenPosition } from "../../modules/renderUtils.js"
 
 export function renderDragDropWord(ctx, node, viewport, context) {
@@ -5,13 +6,9 @@ export function renderDragDropWord(ctx, node, viewport, context) {
     const dragState = context.dragState
     const activity = lesson?.activities?.[node.sectionId] ?? null
     const answers = activity?.getAnswers?.() ?? {}
-   
-
     const isPlaced = Object.values(answers).includes(node.text)
 
-    if (isPlaced && dragState?.wordNode !== node) {
-        return
-    }
+    if (isPlaced && dragState?.wordNode !== node) {    return }
     const rect = getScreenPosition(node, viewport)
     let { x, y } = rect
 
@@ -19,7 +16,7 @@ export function renderDragDropWord(ctx, node, viewport, context) {
         x = dragState.x - node.width / 2
         y = dragState.y - node.height / 2
     }
-
+ctx.save()
     ctx.fillStyle = node.color || '#d0d0d0'
 
     ctx.fillRect(
@@ -30,15 +27,10 @@ export function renderDragDropWord(ctx, node, viewport, context) {
     )
 
     ctx.strokeStyle = '#999'
-    ctx.strokeRect(
-        x,
-        y,
-        node.width,
-        node.height
-    )
+    ctx.strokeRect(   x,   y,  node.width,  node.height)
 
-    ctx.fillStyle = '#222'
-    ctx.font = '16px sans-serif'
+    ctx.fillStyle = getTextColor(context, 'body') || '#000000'
+    ctx.font = getCanvasFont(context, 'body') || '16px sans-serif'
     ctx.textBaseline = 'middle'
 
     ctx.fillText(
@@ -46,4 +38,6 @@ export function renderDragDropWord(ctx, node, viewport, context) {
         x + (node.padding || 10),
         y + node.height / 2
     )
+
+    ctx.restore()
 }
