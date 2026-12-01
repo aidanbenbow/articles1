@@ -58,7 +58,7 @@ const majorityOptions = Object.keys(responses)
         .filter(index => responses[index] === max)
 
     if (majorityOptions.length > 1) {
-        return this.feedback.default || ''
+        return this.feedback?.default ?? ''
     }
 
     const majorityOption = majorityOptions[0]

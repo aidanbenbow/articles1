@@ -20,101 +20,52 @@ export const SURVEY_LAYOUT = {
     },
 
     children: [
-
-        // ─────────────────────────────
-        // Question
-        // ─────────────────────────────
-
         {
             id: 'question',
-
             type: 'text',
-
             kind: 'lessonSection',
             sectionType: 'surveyQuestion',
-
             typography: 'question',
-
             color: '#8e4141',
-
             value: ({ section }) =>
                 section.question
         },
-
-        // ─────────────────────────────
-        // Response count
-        // ─────────────────────────────
-
         {
             id: 'response',
-
             type: 'text',
-
             kind: 'lessonSection',
             sectionType: 'surveyResponse',
-
             typography: 'body',
-
             value: ({ activity }) => {
-                const results =
-                    activity?.getResults?.() ?? null
+                const results =       activity?.getResults?.() ?? null
 
-                const total =
-                    results?.totalResponses ?? 0
-
+                const total =         results?.totalResponses ?? 0
                 return `Responses: ${total}`
             }
         },
-
-        // ─────────────────────────────
-        // Survey options
-        // ─────────────────────────────
-
         {
             id: 'options',
-
             type: 'collection',
-
             source: ({ section }) =>
                 section.options ?? [],
-
             item: {
-
-                type: 'surveyOption',
-
+         type: 'surveyOption',
                 kind: 'surveyOption',
-
                 sectionType: 'surveyOption',
-
-                text: ({ item }) =>
-                    item,
-
-                optionIndex: ({ index }) =>
+                text: ({ item }) =>          item,
+      optionIndex: ({ index }) =>
                     index
             }
         },
-
-        // ─────────────────────────────
-        // Feedback
-        // ─────────────────────────────
-
         {
             id: 'feedback',
-
             type: 'text',
-
             kind: 'lessonSection',
             sectionType: 'surveyFeedback',
-
             typography: 'body',
-
             color: '#9d2929',
-
-            visible: ({ activity }) =>
-                activity?.getResponse?.() !== null,
-
-            value: ({ activity }) =>
-                activity?.getFeedback?.() ?? ''
+            visible: ({ activity }) =>  activity?.getResponse?.() != null,
+            value: ({ activity }) =>      activity?.getFeedback?.() ?? ''
         }
     ]
 }
