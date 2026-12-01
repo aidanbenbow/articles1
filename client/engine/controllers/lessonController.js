@@ -141,4 +141,18 @@ onViewPortChanged() {
     // Keep this if your canvas engine expects this callback.
     // Add viewport-specific behavior here if required.
 }
+placeDragDropWord(sectionId, gapIndex, word) {
+    const result = this.lessonService.placeDragDropWord(
+        sectionId,
+        gapIndex,
+        word
+    )
+
+    this.engine.emit('lessonStateChanged', {
+        currentSectionId:
+            this.lessonService.getLesson().currentSectionId
+    })
+
+    return result
+}
 }

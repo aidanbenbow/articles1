@@ -1,4 +1,5 @@
 import { ActionDispatcher } from "../actions/actionDispatcher.js"
+import { DragManager } from "../interactions/dragManager.js"
 import { UIState } from "../state/UI/uiState.js"
 
 
@@ -20,7 +21,7 @@ this.actionDispatcher = new ActionDispatcher(engine)
     password: '',
     confirmationCode: '',
         }
-        this.dragState = null
+        this.dragManager = new DragManager(engine)
     }
     contextExports() {
         return {
@@ -116,57 +117,95 @@ emitLayoutChanged() {
         { layout: this.engine.context.getLayout().layoutNodes }
     )
 }
+// startDrag(node, pointer) {
+    
+//     if(!node || !pointer) return
+//     this.dragState = {
+// word: node.text,
+// wordIndex: node.wordIndex,
+// wordNode: node,
+// sectionId: node.sectionId,
+// dragDropId: node.dragDropId,
+//         startX: pointer.x,
+//         startY: pointer.y,
+//         x: pointer.x,
+//         y: pointer.y,
+//     }
+//     this.engine.emit('dragChanged', this.dragState)
+// }
+// updateDrag(pointer) {
+//     if(!this.dragState || !pointer) return
+//     this.dragState = {
+//         ...this.dragState,
+//         x: pointer.x,
+//         y: pointer.y,
+//     }
+    
+//     this.engine.emit('dragChanged', this.dragState)
+// }
+// endDrag() {
+//     const completedDragState = this.dragState
+//     this.dragState = null
+//     this.engine.emit('dragChanged', null)
+//     return completedDragState
+// }
+// cancelDrag(){
+//     if(!this.dragState) return
+//     this.engine.emit('dragChanged', null)
+//     this.dragState = null
+// }
+// completeDrop(drag, dropTarget) {
+//     const word = drag.word
+//     const gapIndex = dropTarget.gapIndex
+
+    
+//     const sectionId = dropTarget.sectionId
+//     const lesson = this.engine.context.getLesson()
+//     const activity = lesson.activities[sectionId]
+
+//     activity.placeWord(gapIndex, word)
+
+//     this.dragState = null
+
+//     this.engine.emit('dragChanged', null)
+//     this.emitLayoutChanged()
+// }
+handleDrop(drag, target) {
+    if (drag.type === 'dragDropWord'&& target.type === 'dragDropGap') {
+        return this.handleTargetNode({
+            action: 'dropDragDropWord',
+           
+            drag,
+            target,
+        })
+    }
+
+    if (drag.type === 'orderingItem') {
+        return this.handleTargetNode({
+            action: 'reorderOrderingItem',
+            sectionId: target.sectionId,
+            drag,
+            target,
+        })
+    }
+}
+get dragState() {
+    return this.dragManager.getDragState()
+}
+
 startDrag(node, pointer) {
-    
-    if(!node || !pointer) return
-    this.dragState = {
-word: node.text,
-wordIndex: node.wordIndex,
-wordNode: node,
-sectionId: node.sectionId,
-dragDropId: node.dragDropId,
-        startX: pointer.x,
-        startY: pointer.y,
-        x: pointer.x,
-        y: pointer.y,
-    }
-    this.engine.emit('dragChanged', this.dragState)
+    return this.dragManager.startDrag(node, pointer)
 }
+
 updateDrag(pointer) {
-    if(!this.dragState || !pointer) return
-    this.dragState = {
-        ...this.dragState,
-        x: pointer.x,
-        y: pointer.y,
-    }
-    
-    this.engine.emit('dragChanged', this.dragState)
+    return this.dragManager.updateDrag(pointer)
 }
-endDrag() {
-    const completedDragState = this.dragState
-    this.dragState = null
-    this.engine.emit('dragChanged', null)
-    return completedDragState
+
+cancelDrag() {
+    return this.dragManager.cancelDrag()
 }
-cancelDrag(){
-    if(!this.dragState) return
-    this.engine.emit('dragChanged', null)
-    this.dragState = null
-}
-completeDrop(drag, dropTarget) {
-    const word = drag.word
-    const gapIndex = dropTarget.gapIndex
 
-    
-    const sectionId = dropTarget.sectionId
-    const lesson = this.engine.context.getLesson()
-    const activity = lesson.activities[sectionId]
-
-    activity.placeWord(gapIndex, word)
-
-    this.dragState = null
-
-    this.engine.emit('dragChanged', null)
-    this.emitLayoutChanged()
+completeDrop(target) {
+    return this.dragManager.completeDrop(target)
 }
 }

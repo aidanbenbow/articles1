@@ -7,12 +7,15 @@ export function renderDragDropWord(ctx, node, viewport, context) {
     const activity = lesson?.activities?.[node.sectionId] ?? null
     const answers = activity?.getAnswers?.() ?? {}
     const isPlaced = Object.values(answers).includes(node.text)
+const draggedNode = dragState?.node ?? dragState?.wordNode
 
-    if (isPlaced && dragState?.wordNode !== node) {    return }
+if (isPlaced && draggedNode !== node) {
+    return
+}
     const rect = getScreenPosition(node, viewport)
     let { x, y } = rect
 
-    if(dragState?.wordNode === node) {
+    if (draggedNode === node)  {
         x = dragState.x - node.width / 2
         y = dragState.y - node.height / 2
     }

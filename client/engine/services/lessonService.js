@@ -477,4 +477,19 @@ checkDragDrop(sectionId) {
         feedback: activity.getFeedback()
     }
 }
+placeDragDropWord(sectionId, gapIndex, word) {
+    const activity = this.lesson.activities[sectionId]
+
+    if (!activity || activity.type !== 'dragdrop') {
+        return false
+    }
+
+    const result = activity.placeWord(gapIndex, word)
+
+    if (result) {
+        this.syncProgress()
+    }
+
+    return result
+}
 }

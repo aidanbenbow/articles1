@@ -80,6 +80,12 @@ getLessonDataService: () => this.lessonDataService,
     this.lessonController.moveOrderingItem(sectionId,itemIndex,direction),
 checkOrdering: (sectionId) => this.lessonController.checkOrdering(sectionId),
 checkDragDrop: (sectionId) => this.lessonController.checkDragDrop(sectionId),
+placeDragDropWord: (sectionId, gapIndex, word) =>
+    this.lessonController.placeDragDropWord(
+        sectionId,
+        gapIndex,
+        word
+    ),
 ensureProgressLoaded: () => this.ensureProgressLoaded(),
 saveAndPauseLesson: () => this.saveAndPauseLesson(),
 invalidateProgressForUser: (userId) => this.invalidateProgressForUser(userId),

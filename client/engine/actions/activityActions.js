@@ -7,9 +7,20 @@ export class ActivityActions {
             moveOrderingItem: node => this.moveOrderingItem(node),
             checkOrdering: node => this.checkOrdering(node),
             checkDragDrop: node => this.checkDragDrop(node),
+            dropDragDropWord: node => this.dropDragDropWord(node),
         }
     }
+dropDragDropWord(node) {
+    const { drag, target } = node
 
+    this.engine.context.placeDragDropWord(
+        target.sectionId,
+        target.gapIndex,
+        drag.word
+    )
+
+    this.emitLayoutChanged()
+}
     moveOrderingItem(node) {
         this.engine.context.moveOrderingItem(
             node.sectionId,
