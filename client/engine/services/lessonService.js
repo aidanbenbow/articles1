@@ -492,4 +492,19 @@ placeDragDropWord(sectionId, gapIndex, word) {
 
     return result
 }
+reorderOrderingItem(sectionId, sourceIndex, targetIndex) {
+    const activity = this.lesson.activities[sectionId]
+
+    if (!activity || activity.type !== 'ordering') {
+        return false
+    }
+
+    const result = activity.reorderItem(sourceIndex, targetIndex)
+
+    if (result) {
+        this.syncProgress()
+    }
+
+    return result
+}
 }

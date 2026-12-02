@@ -10,6 +10,7 @@ export class DragManager {
     }
 
     startDrag(node, pointer) {
+        
         if (!node || !pointer) return
 
         this.dragState = {
@@ -120,35 +121,30 @@ findDropTarget(
             if (!node || dropTarget) {
                 return
             }
+const isDragDropTarget =
+    dragState.type === 'dragDropWord' &&
+    node.type === 'dragDropGap'
 
-            /*
-             * Check this node.
-             */
+const isOrderingTarget =
+    dragState.type === 'orderingItem' &&
+    node.type === 'orderingItem' &&
+    node.id !== dragNode.id
             if (
-                node.type === 'dragDropGap' &&
-                node.interactive === true
-            ) {
-                const gapRect = {
-                    x: node.x,
+    (isDragDropTarget || isOrderingTarget) &&
+    node.interactive === true
+) {
+    const targetRect = {
+        x: node.x,
+        y: (node.worldY ?? node.y ?? 0) - viewport.y,
+        width: node.width,
+        height: node.height
+    }
 
-                    y:
-                        (node.worldY ?? node.y ?? 0) -
-                        viewport.y,
-
-                    width: node.width,
-                    height: node.height
-                }
-
-                if (
-                    this.rectsOverlap(
-                        dragRect,
-                        gapRect
-                    )
-                ) {
-                    dropTarget = node
-                    return
-                }
-            }
+    if (this.rectsOverlap(dragRect, targetRect)) {
+        dropTarget = node
+        return
+    }
+}
 
             /*
              * Then recursively inspect children.

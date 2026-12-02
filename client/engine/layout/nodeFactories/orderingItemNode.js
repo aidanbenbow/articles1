@@ -33,6 +33,6 @@ export function createOrderingItemNode({
 
         children,
 
-        interactive: false
+        interactive: true
     };
 }

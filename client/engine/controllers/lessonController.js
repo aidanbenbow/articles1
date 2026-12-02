@@ -155,4 +155,17 @@ placeDragDropWord(sectionId, gapIndex, word) {
 
     return result
 }
+reorderOrderingItem(sectionId, sourceIndex, targetIndex) {
+    const result = this.lessonService.reorderOrderingItem(
+        sectionId,
+        sourceIndex,
+        targetIndex
+    )
+
+    this.engine.emit('lessonStateChanged', {
+        currentSectionId: this.lessonService.getLesson().currentSectionId
+    })
+
+    return result
+}
 }

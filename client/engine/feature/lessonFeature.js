@@ -89,6 +89,12 @@ placeDragDropWord: (sectionId, gapIndex, word) =>
 ensureProgressLoaded: () => this.ensureProgressLoaded(),
 saveAndPauseLesson: () => this.saveAndPauseLesson(),
 invalidateProgressForUser: (userId) => this.invalidateProgressForUser(userId),
+reorderOrderingItem: (sectionId, sourceIndex, targetIndex) =>
+    this.lessonController.reorderOrderingItem(
+        sectionId,
+        sourceIndex,
+        targetIndex
+    ),
         }
     }
     startLessonFromArticle(article) {

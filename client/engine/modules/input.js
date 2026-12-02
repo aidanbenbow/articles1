@@ -85,11 +85,17 @@ if (targetNode?.type === 'button') {
    } catch(e) {
     console.warn('Failed to set pointer capture', e)
    }
+   console.log('POINTER DOWN:', {
+    isDown: this.pointerState.isDown,
+    targetType: this.pointerState.target?.type,
+    targetId: this.pointerState.target?.id,
+})
 }
 
 _onPointerMove = (event) => {
 
     const {x,y} = this._normalisePointerEvent(event)
+  
  // Normal mouse movement: detect hover
     if (!this.pointerState.isDown) {
         this._updateHover(x, y)
@@ -103,19 +109,20 @@ _onPointerMove = (event) => {
     }
 
     const target = this.pointerState.target
+if (this.pointerState.moved && !this.interaction.dragState) {
+        
 
-   if (
-    this.pointerState.moved &&
-    !this.interaction?.dragState &&
-    target?.type === 'dragDropWord'
-) {
-    this.interaction.startDrag(target, {
-        x: this.pointerState.x,
-        y: this.pointerState.y
-    })
-}
+        const draggableTypes = ['dragDropWord', 'orderingItem']
 
-if (this.interaction?.dragState) {
+        if (draggableTypes.includes(target?.type)) {
+       
+
+            this.interaction.startDrag(target, { x, y })
+ 
+        }
+    }
+
+if (this.interaction.dragState) {
     this.interaction.updateDrag({ x, y })
 }
 
@@ -133,7 +140,7 @@ _onPointerLeave = () => {
     }
 }
 _onPointerUp = async (event) => {
-
+console.log('POINTER UP:', this.pointerState)
     if (!this.pointerState.isDown) return
 const drag = this.interaction?.dragState
 
@@ -181,6 +188,7 @@ if (dropTarget) {
     }
 }
 _onPointerCancel = () => {
+    console.log('POINTER CANCEL:', this.pointerState)
     const target = this.pointerState.target
 
     if (target?.type === 'button') {

@@ -8,6 +8,7 @@ export class ActivityActions {
             checkOrdering: node => this.checkOrdering(node),
             checkDragDrop: node => this.checkDragDrop(node),
             dropDragDropWord: node => this.dropDragDropWord(node),
+            reorderOrderingItem: node => this.reorderOrderingItem(node),
         }
     }
 dropDragDropWord(node) {
@@ -55,7 +56,17 @@ dropDragDropWord(node) {
 
         this.emitLayoutChanged()
     }
+reorderOrderingItem(node) {
+    const { drag, target } = node
 
+    this.engine.context.reorderOrderingItem(
+        target.sectionId,
+        drag.itemIndex,
+        target.itemIndex
+    )
+
+    this.emitLayoutChanged()
+}
     emitLayoutChanged() {
         this.engine.emit('layoutChanged', {
             layout: this.engine.context.getLayout().layoutNodes

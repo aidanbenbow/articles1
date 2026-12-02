@@ -19,6 +19,7 @@ export class OrderingState extends ActivityState {
     }
 
     moveItem(itemIndex, direction) {
+        if (this.checked) return false
         const targetIndex = direction === 'up' ? itemIndex - 1 : itemIndex + 1
 
         if (targetIndex < 0 || targetIndex >= this.items.length) {
@@ -79,7 +80,7 @@ getFeedback() {
 }
 
     isCorrect() {
-        return this.correct
+        return this.checked
     }
 
     isComplete() {
@@ -102,5 +103,27 @@ getFeedback() {
     this.checked = saved.checked ?? false
     this.correct = saved.correct ?? false
     this.feedback = saved.feedback ?? ''
+}
+reorderItem(sourceIndex, targetIndex) {
+   // if (this.checked) return false
+    if (
+        sourceIndex < 0 ||
+        sourceIndex >= this.items.length ||
+        targetIndex < 0 ||
+        targetIndex >= this.items.length ||
+        sourceIndex === targetIndex
+    ) {
+        return false
+    }
+
+    const [item] = this.items.splice(sourceIndex, 1)
+    this.items.splice(targetIndex, 0, item)
+
+    this.checked = false
+    this.correct = false
+    this.correctCount = 0
+    this.feedback = ''
+
+    return true
 }
 }
