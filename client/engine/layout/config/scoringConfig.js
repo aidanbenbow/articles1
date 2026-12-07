@@ -11,27 +11,27 @@ export const SCORING_CONFIG = {
 
     activities: {
         quiz: {
-            pointsPerCorrectAnswer: 10,
+            pointsPerUnit: 10,
             scored: true,
         },
 
         dragdrop: {
-            pointsPerCorrectAnswer: 2,
+            pointsPerUnit: 2,
             scored: true
         },
 
         ordering: {
-            pointsPerCorrectPosition: 5,
+            pointsPerUnit: 5,
             scored: true
         },
 
         survey: {
-            pointsPerAnswer: 0,
+            pointsPerUnit: 0,
             scored: false
         },
 
         lesson: {
-            pointsPerActivity: 0,
+            pointsPerUnit: 0,
             scored: false
         }
     },
@@ -53,17 +53,12 @@ export const SCORING_CONFIG = {
 /**
  * Get the maximum possible score for an activity.
  */
-export function getActivityMaxScore(type, questionCount) {
+export function getActivityMaxScore(type, count) {
     const rule = SCORING_CONFIG.activities[type]
 
      if (!rule?.scored) return 0
 
-    const points =
-        rule.pointsPerCorrectAnswer ??
-        rule.pointsPerCorrectPosition ??
-        0
-
-    return Math.max(0, questionCount) * points
+     return Math.max(0, count) * rule.pointsPerUnit
 }
 
 /**

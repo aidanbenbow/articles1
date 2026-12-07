@@ -1,5 +1,7 @@
+
 import { parseDragDrop } from "../parsers/dragDrop.js"
 import { parseOrdering } from "./orderParser.js"
+import { getActivityMaxScore } from "../layout/config/scoringConfig.js"
 
 export function parseArticle(article) {
     const content = article.content || article.article || ''
@@ -14,6 +16,7 @@ export function parseArticle(article) {
     let quizTotal = 0
     let surveyTotal = 0
     let dragDropTotal = 0
+    let maxScore = 0
 
     let lessonBlocks = []
 
@@ -112,8 +115,10 @@ quizTotal++
 }
 
     flushLesson()
-    
-            
+    maxScore += getActivityMaxScore('quiz', quizTotal)
+    maxScore += getActivityMaxScore('dragdrop', dragDropTotal)
+    maxScore += getActivityMaxScore('ordering', orderingTotal)
+            console.log('parseArticle', {lessonTotal, quizTotal, surveyTotal, orderingTotal, dragDropTotal, maxScore})
     return {
         id: article.articleId || null,
         title: article.title || '',
@@ -125,7 +130,8 @@ quizTotal++
         quizTotal,
         surveyTotal,
         orderingTotal,
-        dragDropTotal
+        dragDropTotal,
+        maxScore
     }
 }
 

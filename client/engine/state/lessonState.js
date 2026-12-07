@@ -13,7 +13,7 @@ this.duration = lesson.duration || 0
         this.currentSectionIndex = 0
      
         this.quizScore = null
-       
+       this.maxScore = lesson.maxScore || 0
          this.activities = Object.fromEntries(
             this.sections.map(section => [
                 section.id,

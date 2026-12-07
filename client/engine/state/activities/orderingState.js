@@ -59,7 +59,7 @@ getScore() {
     if (!this.checked) return 0
 
     return this.correctCount *
-        SCORING_CONFIG.activities.ordering.pointsPerCorrectPosition
+        SCORING_CONFIG.activities.ordering.pointsPerUnit
 }
     shuffleItems() {
         for (let i = this.items.length - 1; i > 0; i--) {

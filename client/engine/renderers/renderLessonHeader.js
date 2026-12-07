@@ -1,4 +1,5 @@
-import { LAYOUT } from "../constants/layoutConstants.js"
+
+import { getCanvasFont, getTypography } from "../draw/typographyHelpers.js"
 import { getScreenRect } from "../modules/renderUtils.js"
 
 export function renderLessonHeader(
@@ -12,7 +13,7 @@ export function renderLessonHeader(
     if(!lesson) return
 const responsive = context.responsive
 const layout = responsive.lessonHeader
-const typography = responsive.typography
+
 const colors = responsive.colors ?? {};
 const rect = getScreenRect(node, viewport)
 const { x, y } = rect
@@ -22,18 +23,39 @@ const actualScore = lesson.getScoreTotal()
 const animatedScore = context.animations.getValue(
    'lesson-score')??actualScore
     
-const totalScore = lesson.quizTotal
+const totalScore = lesson.maxScore ?? 0
+
 const section = lesson.sections[lesson.currentSectionIndex]
 const sectionIndex = lesson.currentSectionIndex
 const sectionCount = lesson.sections.length
 const progress = Math.max(0, Math.min(1, lesson.getProgress() / 100))
-const px = layout.paddingX || 20
-const py = layout.paddingY || 20
-const family = responsive.typography?.family ?? "sans-serif";
+// Layout values
+    const paddingX = layout.paddingX ?? 20
+    const paddingY = layout.paddingY ?? 12
+// Shared typography system
+    const headingTypography = getTypography(context, "heading")
+    const stepTypography = getTypography(context, "step")
 
-const stageTypography = typography.heading;
-const stepTypography = typography.step;
-const scoreTypography = typography.heading;
+    const headingFont = getCanvasFont(context, "heading")
+    const stepFont = getCanvasFont(context, "step")
+
+    const progressHeight = layout.progressHeight ?? 4
+    const progressGap = layout.progressGap ?? 8
+
+    const barX = x + paddingX
+    const barWidth = Math.max(0, width - paddingX * 2)
+
+    const barY =
+        y + height - progressHeight - progressGap
+
+    // Text alignment
+    const textY =
+        y + paddingY +
+        Math.max(
+            headingTypography.size,
+            stepTypography.size
+        ) / 2
+
 ctx.save();
 
   try {
@@ -45,57 +67,59 @@ ctx.save();
     ctx.fillStyle = colors.border ?? "#e5e7eb";
     ctx.fillRect(x, y + height, width, 1);
 
-    // Current stage
-    ctx.fillStyle = colors.heading ?? "#171717";
-    ctx.font = `${stageTypography.weight} ${stageTypography.size}px ${family}`;
-    ctx.textAlign = "left";
-    ctx.textBaseline = "alphabetic";
+    // Section title
+        ctx.font = headingFont
+        ctx.fillStyle = colors.heading ?? "#171717"
+        ctx.textAlign = "left"
+        ctx.textBaseline = "middle"
 
-    ctx.fillText(
-      section?.id ?? "The Investigation",
-      x + px,
-      y + py
-    );
+        ctx.fillText(
+            section?.title ?? section?.id ?? "The Investigation",
+            x + paddingX,
+            textY
+        )
 
-    // Step counter
-    ctx.fillStyle = colors.muted ?? "#6b7280";
-    ctx.font = `${stepTypography.weight} ${stepTypography.size}px ${family}`;
-    ctx.textAlign = "left";
+     // Section counter
+        ctx.font = stepFont
+        ctx.fillStyle = colors.muted ?? "#6b7280"
+        ctx.textAlign = "center"
 
-    ctx.fillText(
-      `${sectionIndex + 1} / ${sectionCount}`,
-      x + width / 2,
-      y + py + 1
-    );
+        ctx.fillText(
+            `${sectionIndex + 1} / ${sectionCount}`,
+            x + width / 2,
+            textY
+        )
 
-    // Score
-    ctx.fillStyle = colors.text ?? "#4b5563";
-    ctx.font = `700 ${scoreTypography.size}px ${family}`;
-    ctx.textAlign = "right";
+     // Score
+        ctx.font = headingFont
+        ctx.fillStyle = colors.text ?? "#4b5563"
+        ctx.textAlign = "right"
 
-    ctx.fillText(
-      `${Math.round(animatedScore)}/${totalScore}`,
-      x + width - px,
-      y + py
-    );
+        ctx.fillText(
+            `${Math.round(animatedScore)}/${totalScore}`,
+            x + width - paddingX,
+            textY
+        )
 
-    // Progress bar
-    const barX = x + px;
-    const barY =
-      y + height -
-      (layout.progressHeight ?? 4) -
-      (layout.progressGap ?? 8);
+   // Progress track
+        ctx.fillStyle = colors.border ?? "#e5e7eb"
 
-    const barWidth = Math.max(0, width - 2 * px);
-    const barHeight = layout.progressHeight ?? 4;
+        ctx.fillRect(
+            barX,
+            barY,
+            barWidth,
+            progressHeight
+        )
 
-    // Track
-    ctx.fillStyle = colors.border ?? "#e5e7eb";
-    ctx.fillRect(barX, barY, barWidth, barHeight);
+        // Progress fill
+        ctx.fillStyle = colors.primary ?? "#9481ed"
 
-    // Filled progress
-    ctx.fillStyle = colors.primary ?? "#9481ed";
-    ctx.fillRect(barX, barY, barWidth * progress, barHeight);
+        ctx.fillRect(
+            barX,
+            barY,
+            barWidth * progress,
+            progressHeight
+        )
   } finally {
     ctx.restore();
   }

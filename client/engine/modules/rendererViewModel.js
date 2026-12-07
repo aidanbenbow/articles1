@@ -12,6 +12,8 @@ export function createRendererViewModel( allnodes,state, lesson) {
     const surveyResponses = lesson?.surveyResponses || {}
     const surveyResults = lesson?.surveyResults || {}
     const surveyTotal = lesson?.surveyTotal || 0
+    const maxScore = lesson?.maxScore || 0
+   
     const completedSections = lesson?.completedSections || []
     const progress = lesson?.getProgress ? lesson.getProgress() : 0
 
@@ -59,7 +61,7 @@ const orderingTotal =
         surveyResponses,
         surveyResults,
         surveyTotal,
-
+maxScore,
         completedSections,
         progress,
 

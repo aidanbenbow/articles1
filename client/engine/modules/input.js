@@ -85,11 +85,7 @@ if (targetNode?.type === 'button') {
    } catch(e) {
     console.warn('Failed to set pointer capture', e)
    }
-   console.log('POINTER DOWN:', {
-    isDown: this.pointerState.isDown,
-    targetType: this.pointerState.target?.type,
-    targetId: this.pointerState.target?.id,
-})
+ 
 }
 
 _onPointerMove = (event) => {
@@ -140,7 +136,7 @@ _onPointerLeave = () => {
     }
 }
 _onPointerUp = async (event) => {
-console.log('POINTER UP:', this.pointerState)
+
     if (!this.pointerState.isDown) return
 const drag = this.interaction?.dragState
 

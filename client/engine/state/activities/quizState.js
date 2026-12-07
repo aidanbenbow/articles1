@@ -9,7 +9,7 @@ export class QuizState extends ActivityState {
         this.answers = {}
         this.score = 0
         this.feedback = section.feedback || ''
-        this.pointsPerCorrectAnswer = SCORING_CONFIG.activities.quiz.pointsPerCorrectAnswer
+        this.pointsPerCorrectAnswer = SCORING_CONFIG.activities.quiz.pointsPerUnit
     }
 
     answerQuestion(questionId, selectedOptionIndex, correctAnswerIndex) {

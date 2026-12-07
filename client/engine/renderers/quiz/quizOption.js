@@ -55,7 +55,9 @@ const colors = context?.responsive?.colors ??  context?.metrics?.colors ??contex
         ctx.arc(radioX, centerY, 7, 0, Math.PI * 2)
         ctx.fillStyle = colors.surface ?? '#ffffff'
         ctx.fill()
-        ctx.strokeStyle = colors.primary ?? '#9481ed'
+        ctx.strokeStyle = ctx.strokeStyle = selected
+    ? colors.primary ?? '#9481ed'
+    : colors.border ?? '#e5e7eb'
         ctx.lineWidth = 1.5
         ctx.stroke()
 

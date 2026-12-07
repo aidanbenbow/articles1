@@ -11,9 +11,7 @@ export class DragDropState extends ActivityState{
         this.feedback = ''
         this.correctAnswers ={ ...(section.answers || {}) }
         this.correctCount = 0
-        
-            // this.pointsPerWord = 2
-            // this.scoreValue= Object.keys(this.correctAnswers).length * this.pointsPerWord
+       
             this.scoreAwarded = false
             this.shuffleWordbank()
     }  
@@ -81,7 +79,7 @@ this.correct = complete && this.correctCount === totalCount
     getScore() {
         const correctKeys = Object.keys(this.correctAnswers)
         const correctCount = correctKeys.filter( key => this.answers[key] === this.correctAnswers[key] ).length
-        return correctCount * SCORING_CONFIG.activities.dragdrop.pointsPerCorrectAnswer
+        return correctCount * SCORING_CONFIG.activities.dragdrop.pointsPerUnit
     }
     isCorrect() {
         return this.correct
