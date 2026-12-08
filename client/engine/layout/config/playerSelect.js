@@ -7,21 +7,25 @@ export const PLAYER_SELECT_LAYOUT = {
     screen: 'playerSelect',
 
     nodes: (context) => {
-        const groupedArticles = context.groupedArticles || {};
-const categoryMetadata = context.categoryMetadata || {};
-        const defaultMetadata = context.defaultCategoryMetadata || {};
-
-        const categoryNodes = Object.entries(groupedArticles)
-            .filter(([category, articles]) => articles.length > 0)
-            .map(([category, articles]) => {
-                const metadata = categoryMetadata[category] || defaultMetadata;
+const categories = context.categories ?? [];
+        const playerStats = context.playerStats ?? {};
+const categoryNodes = categories.map((categoryData) => {
+            const {
+                category,
+                lessons,
+                metadata,
+                completed,
+                completedLessons,
+                totalLessons
+            } = categoryData;
 
                 return {
                     id: `category-card-${category}`,
                     type: 'card',
                     kind: 'categoryCard',
-                    color: metadata.color,
-                    padding: 12,
+                    color: completed
+                    ? metadata.completedColor ?? '#e8f5e9'
+                    : metadata.color,
                     children: [
                         {
                             id: `category-icon-${category}`,
@@ -52,15 +56,25 @@ const categoryMetadata = context.categoryMetadata || {};
                             typography: "categoryMeta",
     paragraphGap: 2,
                             color: 'muted',
-                            value: `${articles.length} lessons available`
+                            value: `${totalLessons} lessons available`
                         },
+                         {
+                        id: `category-progress-${category}`,
+                        type: 'text',
+                        typography: 'categoryMeta',
+                        paragraphGap: 2,
+                        color: 'muted',
+                        value: `${completedLessons}/${totalLessons} lessons completed`
+                    },
                         {
                             id: `category-button-${category}`,
                             type: 'button',
                             kind: 'lessonOption',
                             action: 'openCategory',
                             category,
-                            text: 'Explore category'
+                            text: completed
+                            ? 'Review category'
+                            : 'Explore category'
                         }
                     ]
                 };
@@ -81,6 +95,7 @@ const categoryMetadata = context.categoryMetadata || {};
                 color: 'text',
                 value: getProgressText
             },
+            
            {
                 id: 'category-heading',
                 type: 'text',

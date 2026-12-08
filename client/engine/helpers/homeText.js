@@ -12,21 +12,22 @@ export function getWelcomeTitle({ appState }) {
 }
 
 export function getProgressText({
-    appState,
     playerStats,
-    articleNodes = []
 }) {
     
     const score = playerStats?.totalXP || 0
-    const lessonsCompleted =playerStats?.completedLessons || 0
-const totalLessons = articleNodes.filter(node => node.props?.articleData?.articleId).length || 0
-    const lessonsAvailable = totalLessons - lessonsCompleted
+    const completed =playerStats?.completedLessons || 0
+    const inProgress = playerStats?.inProgressLessons || 0
+const total = playerStats?.totalLessons || 0
+    const notStarted = playerStats?.lessonsNotStarted || 0
+
     return [
         'Your learning progress:',
         '',
-        `Lessons completed: ${lessonsCompleted}`,
-        `    Lessons available: ${lessonsAvailable}`,
-        `    Points earned: ${score}`
+        `Lessons completed: ${completed}`,
+        `Lessons in progress: ${inProgress}`,
+        `Lessons not started: ${notStarted}`,
+        `Points earned: ${score}`
     ].join('\n')
 }
 

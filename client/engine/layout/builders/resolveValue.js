@@ -1,6 +1,9 @@
 export function resolveValue(value, context) {
     if (typeof value === 'function') {
-        return value(context)
+        const result = value(context);
+        console.log('Resolved function value:', result);
+        console.log('Context player stats:', context.playerStats);
+        return result
     }
 
     if(typeof value === 'string' && value in context) {

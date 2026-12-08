@@ -114,7 +114,7 @@ getPlayerStats(userId) {
     const completedCount = completed.length
 
     return {
-        totalLessons: completedCount + inProgress.length,
+        totalLessons: completed.length + inProgress.length,
         completedLessons: completedCount,
         inProgressLessons: inProgress.length,
         totalXP,

@@ -84,8 +84,8 @@ const leaderboard =
     color: 'heading',
     value: 'Global Leaderboard'
 },
-...leaderboard.players.map(player => ({
-    id: `leaderboard-${player.userId}`,
+...leaderboard.players.map((player, index) => ({
+    id: `leaderboard-${player.userId ?? index}`,
     type: 'text',
     typography: 'body',
     color: 'text',

@@ -74,4 +74,33 @@ getLessonsByCategory(category) {
             article => article.articleId === articleId
         ) ?? null
     }
+
+getCategoryStats() {
+    const groupedLessons = this.getGroupedLessons();
+
+    return Object.entries(groupedLessons).reduce(
+        (stats, [category, lessons]) => {
+            const completedLessons = lessons.filter(
+                lesson => lesson.completed
+            ).length;
+
+            const totalLessons = lessons.length;
+
+            stats[category] = {
+                totalLessons,
+                completedLessons,
+                inProgressLessons: lessons.filter(
+                    lesson => !lesson.completed
+                ).length,
+                completed:
+                    totalLessons > 0 &&
+                    completedLessons === totalLessons
+            };
+
+            return stats;
+        },
+        {}
+    );
+}
+
 }

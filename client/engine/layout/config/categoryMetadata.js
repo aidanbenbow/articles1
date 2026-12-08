@@ -48,5 +48,6 @@ export const DEFAULT_CATEGORY_METADATA = {
   icon: "📚",
   description: "Explore lessons and expand your knowledge.",
   difficulty: "All levels",
-  color: "#9481ed"
+  color: "#9481ed",
+  completedColor: "#dcfce7"
 };
