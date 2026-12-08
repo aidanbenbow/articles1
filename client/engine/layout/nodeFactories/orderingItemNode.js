@@ -10,7 +10,9 @@ export function createOrderingItemNode({
     text,
     padding = 0,
     color = '#d0d0d0',
-    children = {}
+    children = {},
+    checked = false,
+    isCorrect = false,
 }) {
     return {
         id,
@@ -33,6 +35,8 @@ export function createOrderingItemNode({
 
         children,
 
-        interactive: true
+        interactive: true,
+        checked,
+        isCorrect,
     };
 }

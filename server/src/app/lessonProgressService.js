@@ -88,7 +88,7 @@ async refreshWeeklyLeaderboard() {
         const weeklyData =
             await this.lessonProgressRepo
                 .calculateWeeklyLeaderboard();
-
+console.log('Weekly leaderboard calculated:', weeklyData);
         // Add learner display names
         const players = await Promise.all(
             weeklyData.players.map(async player => {
@@ -132,12 +132,12 @@ async refreshWeeklyLeaderboard() {
         // Retrieve saved rankings for this week
         const snapshot =
             await this.lessonProgressRepo
-                .getWeeklyLeaderboardSnapshot(week.weekKey);
+               .getWeeklyLeaderboardSnapshot(week.weekKey);
 
         // Create the first snapshot if one doesn't exist
-        if (snapshot) {
-            return snapshot;
-        }
+        // if (snapshot) {
+        //     return snapshot;
+        // }
 
         return this.refreshWeeklyLeaderboard();
     }

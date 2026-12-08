@@ -31,14 +31,16 @@ export class OrderingState extends ActivityState {
             this.items[itemIndex]
         ]
 
-        this.checked = false
-        this.correct = false
-        this.feedback = ''
+        // this.checked = false
+        // this.correct = false
+        // this.feedback = ''
 
         return true
     }
 
     checkAnswer(correctItems) {
+        // Prevent another attempt.
+    if (this.checked) return this.correct;
     this.correctCount = this.items.filter(
         (item, index) => item === correctItems[index]
     ).length
@@ -80,11 +82,11 @@ getFeedback() {
 }
 
     isCorrect() {
-        return this.checked
+        return this.correct
     }
 
     isComplete() {
-        return this.correct
+        return this.checked
     }
 
     reset() {
@@ -102,10 +104,11 @@ getFeedback() {
 
     this.checked = saved.checked ?? false
     this.correct = saved.correct ?? false
+    this.correctCount = saved.correctCount ?? 0
     this.feedback = saved.feedback ?? ''
 }
 reorderItem(sourceIndex, targetIndex) {
-   // if (this.checked) return false
+    if (this.checked) return false
     if (
         sourceIndex < 0 ||
         sourceIndex >= this.items.length ||
@@ -119,10 +122,10 @@ reorderItem(sourceIndex, targetIndex) {
     const [item] = this.items.splice(sourceIndex, 1)
     this.items.splice(targetIndex, 0, item)
 
-    this.checked = false
-    this.correct = false
-    this.correctCount = 0
-    this.feedback = ''
+    // this.checked = false
+    // this.correct = false
+    // this.correctCount = 0
+    // this.feedback = ''
 
     return true
 }

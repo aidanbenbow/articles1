@@ -39,8 +39,13 @@ categoryCardSpacingY: 12,
     muted: "#6b7280",
     sectionHeading: "#374151",
 
-    success: "#b8f5b8",
+    success: "#b8f5b8", 
+    successBorder: "#16a34a",
+    successText: "#166534",
+
     error: "#f5b8b8",
+    errorBorder: "#dc2626",
+    errorText: "#991b1b",
 
     statBackground: "#f9fafb",
     shadow: "rgba(0, 0, 0, 0.08)",

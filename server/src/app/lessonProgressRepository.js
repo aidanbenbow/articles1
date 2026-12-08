@@ -263,7 +263,7 @@ const now = new Date().toISOString();
         const week = this.getWeekInfo(date);
 
         const allProgress = await this.getAllProgress();
-
+console.log('calculateWeeklyLeaderboard', {week, allProgressCount: allProgress.length})
         const players = {};
 
         for (const record of allProgress) {

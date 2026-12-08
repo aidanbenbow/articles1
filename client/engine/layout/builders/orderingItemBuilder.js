@@ -12,22 +12,28 @@ export function buildOrderingItemNode(config, context) {
 
     const itemIndex = resolveValue(config.itemIndex, context) ?? context.index
     const items = context.activity?.getItems?.() ?? []
-
+const correctItems = context.section?.items ?? []
     const width = resolveValue(config.width, context)
         ?? context.contentWidth/2
 
     const height = resolveValue(config.height, context)
         ?? ordering.itemHeight
 
-    const buttonWidth = ordering.buttonWidth
-    const buttonGap = ordering.buttonGap
+
 
     const x = resolveValue(config.x, context)
         ?? context.contentX
 
     const worldY = resolveValue(config.worldY, context)
         ?? currentY
+// Check whether the activity has been submitted.
+    const checked =
+        context.activity?.getChecked?.() ?? false
 
+    // Determine whether this item occupies its correct position.
+    const isCorrect =
+        checked &&
+        items[itemIndex] === correctItems[itemIndex]
     const node = createOrderingItemNode({
         id: config.id,
         owner: config.owner ?? owner,
@@ -41,52 +47,12 @@ export function buildOrderingItemNode(config, context) {
         height,
         padding: ordering.itemPaddingX,
         color: resolveValue(config.color, context) ?? '#ffffff',
+        checked: checked,
+        isCorrect: isCorrect,
     })
 
-    const createControl = (direction, buttonX, disabled) => {
-        const result = compileNode({
-            id: `${config.id}-${direction}`,
-            type: 'button',
-            kind: 'lessonSection',
-            sectionType: 'orderingControl',
-            text: direction === 'up' ? '↑' : '↓',
-            action: 'moveOrderingItem',
-            sectionId: context.section?.id,
-            itemIndex,
-            direction,
-            disabled,
-            x: buttonX,
-            worldY,
-            width: buttonWidth,
-            height,
-            color: disabled ? '#cccccc' : '#23979d',
-        }, {
-            ...context,
-            currentY: worldY,
-            parent: node,
-        })
-
-        return result?.nodes ?? []
-    }
-
-    const upButtonNodes = createControl(
-        'up',
-        x + width - buttonWidth * 2 - buttonGap,
-        itemIndex === 0
-    )
-
-    const downButtonNodes = createControl(
-        'down',
-        x + width - buttonWidth,
-        itemIndex === items.length - 1
-    )
-
     return {
-        nodes: [
-            node,
-            ...upButtonNodes,
-            ...downButtonNodes,
-        ],
+        nodes: [   node],
         currentY: worldY + height + ordering.itemGap,
     }
 }
