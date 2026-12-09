@@ -1,85 +1,16 @@
 import {
-    getProgressText,
+   
     getWelcomeTitle
 } from "../../helpers/homeText.js";
+import { categoryCardsLayout } from "../createLayouts/categoryNodeCard.js";
+import { playerStatsCardLayout } from "../createLayouts/playerStatsCard.js";
 
 export const PLAYER_SELECT_LAYOUT = {
     screen: 'playerSelect',
 
     nodes: (context) => {
-const categories = context.categories ?? [];
-        const playerStats = context.playerStats ?? {};
-const categoryNodes = categories.map((categoryData) => {
-            const {
-                category,
-                lessons,
-                metadata,
-                completed,
-                completedLessons,
-                totalLessons
-            } = categoryData;
-
-                return {
-                    id: `category-card-${category}`,
-                    type: 'card',
-                    kind: 'categoryCard',
-                    color: completed
-                    ? metadata.completedColor ?? '#e8f5e9'
-                    : metadata.color,
-                    children: [
-                        {
-                            id: `category-icon-${category}`,
-                            type: 'text',
-                            typography: 'categoryTitle',
-                            color: 'heading',
-                            value: metadata.icon
-                        },
-                        {
-                            id: `category-title-${category}`,
-                            type: 'text',
-                                typography: "categoryTitle",
-    paragraphGap: 2,
-                            color: 'heading',
-                            value: category
-                        },
-                        {
-                            id: `category-description-${category}`,
-                            type: 'text',
-                           typography: "categoryDescription",
-    paragraphGap: 2,
-                            color: 'text',
-                            value: metadata.description
-                        },
-                        {
-                            id: `category-count-${category}`,
-                            type: 'text',
-                            typography: "categoryMeta",
-    paragraphGap: 2,
-                            color: 'muted',
-                            value: `${totalLessons} lessons available`
-                        },
-                         {
-                        id: `category-progress-${category}`,
-                        type: 'text',
-                        typography: 'categoryMeta',
-                        paragraphGap: 2,
-                        color: 'muted',
-                        value: `${completedLessons}/${totalLessons} lessons completed`
-                    },
-                        {
-                            id: `category-button-${category}`,
-                            type: 'button',
-                            kind: 'lessonOption',
-                            action: 'openCategory',
-                            category,
-                            text: completed
-                            ? 'Review category'
-                            : 'Explore category'
-                        }
-                    ]
-                };
-            });
-
+        const stats = playerStatsCardLayout(context);
+        const categories = categoryCardsLayout(context)
         return [
             {
                 id: 'title',
@@ -88,13 +19,7 @@ const categoryNodes = categories.map((categoryData) => {
                 color: 'heading',
                 value: getWelcomeTitle
             },
-            {
-                id: 'progress',
-                type: 'text',
-                typography: 'body',
-                color: 'text',
-                value: getProgressText
-            },
+            stats,
             
            {
                 id: 'category-heading',
@@ -110,7 +35,7 @@ const categoryNodes = categories.map((categoryData) => {
                 color: 'muted',
                 value: 'Choose a topic and continue your learning journey.'
             },
-            ...categoryNodes,
+            ...categories,
             {
                 id: 'analytics-button',
                 type: 'button',

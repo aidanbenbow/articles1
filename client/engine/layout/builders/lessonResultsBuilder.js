@@ -3,8 +3,7 @@ import { createButtonNode } from "../nodeFactories/buttonNode.js";
 import { createCardNode } from "../nodeFactories/cardNode.js";
 
 export function buildLessonResultsNode(config, context) {
-    const {
-       
+    const { 
         metrics,
         lesson,
         articleNode,

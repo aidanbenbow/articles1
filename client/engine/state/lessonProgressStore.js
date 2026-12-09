@@ -140,6 +140,13 @@ getPlayerStats(userId) {
                 description: "Complete ten lessons",
                 icon: "🏆",
                 unlocked: completedCount >= 10
+            },
+            {
+                id: "twenty-lessons",
+                title: "Master Learner",
+                description: "Complete twenty lessons",
+                icon: "🎓",
+                unlocked: completedCount >= 32
             }
         ]
     }

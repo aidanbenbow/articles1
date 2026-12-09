@@ -9,11 +9,7 @@ export function buildCardNode(config, context) {
         currentY
     } = context
 
-const gap =
-    resolveValue(config.layout?.gap, context) ??
-    (config.kind === 'categoryCard'
-        ? metrics.categoryCardGap
-        : metrics.gap)
+const gap = resolveValue(config.layout?.gap, context) ?? (config.kind === 'categoryCard' ? metrics.categoryCardGap: metrics.gap)
 
     const padding =
     resolveValue(config.padding, context) ??

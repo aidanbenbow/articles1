@@ -41,7 +41,13 @@ export const CATEGORY_METADATA = {
     description: "Improve your English through engaging learning activities.",
     difficulty: "All levels",
     color: "#ec4899"
-  }
+  },
+  finance: {
+    icon: "💰",
+    description: "Learn about personal finance, investing and money management.",
+    difficulty: "All levels",
+    color: "#f97316"
+  },
 };
 
 export const DEFAULT_CATEGORY_METADATA = {

@@ -1,3 +1,5 @@
+import { formatDuration } from "../../helpers/formatDuration.js";
+
 export function renderLessonResults(ctx, node, viewport, context) {
     const results = node.results;
 
@@ -34,7 +36,7 @@ export function renderLessonResults(ctx, node, viewport, context) {
     y += 30;
 
     ctx.fillText(
-        `Duration: ${results.duration} seconds`,
+        `Duration: ${formatDuration(results.duration)}`,
         x,
         y
     );

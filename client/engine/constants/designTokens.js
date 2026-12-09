@@ -36,7 +36,7 @@ categoryCardSpacingY: 12,
 
     heading: "#171717",
     text: "#4b5563",
-    muted: "#6b7280",
+    muted: "#8f9094",
     sectionHeading: "#374151",
 
     success: "#b8f5b8", 
@@ -49,6 +49,14 @@ categoryCardSpacingY: 12,
 
     statBackground: "#f9fafb",
     shadow: "rgba(0, 0, 0, 0.08)",
+
+    category: {
+    background: "#ffffff",
+    completedBackground: "#ecfdf5",
+    border: "#e5e7eb",
+    completedBorder: "#86efac",
+    accentBackground: "#f0eefc",
+  },
   },
 
   buttonStyles: {
