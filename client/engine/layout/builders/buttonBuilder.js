@@ -14,7 +14,8 @@ const disabled = resolveValue(
         config.disabled ?? (({ disabled }) => disabled),
         context
     )
-
+    const width = config.width ?? contentWidth ?? metrics.contentWidth
+const x = resolveValue(config.x, context) ??  metrics.padding + (contentWidth - width) / 2
 const buttonStyle = completed
         ? metrics.buttonStyles.completed
         : disabled
@@ -31,11 +32,9 @@ articleData: resolveValue(
         context
     ),
         kind: config.kind ?? 'button',
-        x: config.x ?? contentX?? metrics.padding,
+        x,
         worldY: config.worldY ?? context.currentY,
-        width: 
-            config.width ?? contentWidth ??
-            metrics.contentWidth,
+        width,
         height: resolveValue(config.height, context) ?? metrics.button.height,
         color:  buttonStyle.background,
         text: 

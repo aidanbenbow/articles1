@@ -2,6 +2,13 @@ import { behaviorRegistry, registerCoreBehaviors } from "../nodes/behavior/behav
 import { BaseEngine } from "./baseEngine.js"
 import { registerCommands } from "./commands.js"
 
+/**
+ * Application engine specialization.
+ *
+ * Registers core behaviors and commands, instantiates supplied module classes,
+ * and exposes node creation helpers.
+ */
+
 export class Engine extends BaseEngine {
   constructor(options = {}) {
     super()

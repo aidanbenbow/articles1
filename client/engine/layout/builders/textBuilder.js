@@ -6,25 +6,22 @@ import { resolveValue } from "./resolveValue.js"
 
 export function buildTextNode(config, context) {
     const {
-   
         metrics,
         owner,
         currentY,
-        
         contentX,
         contentWidth
     } = context
    
     const reading = metrics?.reading ?? {}
 const type = resolveValue(config.type, context) ?? "text"
-const x = resolveValue(config.x, context) ?? contentX ?? metrics.padding
+
 const worldY = resolveValue(config.worldY, context) ?? 
-currentY
-const baseWidth =
-        resolveValue(config.width, context) ?? contentWidth ?? metrics.contentWidth
-    const maxReadableWidth =
-        resolveValue(config.maxReadableWidth, context) ?? reading.maxReadableWidth ?? baseWidth
+currentY +4
+const baseWidth = resolveValue(config.width, context) ?? contentWidth ?? metrics.contentWidth
+    const maxReadableWidth =  resolveValue(config.maxReadableWidth, context) ?? reading.maxReadableWidth ?? baseWidth
     const width = Math.min(baseWidth, maxReadableWidth)
+    const x = resolveValue(config.x, context) ?? metrics.padding + (width) / 2
 const typography = resolveValue(config.typography, context) ?? (type === "heading" ? "heading" : "body")
 
 const text = resolveValue(config.value ?? config.text, context)

@@ -46,7 +46,8 @@ export const CATEGORY_METADATA = {
     icon: "💰",
     description: "Learn about personal finance, investing and money management.",
     difficulty: "All levels",
-    color: "#f97316"
+    color: "#f97316",
+    popularity: 100
   },
 };
 

@@ -1,3 +1,11 @@
+/**
+ * Lifecycle and communication base for engine modules.
+ *
+ * Subclasses own one infrastructure concern and publish
+ * selected APIs through contextExports().
+ */
+
+
 export class baseModule{
     static lifeCycleModule = true
     constructor(engine) {

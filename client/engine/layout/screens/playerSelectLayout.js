@@ -1,5 +1,5 @@
 
-import { CATEGORY_METADATA, DEFAULT_CATEGORY_METADATA } from "../config/categoryMetadata.js"
+
 import { PLAYER_SELECT_LAYOUT } from "../config/playerSelect.js"
 import { prepareCategories } from "../createLayouts/categoryHelpers.js"
 import { BaseScreenLayout } from "./basicScreenLayout.js"

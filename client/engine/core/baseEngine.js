@@ -1,3 +1,11 @@
+/**
+ * Core runtime for modules, context, commands, events, and transactions.
+ *
+ * BaseEngine deliberately contains no application-specific behavior.
+ * Features and modules provide behavior through registration.
+ */
+
+
 export class BaseEngine {
   constructor() {
     this.id = 'engine'

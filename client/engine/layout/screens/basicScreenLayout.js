@@ -19,13 +19,14 @@ export class BaseScreenLayout {
 
     compile(config, context) {
         this.clear()
-
+console.log('compiling layout for', this.owner, 'with config', context)
       const result =  compileLayout(config, {
             ...context,
-            layout: this.layout,
-            engine: this.engine,
+            // layout: this.layout,
+            // engine: this.engine,
             owner: this.owner
         })
+        console.log('compile result', result)
  for (const node of result.nodes) {
         this.layout.layoutNodes.set(node.id, node)
     }

@@ -41,23 +41,20 @@ const type = config.type ?? "nameInput";
         defaultPlaceholders[type] ?? "Enter text..."
     );
 const inputLayout = metrics.nameInput;
+const width = resolve( config.width, Math.min(inputLayout.width, contentWidth ?? metrics.contentWidth));
+    const height = resolve(config.height, inputLayout.height);
+    const x = resolve(config.x, contentX ?? metrics.padding) + width / 2;
+    const worldY = resolve(config.worldY, currentY);
     const node = createNameInputNode({
         id: config.id,
         owner: config.owner ?? owner,
 
         surveyId: resolve(config.surveyId),
         sectionId: resolve(config.sectionId),
-
-        x: resolve(config.x, contentX ?? metrics.padding),
-        worldY: resolve(config.worldY, currentY),
-
-        width: resolve(
-            config.width,
-            Math.min(inputLayout.width, contentWidth ?? metrics.contentWidth)
-        ),
-
-        height: resolve(config.height, inputLayout.height),
-
+        x,
+        worldY,
+        width,
+        height,
         color: resolve(config.color, "#ffffff"),
 
         text: type === "passwordInput"
