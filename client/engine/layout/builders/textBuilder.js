@@ -21,7 +21,7 @@ currentY +4
 const baseWidth = resolveValue(config.width, context) ?? contentWidth ?? metrics.contentWidth
     const maxReadableWidth =  resolveValue(config.maxReadableWidth, context) ?? reading.maxReadableWidth ?? baseWidth
     const width = Math.min(baseWidth, maxReadableWidth)
-    const x = resolveValue(config.x, context) ?? metrics.padding + (width) / 2
+    const x = resolveValue(config.x, context) ?? contentX?? metrics.padding + metrics.gap
 const typography = resolveValue(config.typography, context) ?? (type === "heading" ? "heading" : "body")
 
 const text = resolveValue(config.value ?? config.text, context)

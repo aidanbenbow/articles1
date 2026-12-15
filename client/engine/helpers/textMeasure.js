@@ -1,4 +1,5 @@
 import { getTextMeasurementContext } from "../draw/textMeasurement.js"
+import { getTypography } from "../draw/typographyHelpers.js";
 
 export function setMeasurementFont(ctx, typography) {
     if (!ctx) return;
@@ -50,4 +51,22 @@ export function measureTextByStyle(
         text,
         typo
     )
+}
+
+export function measureIntrinsicTextWidth(config, context) {
+    const role = config.typography ?? "body";
+    const typo = getTypography(context, role);
+
+    const text = config.value ?? config.text ?? "";
+    const padding = config.padding ?? 0;
+
+    return measureTextWithPadding(
+        text,
+        {
+            weight: typo.weight,
+            size: typo.size,
+            family: typo.family
+        },
+        padding
+    );
 }

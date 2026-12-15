@@ -2,6 +2,7 @@
 const XP_PER_LEVEL = 500;
 
 function getPlayerInitials(user) {
+   
     const name =
         user?.displayName ||
         user?.name ||
@@ -41,7 +42,7 @@ export const Player_Profile_LAYOUT = {
     } = {}) => {
 
         const user = appState.user || {};
-
+ 
         const totalXP = Number(playerStats.totalXP || 0);
         const level = Math.floor(totalXP / XP_PER_LEVEL) + 1;
         const currentLevelXP = totalXP % XP_PER_LEVEL;
@@ -72,13 +73,20 @@ export const Player_Profile_LAYOUT = {
                 id: 'profile-header',
                 type: 'card',
                 owner: 'playerProfile',
-                layout: 'content',
+              layout: {
+    type: "horizontal",
+    wrap: true,
+    gap: 12,
+    rowGap: 8,
+    defaultChildWidth: 100
+},
                 children: [
                     {
                         id: 'profile-avatar',
                         type: 'text',
                         typography: 'title',
                         color: 'primary',
+                         width: 48,
                         value: getPlayerInitials(user)
                     },
                     {
@@ -86,6 +94,7 @@ export const Player_Profile_LAYOUT = {
                         type: 'text',
                         typography: 'title',
                         color: 'heading',
+                         width: 140,
                         value: user.displayName ||
                             user.name ||
                             user.email ||
@@ -125,14 +134,20 @@ export const Player_Profile_LAYOUT = {
                 id: 'profile-statistics',
                 type: 'card',
                 owner: 'playerProfile',
-                layout: 'content',
+                layout: {
+        type: 'grid',
+        columns: 2,
+        gap: 12,
+        rowGap: 10
+    },
                 children: [
                     {
                         id: 'statistics-title',
                         type: 'text',
                         typography: 'title',
                         color: 'heading',
-                        value: '📊 Learning Statistics'
+                        value: '📊 Learning Statistics',
+                        columnSpan: 2
                     },
                     {
                         id: 'statistics-completed',
@@ -153,110 +168,137 @@ export const Player_Profile_LAYOUT = {
                         type: 'text',
                         typography: 'body',
                         color: 'text',
-                        value: `⏱ Learning Time: ${learningTime}`
+                        value: `⏱ Learning Time: ${learningTime}`,
+                        columnSpan: 2
                     }
                 ]
             },
+{
+    id: 'profile-achievements',
+    type: 'card',
+    owner: 'playerProfile',
+    layout: {
+        type: 'grid',
+        columns: 2,
+        gap: 12,
+        rowGap: 12
+    },
+    children: [
+        {
+            id: 'achievements-title',
+            type: 'text',
+            typography: 'title',
+            color: 'heading',
+            value: '🏆 Achievements',
+            columnSpan: 2
+        },
 
-            // ACHIEVEMENTS
-            {
-                id: 'profile-achievements',
+        ...(achievements.length
+            ? achievements.map(achievement => ({
+                id: `achievement-${achievement.id}`,
                 type: 'card',
-                owner: 'playerProfile',
-                layout: 'content',
+                layout: 'vertical',
                 children: [
                     {
-                        id: 'achievements-title',
-                        type: 'text',
-                        typography: 'title',
-                        color: 'heading',
-                        value: '🏆 Achievements'
-                    },
-
-                    ...(achievements.length
-                        ? achievements.map(achievement => ({
-                            id: `achievement-${achievement.id}`,
-                            type: 'text',
-                            typography: 'body',
-                            color: achievement.unlocked
-                                ? 'text'
-                                : 'muted',
-                            value: `${achievement.unlocked ? '🏅' : '🔒'} ${achievement.title} — ${achievement.description}`
-                        }))
-                        : [{
-                            id: 'achievements-empty',
-                            type: 'text',
-                            typography: 'body',
-                            color: 'muted',
-                            value: 'Complete lessons to unlock achievements!'
-                        }]
-                    )
-                ]
-            },
-
-            // WEEKLY LEADERBOARD
-            {
-                id: 'profile-weekly-leaderboard',
-                type: 'card',
-                owner: 'playerProfile',
-                layout: 'content',
-                children: [
-                    {
-                        id: 'profile-weekly-title',
-                        type: 'text',
-                        typography: 'title',
-                        color: 'heading',
-                        value: '🏅 Weekly Leaderboard'
-                    },
-                    {
-                        id: 'profile-weekly-rank',
                         type: 'text',
                         typography: 'body',
-                        color: 'text',
-                        value: userRank
-                            ? `Your weekly position: #${userRank}`
-                            : 'You have not been ranked this week yet.'
+                        color: achievement.unlocked ? 'text' : 'muted',
+                        value: `${achievement.unlocked ? '🏅' : '🔒'} ${achievement.title}`
                     },
                     {
-                        id: 'profile-weekly-week',
                         type: 'text',
-                        typography: 'body',
+                        typography: 'small',
                         color: 'muted',
-                        value: `Week ${weeklyLeaderboard?.weekKey || ''}`
+                        value: achievement.description
                     }
                 ]
-            },
-
-            // NAVIGATION
-            {
-                id: 'profile-navigation',
-                type: 'card',
-                owner: 'playerProfile',
-                layout: 'content',
-                children: [
-                    {
-                        id: 'profile-continue',
-                        type: 'button',
-                        action: 'browseLessons',
-                        text: 'Continue Learning',
-                        width: 200
-                    },
-                    {
-                        id: 'profile-analytics',
-                        type: 'button',
-                        action: 'openAnalytics',
-                        text: 'View Analytics',
-                        width: 200
-                    },
-                    {
-                        id: 'profile-home',
-                        type: 'button',
-                        action: 'goHome',
-                        text: 'Back to Home',
-                        width: 200
-                    }
-                ]
-            }
+            }))
+            : [{
+                id: 'achievements-empty',
+                type: 'text',
+                typography: 'body',
+                color: 'muted',
+                value: 'Complete lessons to unlock achievements!',
+                columnSpan: 2
+            }]
+        )
+    ]
+},
+// WEEKLY LEADERBOARD
+{
+    id: 'profile-weekly-leaderboard',
+    type: 'card',
+    owner: 'playerProfile',
+    layout: {
+        type: 'grid',
+        columns: 2,
+        gap: 12,
+        rowGap: 8
+    },
+    children: [
+        {
+            id: 'profile-weekly-title',
+            type: 'text',
+            typography: 'title',
+            color: 'heading',
+            value: '🏅 Weekly Leaderboard',
+            columnSpan: 2
+        },
+        {
+            id: 'profile-weekly-rank',
+            type: 'text',
+            typography: 'body',
+            color: 'text',
+            value: userRank
+                ? `Your weekly position: #${userRank}`
+                : 'You have not been ranked this week yet.',
+            columnSpan: 2
+        },
+        {
+            id: 'profile-weekly-week',
+            type: 'text',
+            typography: 'body',
+            color: 'muted',
+            value: `Week ${weeklyLeaderboard?.weekKey || ''}`,
+            columnSpan: 2
+        }
+    ]
+},
+      // NAVIGATION
+{
+    id: 'profile-navigation',
+    type: 'card',
+    owner: 'playerProfile',
+    layout: {
+        type: 'horizontal',
+        wrap: true,
+        gap: 12,
+        rowGap: 12
+    },
+    children: [
+        {
+            id: 'profile-continue',
+            type: 'button',
+            action: 'browseLessons',
+            text: 'Continue Learning',
+            width: 200
+        },
+        {
+            id: 'profile-analytics',
+            type: 'button',
+            action: 'openAnalytics',
+            text: 'View Analytics',
+            width: 200
+        },
+        {
+            id: 'profile-home',
+            type: 'button',
+            action: 'goHome',
+            text: 'Back to Home',
+            width: 200
+        }
+    ]
+}
         ];
     }
 };

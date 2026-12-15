@@ -15,7 +15,7 @@ const disabled = resolveValue(
         context
     )
     const width = config.width ?? contentWidth ?? metrics.contentWidth
-const x = resolveValue(config.x, context) ??  metrics.padding + (contentWidth - width) / 2
+const x = resolveValue(config.x, context) ?? contentX ??  metrics.padding + (contentWidth - width) / 2
 const buttonStyle = completed
         ? metrics.buttonStyles.completed
         : disabled
