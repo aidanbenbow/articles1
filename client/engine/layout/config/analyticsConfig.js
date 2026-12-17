@@ -57,13 +57,22 @@ export const ANALYTICS_LAYOUT = {
             context.engine.context.getLessonAnalyticsService()
 
         const completionRate = analytics.getCompletionRate()
-const difficulty = analytics.getDifficultyDistribution()
-const completedLessons = analytics.getAllProgress().filter(
-    record => record.status === 'completed'
-).length
-const leaderboard =
-    context.engine.context.getLeaderboard?.() ?? { players: [] }
-    console.log(leaderboard)
+        const difficulty = analytics.getDifficultyDistribution()
+        const completedLessons = analytics.getAllProgress().filter(
+            record => record.status === 'completed'
+        ).length
+        const averageActiveTime = analytics.getAverageActiveTime()
+        const averageEstimatedDuration = analytics.getAverageEstimatedDuration()
+        const difficultyItems = [
+            { key: 'easy', label: 'Easy', color: '#16a34a' },
+            { key: 'medium', label: 'Medium', color: '#d97706' },
+            { key: 'hard', label: 'Hard', color: '#dc2626' }
+        ]
+        const leaderboard =
+            context.engine.context.getLeaderboard?.() ?? { players: [] }
+        const players = Array.isArray(leaderboard)
+            ? leaderboard
+            : (leaderboard.players ?? [])
         return [
             {
                 id: 'analytics-header',
