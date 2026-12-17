@@ -272,8 +272,8 @@ export const ANALYTICS_LAYOUT = {
             {
                 id: 'analytics-back-button',
                 type: 'button',
-                text: 'Back to category',
-                action: 'returnToCategory',
+                text: 'Back to categories',
+                action: 'browseLessons',
                 kind: 'lessonButton',
                 height: 48
             }
