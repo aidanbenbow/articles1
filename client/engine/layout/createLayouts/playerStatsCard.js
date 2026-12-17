@@ -11,31 +11,30 @@ export function playerStatsCardLayout(context) {
         ? Math.round((completed / total) * 100)
         : 0;
 
-    const metricCard = (id, label, value, accent, surface) => ({
-        id: `stats-metric-${id}`,
+    const stat = (id, value, label, color) => ({
+        id: `stats-${id}`,
         type: 'card',
-        padding: 10,
+        padding: 5,
         style: {
             card: {
-                radius: 11,
-                surface,
-                borderColor: '#e2e8f0',
-                borderWidth: 1,
+                radius: 7,
+                surface: '#f8fafc',
+                borderWidth: 0,
                 shadowBlur: 0,
                 shadowOffsetY: 0
             }
         },
-        layout: { type: 'vertical', gap: 3 },
+        layout: { type: 'vertical', gap: 1 },
         children: [
             {
-                id: `stats-metric-${id}-value`,
+                id: `stats-${id}-value`,
                 type: 'text',
-                typography: 'categoryTitle',
-                color: accent,
-                value
+                typography: 'categoryMeta',
+                color,
+                value: String(value)
             },
             {
-                id: `stats-metric-${id}-label`,
+                id: `stats-${id}-label`,
                 type: 'text',
                 typography: 'categoryMeta',
                 color: 'muted',
@@ -49,56 +48,32 @@ export function playerStatsCardLayout(context) {
         type: 'card',
         kind: 'playerStatsCard',
         color: '#ffffff',
-        padding: 14,
+        padding: 8,
         style: {
             card: {
-                radius: 16,
+                radius: 12,
                 surface: '#ffffff',
                 borderColor: '#e2e8f0',
                 borderWidth: 1,
-                shadowBlur: 2,
-                shadowOffsetY: 1
+                shadowBlur: 0,
+                shadowOffsetY: 0
             }
         },
-        layout: { type: 'vertical', gap: 9 },
+        layout: { type: 'vertical', gap: 5 },
         children: [
             {
                 id: 'stats-heading',
                 type: 'text',
-                typography: 'heading',
+                typography: 'categoryMeta',
                 color: 'heading',
-                value: 'Your learning at a glance'
+                value: 'YOUR LEARNING'
             },
             {
-                id: 'stats-progress-card',
-                type: 'card',
-                padding: 10,
-                style: {
-                    card: {
-                        radius: 11,
-                        surface: '#eff6ff',
-                        borderWidth: 0,
-                        shadowBlur: 0,
-                        shadowOffsetY: 0
-                    }
-                },
-                layout: { type: 'vertical', gap: 4 },
-                children: [
-                    {
-                        id: 'stats-completed',
-                        type: 'text',
-                        typography: 'categoryTitle',
-                        color: '#1d4ed8',
-                        value: `${completed} of ${total} lessons completed`
-                    },
-                    {
-                        id: 'stats-completion-caption',
-                        type: 'text',
-                        typography: 'categoryMeta',
-                        color: 'muted',
-                        value: `${completion}% complete  ·  ${notStarted} not started`
-                    }
-                ]
+                id: 'stats-progress-summary',
+                type: 'text',
+                typography: 'categoryMeta',
+                color: '#1d4ed8',
+                value: `${completed}/${total} lessons complete  ·  ${completion}%`
             },
             {
                 id: 'stats-metrics-grid',
@@ -116,15 +91,15 @@ export function playerStatsCardLayout(context) {
                 layout: {
                     type: 'grid',
                     columns: 2,
-                    gap: 8,
-                    rowGap: 8,
-                    columnGap: 8
+                    gap: 4,
+                    rowGap: 4,
+                    columnGap: 4
                 },
                 children: [
-                    metricCard('in-progress', 'In progress', inProgress, '#2563eb', '#f8fafc'),
-                    metricCard('experience', 'XP earned', xp.toLocaleString(), '#a16207', '#fffbeb'),
-                    metricCard('time', 'Learning time', `${activeMinutes} min`, '#0f766e', '#f0fdfa'),
-                    metricCard('completed', 'Lessons completed', completed, '#15803d', '#f0fdf4')
+                    stat('in-progress', inProgress, 'In progress', '#2563eb'),
+                    stat('experience', xp.toLocaleString(), 'XP earned', '#a16207'),
+                    stat('time', `${activeMinutes}m`, 'Learning time', '#0f766e'),
+                    stat('not-started', notStarted, 'Not started', '#64748b')
                 ]
             }
         ]
