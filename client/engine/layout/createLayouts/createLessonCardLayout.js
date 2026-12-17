@@ -17,24 +17,30 @@ export function createLessonCardLayout(article, recommended = false) {
         null;
 
     const isCompleted = article.completed === true;
+    const metadata = [
+        difficulty,
+        duration != null ? `${duration} min` : null,
+        participantCount != null ? `${participantCount} learners` : null
+    ].filter(Boolean).join('  ·  ');
 
     return {
         id: `lesson-card-${article.articleId}`,
         type: 'card',
         kind: recommended ? 'featuredLessonCard' : 'lessonCard',
-        padding: 16,
+        padding: 12,
         style: {
             card: {
-                radius: recommended ? 16 : 14,
+                radius: recommended ? 14 : 12,
                 surface: recommended ? '#eff6ff' : (isCompleted ? '#f0fdf4' : '#ffffff'),
                 borderColor: recommended ? '#93c5fd' : (isCompleted ? '#bbf7d0' : '#e5e7eb'),
                 borderWidth: recommended ? 2 : 1,
-                shadowBlur: recommended ? 5 : 1,
-                shadowOffsetY: recommended ? 2 : 0
+                shadowBlur: recommended ? 3 : 0,
+                shadowOffsetY: recommended ? 1 : 0
             }
         },
         layout: {
-            gap: 8
+            type: 'vertical',
+            gap: 5
         },
         children: [
             ...(recommended ? [{
@@ -42,7 +48,7 @@ export function createLessonCardLayout(article, recommended = false) {
                 type: 'text',
                 typography: 'caption',
                 color: '#1d4ed8',
-                value: 'RECOMMENDED NEXT LESSON'
+                value: 'RECOMMENDED NEXT'
             }] : []),
             {
                 id: `lesson-title-${article.articleId}`,
@@ -54,43 +60,48 @@ export function createLessonCardLayout(article, recommended = false) {
             ...(article.description ? [{
                 id: `lesson-description-${article.articleId}`,
                 type: 'text',
-                typography: 'paragraph',
+                typography: 'caption',
                 color: 'text',
                 value: article.description
             }] : []),
             {
-                id: `lesson-difficulty-${article.articleId}`,
-                type: 'text',
-                typography: 'caption',
-                color: 'muted',
-                value: `Difficulty: ${difficulty}`
-            },
-            ...(participantCount != null ? [{
-                id: `lesson-popularity-${article.articleId}`,
-                type: 'text',
-                typography: 'caption',
-                color: 'muted',
-                value: `${participantCount} learners`
-            }] : []),
-            ...(duration != null ? [{
-                id: `lesson-duration-${article.articleId}`,
-                type: 'text',
-                typography: 'caption',
-                color: 'muted',
-                value: `${duration} min`
-            }] : []),
-            {
-                id: `lesson-action-${article.articleId}`,
-                type: 'button',
-                action: 'openLesson',
-                articleId: article.articleId,
-                completed: isCompleted,
-                text: isCompleted
-                    ? 'Review lesson →'
-                    : recommended
-                        ? 'Start this lesson →'
-                        : 'Open lesson →',
-                height: 44
+                id: `lesson-footer-${article.articleId}`,
+                type: 'card',
+                padding: 0,
+                style: {
+                    card: {
+                        surface: recommended ? '#eff6ff' : (isCompleted ? '#f0fdf4' : '#ffffff'),
+                        borderWidth: 0,
+                        radius: 0
+                    }
+                },
+                layout: {
+                    type: 'horizontal',
+                    gap: 10
+                },
+                children: [
+                    {
+                        id: `lesson-meta-${article.articleId}`,
+                        type: 'text',
+                        typography: 'caption',
+                        color: 'muted',
+                        value: metadata
+                    },
+                    {
+                        id: `lesson-action-${article.articleId}`,
+                        type: 'button',
+                        action: 'openLesson',
+                        articleId: article.articleId,
+                        completed: isCompleted,
+                        width: 170,
+                        height: 36,
+                        text: isCompleted
+                            ? 'Review →'
+                            : recommended
+                                ? 'Start lesson →'
+                                : 'Open lesson →'
+                    }
+                ]
             }
         ]
     };
