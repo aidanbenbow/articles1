@@ -12,6 +12,8 @@ export const CATEGORY_LESSONS_LAYOUT = {
         const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
         const nextLesson = lessons.find(article => !article.completed);
 
+        // Render each lesson exactly once. The next incomplete lesson is
+        // highlighted in the main list rather than repeated in a separate section.
         const lessonNodes = lessons.map(article =>
             createLessonCardLayout(article, article.articleId === nextLesson?.articleId)
         );
@@ -99,22 +101,12 @@ export const CATEGORY_LESSONS_LAYOUT = {
                     }
                 ]
             },
-            ...(nextLesson ? [
-                {
-                    id: 'next-lesson-label',
-                    type: 'text',
-                    typography: 'heading',
-                    color: 'heading',
-                    value: 'Recommended next'
-                },
-                createLessonCardLayout(nextLesson, true)
-            ] : []),
             {
                 id: 'lesson-list-heading',
                 type: 'text',
                 typography: 'heading',
                 color: 'heading',
-                value: total > 0 ? 'All lessons' : 'No lessons available'
+                value: total > 0 ? 'Your lessons' : 'No lessons available'
             },
             {
                 id: 'lesson-list-description',
@@ -122,7 +114,7 @@ export const CATEGORY_LESSONS_LAYOUT = {
                 typography: 'caption',
                 color: 'muted',
                 value: total > 0
-                    ? 'Lessons are ordered to guide you from easier topics to more challenging ones.'
+                    ? 'Your recommended next lesson is highlighted. Unfinished lessons appear first, ordered by difficulty.'
                     : 'There are currently no lessons in this category.'
             },
             ...lessonNodes,
