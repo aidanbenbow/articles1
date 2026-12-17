@@ -12,7 +12,7 @@ const completedLessons = analytics.getAllProgress().filter(
 ).length
 const leaderboard =
     context.engine.context.getLeaderboard?.() ?? { players: [] }
-    console.log(leaderboard)
+    
         return [
             {
                 id: 'analytics-title',

@@ -28,6 +28,18 @@ export const HOME_LAYOUT = {
                         ? `Welcome back, ${appState.user.displayName || appState.user.email || ''}!`
                         : 'Create an account or log in to continue.'
                 },
+                // HORIZONTAL BUTTON CARD
+        {
+            id: 'home-navigation',
+            type: 'card',
+            owner: 'home',
+            layout: {
+                type: 'horizontal',
+                wrap: true,
+                gap: 12,
+                rowGap: 12
+            },
+            children: [
 ...(appState.user
                     ? [
                         {
@@ -69,7 +81,9 @@ export const HOME_LAYOUT = {
                         }
                     ])
             ]
-        },
+        }
+         ]
+},
         {
             id: 'weekly-leaderboard',
                 type: 'card',

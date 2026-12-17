@@ -7,7 +7,7 @@ export function registerUserHandlers(app, userService) {
     app.get("/api/users/me", requireAuth, async (req, res) => {
         try {
          const attributes = await getCognitoUserAttributes(req.user.accessToken);
-         
+        
           const displayName =
                 attributes.name ||
                 attributes.given_name ||

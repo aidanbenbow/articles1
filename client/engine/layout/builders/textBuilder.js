@@ -6,12 +6,7 @@ import { resolveValue } from "./resolveValue.js"
 
 export function buildTextNode(config, context) {
     const {
-        metrics,
-        owner,
-        currentY,
-        contentX,
-        contentWidth
-    } = context
+        metrics, owner, currentY, contentX, contentWidth} = context
    
     const reading = metrics?.reading ?? {}
 const type = resolveValue(config.type, context) ?? "text"

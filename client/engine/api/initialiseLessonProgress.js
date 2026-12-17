@@ -77,9 +77,6 @@ export async function initializeLessonProgress(
     // It is not sent to the backend.
     progressStore.replaceForUser(userId, records);
 
-    console.log(
-        `Loaded ${records.length} lesson progress records for ${userId}`
-    );
 
     return progressStore;
 }

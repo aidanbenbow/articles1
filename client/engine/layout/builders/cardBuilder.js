@@ -10,7 +10,7 @@ export function buildCardNode(config, context) {
     resolveValue(config.padding, context) ??
     (config.kind === 'categoryCard'
         ? metrics.categoryCardPadding
-        : 0)
+        : 10)
 
     const x = config.x ?? context.contentX ?? metrics.padding
 const width = config.width ?? context.contentWidth ?? metrics.contentWidth
