@@ -69,13 +69,6 @@ export const CATEGORY_LESSONS_LAYOUT = {
                         value: `Progress · ${completed}/${total} completed (${percentage}%)`
                     },
                     {
-                        id: 'progress-summary',
-                        type: 'text',
-                        typography: 'body',
-                        color: 'text',
-                        value: ''
-                    },
-                    {
                         id: 'category-progress',
                         type: 'progress',
                         value: percentage,
