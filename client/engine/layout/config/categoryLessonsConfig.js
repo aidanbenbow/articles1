@@ -22,10 +22,10 @@ export const CATEGORY_LESSONS_LAYOUT = {
             {
                 id: 'category-header-card',
                 type: 'card',
-                padding: 20,
+                padding: 12,
                 style: {
                     card: {
-                        radius: 18,
+                        radius: 14,
                         surface: '#172554',
                         borderColor: '#172554',
                         borderWidth: 1
@@ -46,22 +46,15 @@ export const CATEGORY_LESSONS_LAYOUT = {
                         color: '#ffffff',
                         value: selectedCategory || 'Your category'
                     },
-                    {
-                        id: 'category-intro',
-                        type: 'text',
-                        typography: 'body',
-                        color: '#dbeafe',
-                        value: 'Build your knowledge one lesson at a time.'
-                    }
                 ]
             },
             {
                 id: 'category-progress-card',
                 type: 'card',
-                padding: 16,
+                padding: 10,
                 style: {
                     card: {
-                        radius: 16,
+                        radius: 12,
                         surface: '#ffffff',
                         borderColor: '#e5e7eb',
                         borderWidth: 1
@@ -71,34 +64,23 @@ export const CATEGORY_LESSONS_LAYOUT = {
                     {
                         id: 'progress-heading',
                         type: 'text',
-                        typography: 'heading',
+                        typography: 'body',
                         color: 'heading',
-                        value: 'Your progress'
+                        value: `Progress · ${completed}/${total} completed (${percentage}%)`
                     },
                     {
                         id: 'progress-summary',
                         type: 'text',
                         typography: 'body',
                         color: 'text',
-                        value: `${completed} of ${total} lessons completed · ${percentage}%`
+                        value: ''
                     },
                     {
                         id: 'category-progress',
                         type: 'progress',
                         value: percentage,
-                        height: 12
+                        height: 6
                     },
-                    {
-                        id: 'progress-encouragement',
-                        type: 'text',
-                        typography: 'caption',
-                        color: 'muted',
-                        value: percentage === 100
-                            ? 'Excellent work — you have completed this category.'
-                            : percentage >= 50
-                                ? 'You are making great progress. Keep it going!'
-                                : 'Every lesson is a step forward. Start with the next lesson below.'
-                    }
                 ]
             },
             {
