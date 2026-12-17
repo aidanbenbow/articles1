@@ -72,6 +72,7 @@ export const Player_Profile_LAYOUT = {
             {
                 id: 'profile-header',
                 type: 'card',
+                padding: 10,
                 owner: 'playerProfile',
               layout: {
     type: "horizontal",
@@ -133,6 +134,7 @@ export const Player_Profile_LAYOUT = {
             {
                 id: 'profile-statistics',
                 type: 'card',
+                padding: 10,
                 owner: 'playerProfile',
                 layout: {
         type: 'grid',
@@ -176,12 +178,13 @@ export const Player_Profile_LAYOUT = {
 {
     id: 'profile-achievements',
     type: 'card',
+    padding: 10,
     owner: 'playerProfile',
     layout: {
         type: 'grid',
         columns: 2,
-        gap: 12,
-        rowGap: 12
+        gap: 6,
+        rowGap: 6
     },
     children: [
         {
@@ -197,11 +200,13 @@ export const Player_Profile_LAYOUT = {
             ? achievements.map(achievement => ({
                 id: `achievement-${achievement.id}`,
                 type: 'card',
-                layout: 'vertical',
+                padding: 7,
+                style: { card: { radius: 9, surface: achievement.unlocked ? '#F4F8FF' : '#F7F7F8', borderColor: '#E5E7EB', borderWidth: 1, shadowBlur: 0 } },
+                layout: { type: 'vertical', gap: 3 },
                 children: [
                     {
                         type: 'text',
-                        typography: 'body',
+                        typography: 'small',
                         color: achievement.unlocked ? 'text' : 'muted',
                         value: `${achievement.unlocked ? '🏅' : '🔒'} ${achievement.title}`
                     },
@@ -228,6 +233,7 @@ export const Player_Profile_LAYOUT = {
 {
     id: 'profile-weekly-leaderboard',
     type: 'card',
+    padding: 10,
     owner: 'playerProfile',
     layout: {
         type: 'grid',
@@ -268,6 +274,7 @@ export const Player_Profile_LAYOUT = {
 {
     id: 'profile-navigation',
     type: 'card',
+    padding: 8,
     owner: 'playerProfile',
     layout: {
         type: 'horizontal',
