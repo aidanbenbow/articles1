@@ -10,62 +10,107 @@ export const categoryCardsLayout = (context) => {
             totalLessons
         } = categoryData;
 
+        const surface = completed ? '#f0fdf4' : '#ffffff';
+        const borderColor = completed ? '#bbf7d0' : '#e5e7eb';
+
         return {
             id: `category-card-${category}`,
             type: 'card',
             kind: 'categoryCard',
-            color: completed
-                ? metadata.completedColor ?? '#e8f5e9'
-                : metadata.color,
+            padding: 12,
+            style: {
+                card: {
+                    radius: 14,
+                    surface,
+                    borderColor,
+                    borderWidth: 1,
+                    shadowBlur: 0,
+                    shadowOffsetY: 0
+                }
+            },
+            layout: {
+                type: 'vertical',
+                gap: 5
+            },
             children: [
                 {
-                    id: `category-icon-${category}`,
-                    type: 'text',
-                    typography: 'categoryTitle',
-                    color: 'heading',
-                    value: metadata.icon
+                    id: `category-heading-row-${category}`,
+                    type: 'card',
+                    padding: 0,
+                    style: {
+                        card: {
+                            surface,
+                            borderWidth: 0,
+                            radius: 0
+                        }
+                    },
+                    layout: {
+                        type: 'horizontal',
+                        gap: 8
+                    },
+                    children: [
+                        {
+                            id: `category-icon-${category}`,
+                            type: 'text',
+                            width: 30,
+                            typography: 'categoryTitle',
+                            color: 'heading',
+                            value: metadata.icon
+                        },
+                        {
+                            id: `category-title-${category}`,
+                            type: 'text',
+                            typography: 'categoryTitle',
+                            color: 'heading',
+                            value: category
+                        }
+                    ]
                 },
-                {
-                    id: `category-title-${category}`,
-                    type: 'text',
-                    typography: 'categoryTitle',
-                    paragraphGap: 2,
-                    color: 'heading',
-                    value: category
-                },
-                {
+                ...(metadata.description ? [{
                     id: `category-description-${category}`,
                     type: 'text',
                     typography: 'categoryDescription',
-                    paragraphGap: 2,
+                    paragraphGap: 1,
                     color: 'text',
                     value: metadata.description
-                },
+                }] : []),
                 {
-                    id: `category-count-${category}`,
-                    type: 'text',
-                    typography: 'categoryMeta',
-                    paragraphGap: 2,
-                    color: 'muted',
-                    value: `${totalLessons} lessons available`
-                },
-                {
-                    id: `category-progress-${category}`,
-                    type: 'text',
-                    typography: 'categoryMeta',
-                    paragraphGap: 2,
-                    color: 'muted',
-                    value: `${completedLessons}/${totalLessons} lessons completed`
-                },
-                {
-                    id: `category-button-${category}`,
-                    type: 'button',
-                    kind: 'lessonOption',
-                    action: 'openCategory',
-                    category,
-                    text: completed
-                        ? 'Review category'
-                        : 'Explore category'
+                    id: `category-footer-${category}`,
+                    type: 'card',
+                    padding: 0,
+                    style: {
+                        card: {
+                            surface,
+                            borderWidth: 0,
+                            radius: 0
+                        }
+                    },
+                    layout: {
+                        type: 'horizontal',
+                        gap: 8,
+                        wrap: true
+                    },
+                    children: [
+                        {
+                            id: `category-progress-${category}`,
+                            type: 'text',
+                            typography: 'categoryMeta',
+                            color: 'muted',
+                            value: `${completedLessons}/${totalLessons} completed`
+                        },
+                        {
+                            id: `category-button-${category}`,
+                            type: 'button',
+                            kind: 'lessonOption',
+                            action: 'openCategory',
+                            category,
+                            width: 150,
+                            height: 36,
+                            text: completed
+                                ? 'Review →'
+                                : 'Explore →'
+                        }
+                    ]
                 }
             ]
         };
