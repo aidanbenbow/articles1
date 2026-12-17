@@ -77,7 +77,8 @@ export function createLessonCardLayout(article, recommended = false) {
                 },
                 layout: {
                     type: 'horizontal',
-                    gap: 10
+                    gap: 10,
+                    wrap: true
                 },
                 children: [
                     {
