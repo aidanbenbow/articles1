@@ -84,7 +84,7 @@ export function drawRect(
 
 export function drawButton(ctx, text,x,y,width,height) {
 
-    ctx.fillStyle = '#333'
+    ctx.fillStyle = DRAWING_CONSTANTS.colors.button
 
     ctx.fillRect(
         x,
@@ -93,8 +93,8 @@ export function drawButton(ctx, text,x,y,width,height) {
         height
     )
 
-    ctx.fillStyle = '#fff'
-    ctx.font = '16px Arial'
+    ctx.fillStyle = DRAWING_CONSTANTS.colors.buttonText
+    ctx.font = DRAWING_CONSTANTS.fonts.button
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
 
@@ -105,7 +105,7 @@ export function drawButton(ctx, text,x,y,width,height) {
 export function drawLessonCard(ctx,lesson,progress,x,y,width
 ) {
 
-    ctx.fillStyle = '#e0e0e0'
+    ctx.fillStyle = DRAWING_CONSTANTS.colors.lessonCardBackground
 
     ctx.fillRect(
         x,
@@ -117,19 +117,19 @@ export function drawLessonCard(ctx,lesson,progress,x,y,width
     drawTextBlock(
         ctx,
         lesson.title,
-        x + 20,
-        y + 20,
-        width - 40,
-        22
+        x + DRAWING_CONSTANTS.lessonCard.padding,
+        y + DRAWING_CONSTANTS.lessonCard.padding,
+        width - DRAWING_CONSTANTS.lessonCard.padding * 2,
+        DRAWING_CONSTANTS.fontSizes.subheader
     )
 
     drawTextBlock(
         ctx,
         lesson.description || '',
-        x + 20,
+        x + DRAWING_CONSTANTS.lessonCard.padding,
         y + 50,
-        width - 40,
-        16
+        width - DRAWING_CONSTANTS.lessonCard.padding * 2,
+        DRAWING_CONSTANTS.fontSizes.body
     )
 
     const status =
@@ -142,10 +142,10 @@ export function drawLessonCard(ctx,lesson,progress,x,y,width
     drawTextBlock(
         ctx,
         status,
-        x + 20,
+        x + DRAWING_CONSTANTS.lessonCard.padding,
         y + 85,
-        width - 40,
-        14
+        width - DRAWING_CONSTANTS.lessonCard.padding * 2,
+        DRAWING_CONSTANTS.fontSizes.small
     )
 }
 
@@ -336,7 +336,7 @@ export function drawImagePlaceholder(ctx,x,y,size) {
     )
 
     ctx.fillStyle =
-        '#f3f4f6'
+        DESIGN_TOKENS.colors.statBackground
 
     ctx.fill()
 }
@@ -348,9 +348,9 @@ export function drawContinueContent( ctx, node, x, y, width, height, compact = f
      * EYEBROW
      */
 
-    ctx.font ='600 11px sans-serif'
+    ctx.font = DRAWING_CONSTANTS.fonts.small
 
-    ctx.fillStyle ='#9481ed'
+    ctx.fillStyle = DESIGN_TOKENS.colors.accent
 
     ctx.textAlign ='left'
 
@@ -363,9 +363,9 @@ export function drawContinueContent( ctx, node, x, y, width, height, compact = f
      * TITLE
      */
 
-    ctx.font ='700 23px sans-serif'
+    ctx.font = DRAWING_CONSTANTS.fonts.header
 
-    ctx.fillStyle ='#171717'
+    ctx.fillStyle = DESIGN_TOKENS.colors.heading
 
     drawWrappedText(ctx,node.title || '',x,
         y + 22, width,27, 2
@@ -375,9 +375,9 @@ export function drawContinueContent( ctx, node, x, y, width, height, compact = f
      * DESCRIPTION
      */
 
-        ctx.font ='400 13px sans-serif'
+        ctx.font = DRAWING_CONSTANTS.fonts.body
 
-        ctx.fillStyle ='#6b7280'
+        ctx.fillStyle = DESIGN_TOKENS.colors.text
 
         drawWrappedText(
             ctx,
@@ -419,7 +419,7 @@ export function drawContinueContent( ctx, node, x, y, width, height, compact = f
         4
     )
 
-    ctx.fillStyle ='#e5e7eb'
+    ctx.fillStyle = DESIGN_TOKENS.colors.border
  ctx.fill()
 
 
@@ -441,7 +441,7 @@ export function drawContinueContent( ctx, node, x, y, width, height, compact = f
             4
         )
 
-        ctx.fillStyle ='#9481ed'
+        ctx.fillStyle = DESIGN_TOKENS.colors.primary
 
         ctx.fill()
     }
@@ -451,9 +451,9 @@ export function drawContinueContent( ctx, node, x, y, width, height, compact = f
      * Percentage
      */
 
-    ctx.font ='600 11px sans-serif'
+    ctx.font = DRAWING_CONSTANTS.fonts.small
 
-    ctx.fillStyle ='#6b7280'
+    ctx.fillStyle = DESIGN_TOKENS.colors.muted
 
     ctx.textAlign ='right'
 
