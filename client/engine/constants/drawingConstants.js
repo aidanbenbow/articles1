@@ -1,47 +1,53 @@
+import { DESIGN_TOKENS } from "./designTokens.js";
+
+// Legacy drawing constants now share the app-wide design system.
+// Keep this shape in place for existing renderer imports.
+const { colors, typography, dimensions } = DESIGN_TOKENS;
+
+const font = (role) => {
+    const style = typography[role] ?? typography.body;
+    return `${style.weight} ${style.size}px ${typography.family}`;
+};
+
 export const DRAWING_CONSTANTS = {
-    // Colors
     colors: {
-        accent: '#007bff',
-        background: '#f0f0f0',
-        text: '#333333',
-        border: '#cccccc',
-        button: '#007bff',
-        buttonText: '#967d7d',
-        lessonCardBackground: '#e0e0e0',
-        lessonCardText: '#000000',
-        lessonCardProgress: '#28a745',
+        accent: colors.accent,
+        background: colors.statBackground,
+        text: colors.text,
+        border: colors.border,
+        button: colors.primary,
+        buttonText: colors.primaryText,
+        lessonCardBackground: colors.surface,
+        lessonCardText: colors.heading,
+        lessonCardProgress: colors.successBorder,
     },
-fonts: {
-    header: 'bold 24px Arial',
-    subheader: 'bold 20px Arial',
-    body: '16px Arial',
-    small: '12px Arial',
-    button: 'bold 16px Arial',
-
-    quizQuestion: 'bold 18px Arial',
-    quizOption: '16px Arial',
-    feedback: 'italic 14px Arial',
-
-    orderingQuestion: 'bold 18px Arial',
-    orderingItem: '16px Arial',
-    orderingButton: 'bold 14px Arial',
-},
-    // Font sizes
+    fonts: {
+        header: font("title"),
+        subheader: font("heading"),
+        body: font("body"),
+        small: font("eyebrow"),
+        button: font("button"),
+        quizQuestion: font("heading"),
+        quizOption: font("body"),
+        feedback: `italic ${typography.paragraph.weight} ${typography.paragraph.size}px ${typography.family}`,
+        orderingQuestion: font("heading"),
+        orderingItem: font("body"),
+        orderingButton: font("button"),
+    },
     fontSizes: {
-        header: 24,
-        subheader: 20,
-        body: 16,
-        small: 12,
+        header: typography.title.size,
+        subheader: typography.heading.size,
+        body: typography.body.size,
+        small: typography.eyebrow.size,
     },
-    // Spacing
     spacing: {
-        padding: 20,
-        margin: 20,
-        gap: 10,
+        padding: dimensions.padding,
+        margin: dimensions.marginTop,
+        gap: dimensions.cardGap,
     },
-    // Other constants
     lessonCard: {
-        width: 600,
+        width: dimensions.articleWidth,
         height: 110,
+        padding: dimensions.cardPadding,
     },
-}
+};
