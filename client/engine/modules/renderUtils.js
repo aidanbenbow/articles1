@@ -1,6 +1,4 @@
 
-import { renderNode } from "../renderers/general/renderNode.js";
-import { LAYOUT } from "../constants/layoutConstants.js";
 
 
 const DEFAULT_FILL_COLOR = '#791e1e';
@@ -151,7 +149,7 @@ export function renderLesson(ctx, view, viewport, lesson, assetManager, animatio
         animations,
         dragState,
         view,
-        typography: LAYOUT.typography
+        typography: 'body'
     }
 // for(const node of view.lessonSectionNodes) {
 //    renderNode(ctx, node, viewport, context)

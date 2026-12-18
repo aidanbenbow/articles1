@@ -1,4 +1,4 @@
-import { LAYOUT } from "../constants/layoutConstants.js"
+
 import { layoutHeadingBlock } from "./layoutHeadingBlock.js"
 import { layoutParagraphBlock } from "./layoutParagraphBlock.js"
 import { createLessonSectionNode } from "./nodeFactories/lessonSectionNode.js"
@@ -56,7 +56,7 @@ export function layoutLessonSection(
                     padding,
                     color,
                     responsive,
-                    LAYOUT.typography
+                    'body'
                 )
 
             children.push(result.node)

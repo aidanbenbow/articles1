@@ -82,143 +82,143 @@ export function drawRect(
     }
 }
 
-export function drawButton(ctx, text,x,y,width,height) {
+// export function drawButton(ctx, text,x,y,width,height) {
 
-    ctx.fillStyle = DRAWING_CONSTANTS.colors.button
+//     ctx.fillStyle = DRAWING_CONSTANTS.colors.button
 
-    ctx.fillRect(
-        x,
-        y,
-        width,
-        height
-    )
+//     ctx.fillRect(
+//         x,
+//         y,
+//         width,
+//         height
+//     )
 
-    ctx.fillStyle = DRAWING_CONSTANTS.colors.buttonText
-    ctx.font = DRAWING_CONSTANTS.fonts.button
-    ctx.textAlign = 'center'
-    ctx.textBaseline = 'middle'
+//     ctx.fillStyle = DRAWING_CONSTANTS.colors.buttonText
+//     ctx.font = DRAWING_CONSTANTS.fonts.button
+//     ctx.textAlign = 'center'
+//     ctx.textBaseline = 'middle'
 
-    ctx.fillText( text, x + width / 2, y + height / 2
-    )
-}
+//     ctx.fillText( text, x + width / 2, y + height / 2
+//     )
+// }
 
-export function drawLessonCard(ctx,lesson,progress,x,y,width
-) {
+// export function drawLessonCard(ctx,lesson,progress,x,y,width
+// ) {
 
-    ctx.fillStyle = DRAWING_CONSTANTS.colors.lessonCardBackground
+//     ctx.fillStyle = DRAWING_CONSTANTS.colors.lessonCardBackground
 
-    ctx.fillRect(
-        x,
-        y,
-        width,
-        110
-    )
+//     ctx.fillRect(
+//         x,
+//         y,
+//         width,
+//         110
+//     )
 
-    drawTextBlock(
-        ctx,
-        lesson.title,
-        x + DRAWING_CONSTANTS.lessonCard.padding,
-        y + DRAWING_CONSTANTS.lessonCard.padding,
-        width - DRAWING_CONSTANTS.lessonCard.padding * 2,
-        DRAWING_CONSTANTS.fontSizes.subheader
-    )
+//     drawTextBlock(
+//         ctx,
+//         lesson.title,
+//         x + DRAWING_CONSTANTS.lessonCard.padding,
+//         y + DRAWING_CONSTANTS.lessonCard.padding,
+//         width - DRAWING_CONSTANTS.lessonCard.padding * 2,
+//         DRAWING_CONSTANTS.fontSizes.subheader
+//     )
 
-    drawTextBlock(
-        ctx,
-        lesson.description || '',
-        x + DRAWING_CONSTANTS.lessonCard.padding,
-        y + 50,
-        width - DRAWING_CONSTANTS.lessonCard.padding * 2,
-        DRAWING_CONSTANTS.fontSizes.body
-    )
+//     drawTextBlock(
+//         ctx,
+//         lesson.description || '',
+//         x + DRAWING_CONSTANTS.lessonCard.padding,
+//         y + 50,
+//         width - DRAWING_CONSTANTS.lessonCard.padding * 2,
+//         DRAWING_CONSTANTS.fontSizes.body
+//     )
 
-    const status =
-        progress?.status === 'completed'
-            ? 'Completed'
-            : progress?.status === 'in_progress'
-                ? `${progress.progressPercent || 0}% complete`
-                : 'Not started'
+//     const status =
+//         progress?.status === 'completed'
+//             ? 'Completed'
+//             : progress?.status === 'in_progress'
+//                 ? `${progress.progressPercent || 0}% complete`
+//                 : 'Not started'
 
-    drawTextBlock(
-        ctx,
-        status,
-        x + DRAWING_CONSTANTS.lessonCard.padding,
-        y + 85,
-        width - DRAWING_CONSTANTS.lessonCard.padding * 2,
-        DRAWING_CONSTANTS.fontSizes.small
-    )
-}
+//     drawTextBlock(
+//         ctx,
+//         status,
+//         x + DRAWING_CONSTANTS.lessonCard.padding,
+//         y + 85,
+//         width - DRAWING_CONSTANTS.lessonCard.padding * 2,
+//         DRAWING_CONSTANTS.fontSizes.small
+//     )
+// }
 
-export function drawWrappedText(ctx,text,x,y,maxWidth,lineHeight,maxLines = 2) {
+// export function drawWrappedText(ctx,text,x,y,maxWidth,lineHeight,maxLines = 2) {
 
-    if (!text) {
-        return
-    }
+//     if (!text) {
+//         return
+//     }
 
-    const words =
-        String(text).split(/\s+/)
+//     const words =
+//         String(text).split(/\s+/)
 
-    const lines = []
+//     const lines = []
 
-    let line = ''
+//     let line = ''
 
-    for (const word of words) {
+//     for (const word of words) {
 
-        const test =
-            line
-                ? `${line} ${word}`
-                : word
+//         const test =
+//             line
+//                 ? `${line} ${word}`
+//                 : word
 
-        if (
-            ctx.measureText(test).width >
-                maxWidth &&
-            line
-        ) {
-            lines.push(line)
-            line = word
-        } else {
-            line = test
-        }
-    }
+//         if (
+//             ctx.measureText(test).width >
+//                 maxWidth &&
+//             line
+//         ) {
+//             lines.push(line)
+//             line = word
+//         } else {
+//             line = test
+//         }
+//     }
 
-    if (line) {
-        lines.push(line)
-    }
+//     if (line) {
+//         lines.push(line)
+//     }
 
-    const visible =
-        lines.slice(0, maxLines)
+//     const visible =
+//         lines.slice(0, maxLines)
 
-    if (lines.length > maxLines) {
+//     if (lines.length > maxLines) {
 
-        let last =
-            visible[maxLines - 1]
+//         let last =
+//             visible[maxLines - 1]
 
-        while (
-            ctx.measureText(
-                `${last}…`
-            ).width > maxWidth &&
-            last.length
-        ) {
-            last =
-                last.slice(0, -1)
-        }
+//         while (
+//             ctx.measureText(
+//                 `${last}…`
+//             ).width > maxWidth &&
+//             last.length
+//         ) {
+//             last =
+//                 last.slice(0, -1)
+//         }
 
-        visible[
-            maxLines - 1
-        ] = `${last}…`
-    }
+//         visible[
+//             maxLines - 1
+//         ] = `${last}…`
+//     }
 
-    visible.forEach(
-        (line, index) => {
+//     visible.forEach(
+//         (line, index) => {
 
-            ctx.fillText(
-                line,
-                x,
-                y + index * lineHeight
-            )
-        }
-    )
-}
+//             ctx.fillText(
+//                 line,
+//                 x,
+//                 y + index * lineHeight
+//             )
+//         }
+//     )
+// }
 
 
 export function drawImage(ctx,image,x,y,width,height,radius) {
@@ -282,186 +282,186 @@ export function drawImage(ctx,image,x,y,width,height,radius) {
     ctx.restore()
 }
 
-export function getProgressPercent(node) {
+// export function getProgressPercent(node) {
 
-    if (
-        typeof node.progressPercent ===
-        'number'
-    ) {
-        return Math.round(
-            node.progressPercent
-        )
-    }
+//     if (
+//         typeof node.progressPercent ===
+//         'number'
+//     ) {
+//         return Math.round(
+//             node.progressPercent
+//         )
+//     }
 
-    if (
-        typeof node.progress?.progressPercent ===
-        'number'
-    ) {
-        return Math.round(
-            node.progress.progressPercent
-        )
-    }
+//     if (
+//         typeof node.progress?.progressPercent ===
+//         'number'
+//     ) {
+//         return Math.round(
+//             node.progress.progressPercent
+//         )
+//     }
 
-    return null
-}
-
-
-export function getActionLabel(node) {
-
-    const progress =
-        getProgressPercent(node)
-
-    if (progress === 100) {
-        return 'Review'
-    }
-
-    if (progress > 0) {
-        return 'Continue'
-    }
-
-    return 'Start'
-}
+//     return null
+// }
 
 
-export function drawImagePlaceholder(ctx,x,y,size) {
+// export function getActionLabel(node) {
 
-    ctx.beginPath()
+//     const progress =
+//         getProgressPercent(node)
 
-    ctx.roundRect(
-        x,
-        y,
-        size,
-        size,
-        10
-    )
+//     if (progress === 100) {
+//         return 'Review'
+//     }
 
-    ctx.fillStyle =
-        DESIGN_TOKENS.colors.statBackground
+//     if (progress > 0) {
+//         return 'Continue'
+//     }
 
-    ctx.fill()
-}
-
-export function drawContinueContent( ctx, node, x, y, width, height, compact = false) {
+//     return 'Start'
+// }
 
 
-    /*
-     * EYEBROW
-     */
+// export function drawImagePlaceholder(ctx,x,y,size) {
 
-    ctx.font = DRAWING_CONSTANTS.fonts.small
+//     ctx.beginPath()
 
-    ctx.fillStyle = DESIGN_TOKENS.colors.accent
+//     ctx.roundRect(
+//         x,
+//         y,
+//         size,
+//         size,
+//         10
+//     )
 
-    ctx.textAlign ='left'
+//     ctx.fillStyle =
+//         DESIGN_TOKENS.colors.statBackground
 
-    ctx.textBaseline ='top'
+//     ctx.fill()
+// }
 
-    ctx.fillText(
-        'CONTINUE LEARNING', x,y)
-
-    /*
-     * TITLE
-     */
-
-    ctx.font = DRAWING_CONSTANTS.fonts.header
-
-    ctx.fillStyle = DESIGN_TOKENS.colors.heading
-
-    drawWrappedText(ctx,node.title || '',x,
-        y + 22, width,27, 2
-    )
-
-    /*
-     * DESCRIPTION
-     */
-
-        ctx.font = DRAWING_CONSTANTS.fonts.body
-
-        ctx.fillStyle = DESIGN_TOKENS.colors.text
-
-        drawWrappedText(
-            ctx,
-            node.description || '',
-            x,
-            y + 81,
-            width,
-            20,
-            2
-        )
-
-    /*
-     * PROGRESS
-     */
-
-    const progress =
-        Math.max(
-            0,
-            Math.min(
-                100,
-                node.progressPercent || 0
-            )
-        )
-
-    const progressHeight = 7
-
-    const progressY = y + height - 53
-    /*
-     * Track
-     */
-
-    ctx.beginPath()
-
-    ctx.roundRect(
-        x,
-        progressY,
-        width,
-        progressHeight,
-        4
-    )
-
-    ctx.fillStyle = DESIGN_TOKENS.colors.border
- ctx.fill()
+// export function drawContinueContent( ctx, node, x, y, width, height, compact = false) {
 
 
-    /*
-     * Filled
-     */
+//     /*
+//      * EYEBROW
+//      */
 
-    const filledWidth = width * progress / 100
+//     ctx.font = DRAWING_CONSTANTS.fonts.small
 
-    if (filledWidth > 0) {
+//     ctx.fillStyle = DESIGN_TOKENS.colors.accent
 
-        ctx.beginPath()
+//     ctx.textAlign ='left'
 
-        ctx.roundRect(
-            x,
-            progressY,
-            filledWidth,
-            progressHeight,
-            4
-        )
+//     ctx.textBaseline ='top'
 
-        ctx.fillStyle = DESIGN_TOKENS.colors.primary
+//     ctx.fillText(
+//         'CONTINUE LEARNING', x,y)
 
-        ctx.fill()
-    }
+//     /*
+//      * TITLE
+//      */
+
+//     ctx.font = DRAWING_CONSTANTS.fonts.header
+
+//     ctx.fillStyle = DESIGN_TOKENS.colors.heading
+
+//     drawWrappedText(ctx,node.title || '',x,
+//         y + 22, width,27, 2
+//     )
+
+//     /*
+//      * DESCRIPTION
+//      */
+
+//         ctx.font = DRAWING_CONSTANTS.fonts.body
+
+//         ctx.fillStyle = DESIGN_TOKENS.colors.text
+
+//         drawWrappedText(
+//             ctx,
+//             node.description || '',
+//             x,
+//             y + 81,
+//             width,
+//             20,
+//             2
+//         )
+
+//     /*
+//      * PROGRESS
+//      */
+
+//     const progress =
+//         Math.max(
+//             0,
+//             Math.min(
+//                 100,
+//                 node.progressPercent || 0
+//             )
+//         )
+
+//     const progressHeight = 7
+
+//     const progressY = y + height - 53
+//     /*
+//      * Track
+//      */
+
+//     ctx.beginPath()
+
+//     ctx.roundRect(
+//         x,
+//         progressY,
+//         width,
+//         progressHeight,
+//         4
+//     )
+
+//     ctx.fillStyle = DESIGN_TOKENS.colors.border
+//  ctx.fill()
 
 
-    /*
-     * Percentage
-     */
+//     /*
+//      * Filled
+//      */
 
-    ctx.font = DRAWING_CONSTANTS.fonts.small
+//     const filledWidth = width * progress / 100
 
-    ctx.fillStyle = DESIGN_TOKENS.colors.muted
+//     if (filledWidth > 0) {
 
-    ctx.textAlign ='right'
+//         ctx.beginPath()
 
-    ctx.textBaseline ='bottom'
+//         ctx.roundRect(
+//             x,
+//             progressY,
+//             filledWidth,
+//             progressHeight,
+//             4
+//         )
 
-    ctx.fillText(
-        `${progress}%`,
-        x + width,
-        progressY - 5
-    )
-}
+//         ctx.fillStyle = DESIGN_TOKENS.colors.primary
+
+//         ctx.fill()
+//     }
+
+
+//     /*
+//      * Percentage
+//      */
+
+//     ctx.font = DRAWING_CONSTANTS.fonts.small
+
+//     ctx.fillStyle = DESIGN_TOKENS.colors.muted
+
+//     ctx.textAlign ='right'
+
+//     ctx.textBaseline ='bottom'
+
+//     ctx.fillText(
+//         `${progress}%`,
+//         x + width,
+//         progressY - 5
+//     )
+// }
