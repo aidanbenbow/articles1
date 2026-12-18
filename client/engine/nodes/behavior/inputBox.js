@@ -1,28 +1,28 @@
-import { measureTextBlock, rectangle } from "../render/helpers.js"
+
 import { Behavior } from "./behavior.js"
 
 export class InputBox extends Behavior {
-    measure(node,constraints, context) {
-        const offsetX =  10
-        const offsetY =  10
-        const height =  30
+    // measure(node,constraints, context) {
+    //     const offsetX =  10
+    //     const offsetY =  10
+    //     const height =  30
         
-      return  measureTextBlock({
-            text: node.props.content?.value ?? "",
-            maxWidth: constraints.width,
-            font: "16px Arial",
-            padding: 10,
-            ctx: context.ctx,
-        })
+    //   return  measureTextBlock({
+    //         text: node.props.content?.value ?? "",
+    //         maxWidth: constraints.width,
+    //         font: "16px Arial",
+    //         padding: 10,
+    //         ctx: context.ctx,
+    //     })
         
-    }
+    // }
     layout(measured,rect, context) {
       
        return rect
     }
     update() {}
     render(ctx, runtime) {
-        rectangle( ctx, runtime)
+       // rectangle( ctx, runtime)
         const x = runtime.rect.x
         const y = runtime.rect.y
         const width = runtime.rect.width

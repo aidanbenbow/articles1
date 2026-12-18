@@ -1,6 +1,6 @@
 import { Behavior } from "./behavior.js";
 import { measureFlex, layoutFlex } from "../../modules/flexLayoutEngine.js";
-import { rectangle } from "../render/helpers.js";
+
 
 export class FlexBehavior extends Behavior {
     static handlesChildrenMeasurement = true;
@@ -27,7 +27,7 @@ export class FlexBehavior extends Behavior {
     }
 
     render(ctx, runtime) {
-        rectangle( ctx, runtime);
+      //  rectangle( ctx, runtime);
     }
 }
 

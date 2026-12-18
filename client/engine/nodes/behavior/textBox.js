@@ -1,12 +1,12 @@
-import { measureText, rectangle } from "../render/helpers.js";
+
 import { Behavior } from "./behavior.js";
 
 export class TextBox extends Behavior {
-    measure(node,constraints, context) {
-     const drawCtx = context?.ctx
-     const measured = measureText(node, drawCtx)
-     return measured
-    }
+    // measure(node,constraints, context) {
+    //  const drawCtx = context?.ctx
+    //  const measured = measureText(node, drawCtx)
+    //  return measured
+    // }
     layout(measured,rect, context) {
         return rect
     }

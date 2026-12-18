@@ -13,7 +13,7 @@ export class Layout {
         this.engine = engine
         this.id = 'layout'
         this.nodes = this.engine.context.nodes
-        
+        this.responsiveMetrics = null
         this.nodeQuery = new NodeQuery(this.nodes)
         this.layoutNodes = new Map()
         this.width = null
@@ -64,10 +64,13 @@ this._unsubscribe.push(() => this.scrollController.detach())
       this._unsubscribe.push(this.engine.on('articlesDataReady', () => this.init()))
     }
     getResponsiveMetrics() {
-        return getResponsiveLayout(
-            this.engine.context.canvasWidth,
-            this.engine.context.canvasHeight
-        )
+        if(!this.responsiveMetrics) {
+            this.responsiveMetrics = getResponsiveLayout(
+                this.engine.context.canvasWidth,
+                this.engine.context.canvasHeight
+            )
+        }
+        return this.responsiveMetrics
     }
     getNode(nodeId) {
     const findNode = (node) => {
@@ -114,6 +117,8 @@ getViewPort() {
        }, 0)
     }
     layoutArticles() {
+        this.width = this.engine.context.canvasWidth;
+    this.height = this.engine.context.canvasHeight;
 this.engine.context.getArticleLayoutFeature().layoutArticles()
     }
 

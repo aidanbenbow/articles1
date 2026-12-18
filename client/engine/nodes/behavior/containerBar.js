@@ -1,4 +1,4 @@
-import { rectangle } from "../render/helpers.js";
+
 import { Behavior } from "./behavior.js";
 
 class ContainerBar extends Behavior{
@@ -24,7 +24,7 @@ class ContainerBar extends Behavior{
     update() {}
 
     render(ctx, runtime) {
-       rectangle( ctx, runtime)
+      // rectangle( ctx, runtime)
     }
 }
 

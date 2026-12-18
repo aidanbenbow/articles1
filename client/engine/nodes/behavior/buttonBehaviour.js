@@ -1,4 +1,4 @@
-import { rectangle } from "../render/helpers.js"
+
 import { Behavior } from "./behavior.js"
 
 export class ButtonBehavior extends Behavior {
@@ -20,7 +20,7 @@ export class ButtonBehavior extends Behavior {
             }
         }
   
-        rectangle(ctx, miniBtn)
+       // rectangle(ctx, miniBtn)
         const x = miniBtn.rect.x
         const y = miniBtn.rect.y
         const width = miniBtn.rect.width

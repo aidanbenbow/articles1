@@ -1,4 +1,4 @@
-import { rectangle } from "../render/helpers.js";
+
 import { Behavior } from "./behavior.js";
 
 

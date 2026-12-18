@@ -1,4 +1,4 @@
-import { rectangle } from "../render/helpers.js"
+
 import { Behavior } from "./behavior.js"
 
 export class BarBehavior extends Behavior {
@@ -27,6 +27,6 @@ export class BarBehavior extends Behavior {
     }
     update() {}
     render(ctx, runtime) {
-        rectangle(ctx, runtime)
+      //  rectangle(ctx, runtime)
     }
 }
