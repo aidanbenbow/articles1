@@ -3,12 +3,14 @@
 export const DESIGN_TOKENS = {
   dimensions: {
     padding: 20,
-    articleWidth: 600,
-    inputGap: 80,
-    buttonGap: 160,
     minPadding: 12,
     maxPadding: 32,
+    articleWidth: 600,
     minContentWidth: 280,
+    inputGap: 80,
+    buttonGap: 160,
+    
+    
     spacingY: 20,
     marginTop: 20,
     cardPadding: 12,
@@ -22,6 +24,7 @@ categoryCardSpacingY: 12,
       compact: 420,
       mobile: 520,
       tablet: 768,
+      readingWide: 900,
     },
   },
 

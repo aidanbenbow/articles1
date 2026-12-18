@@ -1,5 +1,5 @@
 import { DESIGN_TOKENS } from "../constants/designTokens.js"
-import { DRAWING_CONSTANTS } from "../constants/drawingConstants.js"
+
 import { getWrappedLines } from "./textWrapping.js"
 
 export function drawTextBlock(ctx, text, x, y, maxWidth,lineHeight,font,color) {
@@ -19,7 +19,7 @@ export function drawTextBlock(ctx, text, x, y, maxWidth,lineHeight,font,color) {
 }
 
 
-export function drawText(ctx, text, x, y, font = DRAWING_CONSTANTS.fonts.body, color = DRAWING_CONSTANTS.colors.text, align = 'center', baseline = 'middle') {
+export function drawText(ctx, text, x, y, font = '', color = '000000', align = 'center', baseline = 'middle') {
     ctx.fillStyle = color
     ctx.font = font
     ctx.textAlign = align
