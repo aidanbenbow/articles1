@@ -1,4 +1,4 @@
-
+import { DRAWING_CONSTANTS } from "../../constants/drawingConstants.js"
 import { drawRect, drawText } from "../../draw/drawHelpers.js"
 import { getCanvasFont, getTextColor, getTypography } from "../../draw/typographyHelpers.js";
 import { getScreenPosition } from "../../modules/renderUtils.js"
@@ -6,7 +6,6 @@ import { getScreenPosition } from "../../modules/renderUtils.js"
 export function renderLessonTitle(ctx, node, viewport, context) {
     const rect = getScreenPosition(node, viewport)
     const role = node.typography ?? "title";
-  const typography = getTypography(context, role);
   const font = getCanvasFont(context, role);
   const color = node.color ?? getTextColor(context, role);
     const width = node.width || 400
