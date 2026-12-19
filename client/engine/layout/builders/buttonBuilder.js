@@ -3,18 +3,11 @@ import { resolveValue } from "./resolveValue.js"
 
 export function buildButtonNode(config, context) {
     const {  
-        metrics,
-        owner,
-        contentX,
-        contentWidth
-    } = context
+        metrics,  owner,  contentX,  contentWidth} = context
 
 const completed = resolveValue(config.completed, context)
-const disabled = resolveValue(
-        config.disabled ?? (({ disabled }) => disabled),
-        context
-    )
-    const width = config.width ?? contentWidth ?? metrics.contentWidth
+const disabled = resolveValue( config.disabled ?? (({ disabled }) => disabled), context )
+    const width = config.width ?? metrics.button.width 
 const x = resolveValue(config.x, context) ?? contentX ??  metrics.padding 
 const buttonStyle = completed
         ? metrics.buttonStyles.completed

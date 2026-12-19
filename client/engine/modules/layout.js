@@ -64,13 +64,20 @@ this._unsubscribe.push(() => this.scrollController.detach())
       this._unsubscribe.push(this.engine.on('articlesDataReady', () => this.init()))
     }
     getResponsiveMetrics() {
-        if(!this.responsiveMetrics) {
-            this.responsiveMetrics = getResponsiveLayout(
-                this.engine.context.canvasWidth,
-                this.engine.context.canvasHeight
-            )
-        }
-        return this.responsiveMetrics
+        const { canvasWidth, canvasHeight } = this.engine.context;
+
+    if (
+        !this.responsiveMetrics ||
+        this.responsiveMetrics.screenWidth !== canvasWidth ||
+        this.responsiveMetrics.screenHeight !== canvasHeight
+    ) {
+        this.responsiveMetrics = getResponsiveLayout(
+            canvasWidth,
+            canvasHeight
+        );
+    }
+
+    return this.responsiveMetrics;
     }
     getNode(nodeId) {
     const findNode = (node) => {

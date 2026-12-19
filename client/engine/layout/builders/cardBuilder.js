@@ -1,5 +1,4 @@
 import { createCardNode } from "../nodeFactories/cardNode.js"
-import { compileNode } from "../general/nodeComplier.js"
 import { resolveValue } from "./resolveValue.js"
 import { layoutChildren } from "../engineLayout/layoutChildren.js"
 
@@ -8,9 +7,7 @@ export function buildCardNode(config, context) {
 
     const padding =
     resolveValue(config.padding, context) ??
-    (config.kind === 'categoryCard'
-        ? metrics.categoryCardPadding
-        : 10)
+    metrics.card?.cardPadding 
 
     const x = config.x ?? context.contentX ?? metrics.padding
 const width = config.width ?? context.contentWidth ?? metrics.contentWidth
@@ -44,36 +41,9 @@ const width = config.width ?? context.contentWidth ?? metrics.contentWidth
 
     node.children.push(...result.nodes)
 
-// const contentX = node.x + padding
-// const contentWidth = Math.max(0, node.width - padding * 2)
-//     let childY = node.worldY + padding
-    
-//     for (const childConfig of config.children ?? []) {
-//         const result = compileNode(
-//             childConfig,
-//             {
-//                 ...context,
-//                 currentY: childY, 
-//                 parent: node,
-//                 contentX,
-//                 contentWidth
-//             }
-//         )
-
-//         if (!result) continue
-       
-// node.children.push(...result.nodes)
-// childY = result.currentY
-
-
-//     }
-     
 if (config.height == null) {
         node.height = result.currentY - node.worldY + padding }
-const cardSpacing =
-    config.kind === 'categoryCard'
-        ? metrics.categoryCardSpacingY
-        : metrics.gap
+const cardSpacing = resolveValue(config.spacing, context) ?? metrics.card?.cardSpacingY ?? 12
     return {
         node,
         currentY:

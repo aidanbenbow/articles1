@@ -35,7 +35,7 @@ export const HOME_LAYOUT = {
             owner: 'home',
             layout: {
                 type: 'horizontal',
-                wrap: true,
+                wrap: false,
                 gap: 12,
                 rowGap: 12
             },
@@ -46,22 +46,21 @@ export const HOME_LAYOUT = {
     id: 'profile-button',
     type: 'button',
     action: 'openPlayerProfile',
-    text: 'My Profile',
-    width: 200
+    text: 'My Profile'
+  
 },
 {
     id: 'continue-button',
     type: 'button',
     action: 'browseLessons',
-    text: 'Continue Learning',
-    width: 200
+    text: 'Continue Learning'
+ 
 },
                         {
                             id: 'logout-button',
                             type: 'button',
                             action: 'logout',
-                            text: 'Log Out',
-                            width: 200
+                            text: 'Log Out'
                         }
                     ]
                     : [

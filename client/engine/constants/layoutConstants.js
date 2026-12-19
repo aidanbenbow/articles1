@@ -1,5 +1,6 @@
 // layoutConstants.js
 
+import { get } from "aws-amplify/api"
 import { DESIGN_TOKENS } from "./designTokens.js"
 import { getDragDropLayout } from "./LAYOUTS/dragDropLayoutGet.js"
 import { getLessonHeaderLayout } from "./LAYOUTS/lessonHeaderLayoutGet.js"
@@ -10,6 +11,8 @@ import { getQuizLayout } from "./LAYOUTS/quizLayoutGet.js"
 import { getResponsiveReading } from "./LAYOUTS/readingWidth.js"
 import { getSurveyLayout } from "./LAYOUTS/surveyLayoutGet.js"
 import { getResponsiveTypography } from "./LAYOUTS/typographyLayoutGet.js"
+import { getCardResponsiveConstants } from "./LAYOUTS/cardResponsiveConstants.js"
+import { getButtonResponsiveConstants } from "./LAYOUTS/buttonResponsiveLayout.js"
 
 
 
@@ -70,11 +73,8 @@ lessonIntro: {
     titleSize: compact ? 24 : DESIGN_TOKENS.lessonIntro.titleSize
 },
 lessonHeader: getLessonHeaderLayout(compact, mobile),
-button:{
-height: compact ? 32 : 40,
-gap: compact ? 8 : 10,
-padding:0
-},
+button: getButtonResponsiveConstants(compact),
+card: getCardResponsiveConstants(compact),
    nameInput: getNameInputLayout(compact),
          dragDrop: getDragDropLayout(compact),
         heading: {

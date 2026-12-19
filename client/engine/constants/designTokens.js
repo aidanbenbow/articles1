@@ -90,6 +90,11 @@ categoryCardSpacingY: 12,
     radius: 8,
 },
   },
+  card:{
+padding: 12,
+gap: 8,
+spacingY: 12,
+  },
 
   typography: {
     family: "sans-serif",

@@ -63,7 +63,7 @@ if(!lesson.isLastSection()) {
             id: `${articleNode.id}-continue-button`,
             x,
             worldY: nextY,
-            width,
+            width: metrics.button.width,
             height,
             padding,
             color: config.color
