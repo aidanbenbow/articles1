@@ -1,4 +1,5 @@
 
+import { compileChildren } from "../../UI/compiler/compileChildren.js"
 import { compileNode } from "./nodeComplier.js"
 
 export function compileLayout(config, context) {
@@ -15,8 +16,8 @@ export function compileLayout(config, context) {
         : config.nodes || []
         const rootNodes = []
     let currentY = Math.max(  40, metrics.screenHeight * 0.05)
-
-    for (const child of nodes) {
+const compiledNodes = compileChildren(nodes, compileContext);
+    for (const child of compiledNodes) {
         const result = compileNode(
             child,
             {   ...compileContext,  currentY}
