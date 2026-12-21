@@ -11,8 +11,7 @@ export function buildTextNode(config, context) {
     const reading = metrics?.reading ?? {}
 const type = resolveValue(config.type, context) ?? "text"
 
-const worldY = resolveValue(config.worldY, context) ?? 
-currentY +4
+const worldY = resolveValue(config.worldY, context) ?? currentY +4
 const baseWidth = resolveValue(config.width, context) ?? contentWidth ?? metrics.contentWidth
     const maxReadableWidth =  resolveValue(config.maxReadableWidth, context) ?? reading.maxReadableWidth ?? baseWidth
     const width = Math.min(baseWidth, maxReadableWidth)

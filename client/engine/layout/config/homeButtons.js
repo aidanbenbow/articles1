@@ -35,7 +35,7 @@ export const HOME_LAYOUT = {
             owner: 'home',
             layout: {
                 type: 'horizontal',
-                wrap: false,
+                wrap: true,
                 gap: 12,
                 rowGap: 12
             },

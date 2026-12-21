@@ -71,8 +71,8 @@ async refreshLeaderboard() {
         );
 
         leaderboard.sort((a, b) =>
+             b.totalScore - a.totalScore ||
             b.completedLessons - a.completedLessons ||
-            b.totalScore - a.totalScore ||
             b.totalActiveTime - a.totalActiveTime
         );
 

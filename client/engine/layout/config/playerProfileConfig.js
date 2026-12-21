@@ -95,7 +95,7 @@ export const Player_Profile_LAYOUT = {
                         type: 'text',
                         typography: 'title',
                         color: 'heading',
-                         width: 140,
+                         width: 160,
                         value: user.displayName ||
                             user.name ||
                             user.email ||

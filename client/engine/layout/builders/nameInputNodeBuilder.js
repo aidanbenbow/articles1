@@ -43,7 +43,7 @@ const type = config.type ?? "nameInput";
 const inputLayout = metrics.nameInput;
 const width = resolve( config.width, Math.min(inputLayout.width, contentWidth ?? metrics.contentWidth));
     const height = resolve(config.height, inputLayout.height);
-    const x = resolve(config.x, contentX ?? metrics.padding) + width / 2;
+    const x = resolve(config.x, contentX ?? metrics.padding);
     const worldY = resolve(config.worldY, currentY);
     const node = createNameInputNode({
         id: config.id,
