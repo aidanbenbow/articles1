@@ -12,7 +12,7 @@ import { buildLessonResultsNode } from "../builders/lessonResultsBuilder.js";
 import { buildNameInputNode } from "../builders/nameInputNodeBuilder.js";
 import { buildOrderingItemNode } from "../builders/orderingItemBuilder.js";
 import { buildOrderingNode } from "../builders/orderingNodeBuilder.js";
-import { buildProgressNode } from "../builders/progressBuilder.js";
+import { buildProgressNode } from "../builders/progressNodeBuilder.js";
 import { buildQuizOptionNode } from "../builders/quizOptionBuilder.js";
 import { buildSurveyOptionNode } from "../builders/surveyOptionBuilder.js";
 
