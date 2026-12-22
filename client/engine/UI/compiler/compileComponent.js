@@ -1,10 +1,12 @@
-
 import { compileButton } from "./compileButton.js";
 import { compileCard } from "./compileCard.js";
+import { compileLayoutGroup } from "./compileLayoutGroup.js";
 import { compileText } from "./compileText.js";
 
 const componentCompilers = {
   card: compileCard,
+  row: compileLayoutGroup,
+  column: compileLayoutGroup,
   text: compileText,
   button: compileButton
 };
