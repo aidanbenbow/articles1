@@ -47,6 +47,6 @@ node.type = resolveValue(config.type, context) ?? "text"
 
     const paragraphGap = resolveValue(config.paragraphGap, context) ??reading.paragraphGap ?? 3
     return {node,
-        currentY: node.worldY + node.height + paragraphGap
+        currentY: node.worldY + node.height //+ paragraphGap
     }
 }

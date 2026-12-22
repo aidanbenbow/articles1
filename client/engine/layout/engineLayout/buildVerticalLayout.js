@@ -11,12 +11,13 @@ export function buildVerticalLayout({
     const nodes = [];
 
     let currentY = context.currentY;
+    let hasChild = false;
 
     for (const child of children) {
         const result = compileNode(child, {
             ...context,
             parent,
-            currentY,
+            currentY: hasChild ? currentY + gap : currentY,
             contentX: context.contentX,
             contentWidth: context.contentWidth
         });
@@ -26,6 +27,7 @@ export function buildVerticalLayout({
         nodes.push(...(result.nodes ?? []));
 
         currentY = result.currentY;
+        hasChild = true;
     }
 
     return {

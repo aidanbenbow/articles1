@@ -60,6 +60,6 @@ category: config.category,
 
 
     return {node,
-        currentY: node.worldY + node.height + metrics.padding
+        currentY: node.worldY + node.height// + metrics.padding
     }
 }

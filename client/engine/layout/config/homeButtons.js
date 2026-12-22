@@ -33,7 +33,7 @@ UI.card({
     layout: {
         type: "horizontal",
         wrap: true,
-        gap: 12,
+        gap: 6,
         rowGap: 12
     },
     children: appState.user

@@ -48,7 +48,6 @@ const cardSpacing = resolveValue(config.spacing, context) ?? metrics.card?.cardS
         node,
         currentY:
             node.worldY +
-            node.height +
-            cardSpacing
+            node.height// +cardSpacing
     }
 }
