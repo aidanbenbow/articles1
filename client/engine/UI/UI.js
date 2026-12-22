@@ -1,8 +1,9 @@
-
 import { createComponent } from "./runtime/createComponent.js";
 
 export const UI = {
   card: (props = {}) => createComponent("card", props),
+  row: (props = {}) => createComponent("row", props),
+  column: (props = {}) => createComponent("column", props),
   text: (props = {}) => createComponent("text", props),
   button: (props = {}) => createComponent("button", props)
 };
