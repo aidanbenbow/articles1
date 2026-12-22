@@ -4,6 +4,7 @@ import { buildCollectionNode } from "../builders/collectionBuilde.js";
 import { buildDragDropNode } from "../builders/dragDropNodeBuilder.js";
 import { buildDragDropParagraphNode } from "../builders/dragDropParagraphBuilder.js";
 import { buildDynamicSectionNode } from "../builders/dynamicSectionBuilder.js";
+import { buildLayoutGroup } from "../builders/layoutGroupBuilder.js";
 import { buildLessonHeaderNode } from "../builders/lessonHeaderBuilder.js";
 
 import { buildLessonNavigationNode } from "../builders/lessonNavigationBuilder.js";
@@ -11,7 +12,7 @@ import { buildLessonResultsNode } from "../builders/lessonResultsBuilder.js";
 import { buildNameInputNode } from "../builders/nameInputNodeBuilder.js";
 import { buildOrderingItemNode } from "../builders/orderingItemBuilder.js";
 import { buildOrderingNode } from "../builders/orderingNodeBuilder.js";
-import { buildProgressNode } from "../builders/progressNodeBuilder.js";
+import { buildProgressNode } from "../builders/progressBuilder.js";
 import { buildQuizOptionNode } from "../builders/quizOptionBuilder.js";
 import { buildSurveyOptionNode } from "../builders/surveyOptionBuilder.js";
 
@@ -25,22 +26,19 @@ export const nodeBuilders = {
     progress: buildProgressNode,
     nameInput: buildNameInputNode,
     emailInput: buildNameInputNode,
-passwordInput: buildNameInputNode,
-confirmationCodeInput: buildNameInputNode,
+    passwordInput: buildNameInputNode,
+    confirmationCodeInput: buildNameInputNode,
     card: buildCardNode,
+    layoutGroup: buildLayoutGroup,
     collection: buildCollectionNode,
-quizOption: buildQuizOptionNode,
-surveyOption: buildSurveyOptionNode,
+    quizOption: buildQuizOptionNode,
+    surveyOption: buildSurveyOptionNode,
     lessonHeader: buildLessonHeaderNode,
     lessonNavigation: buildLessonNavigationNode,
     dynamicSection: buildDynamicSectionNode,
-
     dragDropWord: buildDragDropNode,
     dragDropParagraph: buildDragDropParagraphNode,
-
     ordering: buildOrderingNode,
     orderingItem: buildOrderingItemNode,
-
     lessonResults: buildLessonResultsNode
-    
-}
+};
