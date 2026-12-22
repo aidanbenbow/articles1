@@ -18,65 +18,60 @@ UI.card({
             color: "heading",
             value: "Welcome to the Educational Lessons App"
         }),
-                {
-                    id: "prompt",
-                    type: "text",
-                    typography: "body",
-                    color: "text",
-                    value: appState.user
-                        ? `Welcome back, ${appState.user.displayName || appState.user.email || ""}!`
-                        : "Create an account or log in to continue."
-                },
+                UI.text({
+    id: "prompt",
+    typography: "body",
+    color: "text",
+    value: appState.user
+        ? `Welcome back, ${appState.user.displayName || appState.user.email || ""}!`
+        : "Create an account or log in to continue."
+}),
 
-                {
-                    id: "home-navigation",
-                    type: "card",
-                    owner: "home",
-                    layout: {
-                        type: "horizontal",
-                        wrap: true,
-                        gap: 12,
-                        rowGap: 12
-                    },
-                    children: appState.user
-                        ? [
-                           UI.button({
-                                id: "profile-button",
-                                action: "openPlayerProfile",
-                                text: "My Profile"
-                            }),
-                            UI.button({
-                                id: "continue-button",
-                                
-                                action: "browseLessons",
-                                text: "Continue Learning"
-                            }),
-                            UI.button({
-                                id: "logout-button",
-                                
-                                action: "logout",
-                                text: "Log Out"
-                            })
-                        ]
-                        : [
-                            {
-                                id: "register-button",
-                                type: "button",
-                                action: "showRegister",
-                                text: "Create Account",
-                                width: 200
-                            },
-                            {
-                                id: "login-button",
-                                type: "button",
-                                action: "showLogin",
-                                text: "Log In",
-                                width: 200
-                            }
-                        ]
-                }
-            ]
-        }),
+          UI.card({
+    id: "home-navigation",
+    owner: "home",
+    layout: {
+        type: "horizontal",
+        wrap: true,
+        gap: 12,
+        rowGap: 12
+    },
+    children: appState.user
+        ? [
+            UI.button({
+                id: "profile-button",
+                action: "openPlayerProfile",
+                text: "My Profile"
+            }),
+            UI.button({
+                id: "continue-button",
+                action: "browseLessons",
+                text: "Continue Learning"
+            }),
+            UI.button({
+                id: "logout-button",
+                action: "logout",
+                text: "Log Out"
+            })
+        ]
+        : [
+            UI.button({
+                id: "register-button",
+                action: "showRegister",
+                text: "Create Account",
+                width: 200
+            }),
+            UI.button({
+                id: "login-button",
+                action: "showLogin",
+                text: "Log In",
+                width: 200
+            })
+        ]
+         })
+        ]
+    })
+,
         {
             id: 'weekly-leaderboard',
                 type: 'card',
@@ -117,82 +112,3 @@ UI.card({
         }
     ]
 }
-
-//         {
-//             id: 'welcome',
-//             type: 'card',
-//             owner: 'home',
-//             layout: 'content',
-
-//             children: [
-//                 {
-//                     id: 'title',
-//                     type: 'text',       
-//                     typography: 'title',
-//                     color: 'heading',
-//                     value: 'Welcome to the Educational Lessons App'
-//                 },
-//                 {
-//                     id: 'prompt',
-//                     type: 'text',
-//                     typography: 'body',
-//                     color: 'text',
-//                     value: appState.user
-//                         ? `Welcome back, ${appState.user.displayName || appState.user.email || ''}!`
-//                         : 'Create an account or log in to continue.'
-//                 },
-//                 // HORIZONTAL BUTTON CARD
-//         {
-//             id: 'home-navigation',
-//             type: 'card',
-//             owner: 'home',
-//             layout: {
-//                 type: 'horizontal',
-//                 wrap: true,
-//                 gap: 12,
-//                 rowGap: 12
-//             },
-//             children: [
-// ...(appState.user
-//                     ? [
-//                         {
-//     id: 'profile-button',
-//     type: 'button',
-//     action: 'openPlayerProfile',
-//     text: 'My Profile'
-  
-// },
-// {
-//     id: 'continue-button',
-//     type: 'button',
-//     action: 'browseLessons',
-//     text: 'Continue Learning'
- 
-// },
-//                         {
-//                             id: 'logout-button',
-//                             type: 'button',
-//                             action: 'logout',
-//                             text: 'Log Out'
-//                         }
-//                     ]
-//                     : [
-//                         {
-//                             id: 'register-button',
-//                             type: 'button',
-//                             action: 'showRegister',
-//                             text: 'Create Account',
-//                             width: 200
-//                         },
-//                         {
-//                             id: 'login-button',
-//                             type: 'button',
-//                             action: 'showLogin',
-//                             text: 'Log In',
-//                             width: 200
-//                         }
-//                     ])
-//             ]
-//         }
-//          ]
-// },

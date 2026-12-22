@@ -32,10 +32,10 @@ articleData: resolveValue(
         color:  buttonStyle.background,
         text: 
             resolveValue(
-                config.text,
+                config.text??config.props?.text,
                 context
             ),
-            action: config.action ?? null,
+            action: config.action ?? config.props.action ?? null,
         typography: config.typography ?? 'body',
         sectionId: resolveValue(
     config.sectionId ?? (({ section }) => section?.id),
