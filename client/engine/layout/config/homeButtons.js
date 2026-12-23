@@ -50,7 +50,21 @@ UI.card({
                         id: "logout-button",
                         action: "logout",
                         text: "Log Out"
-                    })
+                    }),
+                    UI.button({
+    id: "compiler-test-button",
+    text: "Compiler Test",
+    action: "showLogin",
+    width: 200,
+    height: 50,
+    disabled: true,
+    completed: true,
+    articleId: "test-article",
+    sectionId: "test-section",
+    itemIndex: 2,
+    direction: "next",
+    category: "lesson"
+})
                 ]
                 : [
                     UI.button({

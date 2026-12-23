@@ -307,7 +307,8 @@ const hitNode = (node) => {
         if (
             node.kind === 'screen' ||
             node.kind === 'header' ||
-            node.interactive !== true
+            node.interactive !== true||
+    (node.type === 'button' && node.disabled === true)
         ) {
             return null;
         }

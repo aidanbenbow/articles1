@@ -20,7 +20,9 @@ export class ActionDispatcher {
 
     async execute(node) {
         if (!node?.action) return
-
+  if (node.type === 'button' && node.disabled === true) {
+        return;
+    }
         const handler = this.handlers[node.action]
 
         if (!handler) {
