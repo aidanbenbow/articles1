@@ -21,6 +21,7 @@ export function compileCard(component, context = {}) {
     layout: props.layout,
     spacing: props.spacing,
     owner: props.owner,
+    columnSpan: props.columnSpan,
 
     children: compileChildren(children, context)
   };

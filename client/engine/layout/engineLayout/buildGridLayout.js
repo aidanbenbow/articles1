@@ -6,6 +6,7 @@ export function buildGridLayout({
     context,
     parent
 }) {
+   
     const gap = layout.gap ?? context.metrics.gap;
 
     const columns = Math.max(1, layout.columns ?? 2);

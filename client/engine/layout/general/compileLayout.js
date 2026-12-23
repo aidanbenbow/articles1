@@ -8,8 +8,11 @@ export function compileLayout(config, context) {
 
     const compileContext = {
         ...context,
-        metrics
+        metrics,
+        contentX: metrics.padding,
+    contentWidth: metrics.contentWidth
     }
+   
 // Support both static and dynamic node configurations
     const nodes = typeof config.nodes === 'function'
         ? config.nodes(compileContext)
