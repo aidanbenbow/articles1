@@ -12,63 +12,61 @@ UI.card({
             layout: "content",
 
             children: [
+            UI.column({
+            gap: 0,
+            children: [
                 UI.text({
-            id: "title",
-            typography: "title",
-            color: "heading",
-            value: "Welcome to the Educational Lessons App"
+                    id: "title",
+                    typography: "title",
+                    color: "heading",
+                    value: "Welcome to the Educational Lessons App"
+                }),
+                UI.text({
+                    id: "prompt",
+                    typography: "body",
+                    color: "text",
+                    value: appState.user
+                        ? `Welcome back, ${appState.user.displayName || appState.user.email || ""}!`
+                        : "Create an account or log in to continue."
+                })
+            ]
         }),
-                UI.text({
-    id: "prompt",
-    typography: "body",
-    color: "text",
-    value: appState.user
-        ? `Welcome back, ${appState.user.displayName || appState.user.email || ""}!`
-        : "Create an account or log in to continue."
-}),
-
-          UI.card({
-    id: "home-navigation",
-    owner: "home",
-    layout: {
-        type: "horizontal",
-        wrap: true,
-        gap: 6,
-        rowGap: 12
-    },
-    children: appState.user
-        ? [
-            UI.button({
-                id: "profile-button",
-                action: "openPlayerProfile",
-                text: "My Profile"
-            }),
-            UI.button({
-                id: "continue-button",
-                action: "browseLessons",
-                text: "Continue Learning"
-            }),
-            UI.button({
-                id: "logout-button",
-                action: "logout",
-                text: "Log Out"
-            })
-        ]
-        : [
-            UI.button({
-                id: "register-button",
-                action: "showRegister",
-                text: "Create Account",
-                width: 200
-            }),
-            UI.button({
-                id: "login-button",
-                action: "showLogin",
-                text: "Log In",
-                width: 200
-            })
-        ]
-         })
+             UI.row({
+            gap: 6,
+            wrap: true,
+            children: appState.user
+                ? [
+                    UI.button({
+                        id: "profile-button",
+                        action: "openPlayerProfile",
+                        text: "My Profile"
+                    }),
+                    UI.button({
+                        id: "continue-button",
+                        action: "browseLessons",
+                        text: "Continue Learning"
+                    }),
+                    UI.button({
+                        id: "logout-button",
+                        action: "logout",
+                        text: "Log Out"
+                    })
+                ]
+                : [
+                    UI.button({
+                        id: "register-button",
+                        action: "showRegister",
+                        text: "Create Account",
+                        width: 200
+                    }),
+                    UI.button({
+                        id: "login-button",
+                        action: "showLogin",
+                        text: "Log In",
+                        width: 200
+                    })
+                ]
+        })
         ]
     })
 ,

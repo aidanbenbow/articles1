@@ -6,7 +6,7 @@ export function buildVerticalLayout({
     context,
     parent
 }) {
-    const gap = layout.gap ?? context.metrics.gap;
+    const gap = layout.gap ?? 0
 
     const nodes = [];
     let currentY = context.currentY;
