@@ -107,7 +107,17 @@ UI.card({
                     }]
                 )
             ]
-        }
+        },
+        UI.grid({
+    columns: 2,
+    gap: 12,
+    children: [
+        UI.card({ children: [UI.text({ value: "Card 1" })] }),
+        UI.card({ children: [UI.text({ value: "Card 2" })] }),
+        UI.card({ children: [UI.text({ value: "Card 3" })] }),
+        UI.card({ children: [UI.text({ value: "Card 4" })] })
+    ]
+})
     ]
 };
     

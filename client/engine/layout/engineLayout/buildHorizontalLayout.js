@@ -16,7 +16,7 @@ function getChildWidth(config, context, availableWidth) {
     }
 if (config.type === "button") {
     const buttonWidth = config.width ?? context.metrics.button.width;
-    console.log("buttonWidth", buttonWidth, "availableWidth", availableWidth)
+    
     return Math.min(buttonWidth, availableWidth);
 }
     // Non-text nodes need an explicit width for now.
