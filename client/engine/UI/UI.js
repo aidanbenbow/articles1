@@ -5,5 +5,8 @@ export const UI = {
   row: (props = {}) => createComponent("row", props),
   column: (props = {}) => createComponent("column", props),
   text: (props = {}) => createComponent("text", props),
-  button: (props = {}) => createComponent("button", props)
+  button: (props = {}) => createComponent("button", props),
+  grid: (props = {}) => createComponent("grid", props),
+  image: (props = {}) => createComponent("image", props),
+  spacer: (props = {}) => createComponent("spacer", props),
 };

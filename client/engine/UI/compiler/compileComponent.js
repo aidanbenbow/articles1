@@ -8,7 +8,10 @@ const componentCompilers = {
   row: compileLayoutGroup,
   column: compileLayoutGroup,
   text: compileText,
-  button: compileButton
+  button: compileButton,
+    grid: compileLayoutGroup,
+    image: compileImage,
+    spacer: compileSpacer
 };
 
 export function compileComponent(component, context = {}) {

@@ -98,15 +98,17 @@ UI.card({
                 color: 'text',
                 value: `${player.rank || index + 1}. ${player.displayName || 'Learner'} — ${player.weeklyScore} points`
             }))
-            : [{
-                id: 'weekly-empty',
-                type: 'text',
-                typography: 'body',
-                color: 'text',
-                value: 'No weekly rankings yet. Complete a lesson to appear here!'
-            }])   ]   
-
-
+             : [{
+                        id: 'weekly-empty',
+                        type: 'text',
+                        typography: 'body',
+                        color: 'text',
+                        value: 'No weekly rankings yet. Complete a lesson to appear here!'
+                    }]
+                )
+            ]
         }
     ]
-}
+};
+    
+

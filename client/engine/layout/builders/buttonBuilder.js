@@ -35,7 +35,7 @@ articleData: resolveValue(
                 config.text??config.props?.text,
                 context
             ),
-            action: config.action ?? config.props.action ?? null,
+            action: config.action ?? config.props?.action ?? null,
         typography: config.typography ?? 'body',
         sectionId: resolveValue(
     config.sectionId ?? (({ section }) => section?.id),
