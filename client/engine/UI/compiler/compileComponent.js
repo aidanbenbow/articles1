@@ -1,6 +1,8 @@
 import { compileButton } from "./compileButton.js";
 import { compileCard } from "./compileCard.js";
+import { compileImage } from "./compileImage.js";
 import { compileLayoutGroup } from "./compileLayoutGroup.js";
+import { compileSpacer } from "./compileSpacer.js";
 import { compileText } from "./compileText.js";
 
 const componentCompilers = {
