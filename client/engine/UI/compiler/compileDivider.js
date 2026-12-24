@@ -7,6 +7,7 @@ export function compileDivider(component) {
         color: props.color ?? "#444",
         thickness: props.thickness ?? 1,
         margin: props.margin ?? 12,
+        height: props.height,
         visible: props.visible ?? true
     };
 }

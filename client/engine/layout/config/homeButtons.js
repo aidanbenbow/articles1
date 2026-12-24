@@ -36,6 +36,11 @@ UI.card({
                 })
             ]
         }),
+           UI.row([
+    UI.text("Short"),
+    UI.divider({ margin: 8 }),
+    UI.text("A taller piece\nof content\nwith three lines")
+]),
              UI.row({
             gap: 6,
             wrap: true,
@@ -120,6 +125,7 @@ UI.card({
                 )
             ]
         },
+     
     
     ]
 };

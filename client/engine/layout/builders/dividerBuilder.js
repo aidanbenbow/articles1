@@ -14,11 +14,10 @@ const width = isVerticalDivider
     ? thickness
     : context.contentWidth ?? context.metrics.contentWidth;
 
+const explicitHeight = resolveValue(config.height, context);
+
 const height = isVerticalDivider
-    ? resolveValue(config.height, context)
-        ?? context.contentHeight
-        ?? context.metrics.contentHeight
-        ?? 40
+    ? explicitHeight ?? 0
     : thickness;
 
     const node = createBaseNode({
@@ -33,6 +32,7 @@ const height = isVerticalDivider
         interactive: false,
         color: config.color,
         visible: config.visible ?? true,
+        autoHeight: isVerticalDivider && explicitHeight == null,
     });
 
     return {
