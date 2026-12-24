@@ -20,7 +20,8 @@ export function buildVerticalLayout({
             parent,
             currentY: childY,
             contentX: context.contentX,
-            contentWidth: context.contentWidth
+            contentWidth: context.contentWidth,
+            direction: "vertical"
         });
 
         if (!result) continue;

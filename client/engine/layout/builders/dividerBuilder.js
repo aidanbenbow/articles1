@@ -5,26 +5,29 @@ export function buildDividerNode(config, context) {
     const thickness = resolveValue(config.thickness, context) ?? 1;
     const margin = resolveValue(config.margin, context) ?? 12;
 
-    const isHorizontal = context.direction === "horizontal";
-
     const x = context.contentX ?? context.metrics.padding;
     const worldY = context.currentY;
 
-    const width = isHorizontal
-        ? thickness
-        : context.contentWidth ?? context.metrics.contentWidth;
+    const isVerticalDivider = context.direction === "horizontal";
 
-    const height = isHorizontal
-        ? context.contentHeight ?? 0
-        : thickness;
+const width = isVerticalDivider
+    ? thickness
+    : context.contentWidth ?? context.metrics.contentWidth;
+
+const height = isVerticalDivider
+    ? resolveValue(config.height, context)
+        ?? context.contentHeight
+        ?? context.metrics.contentHeight
+        ?? 40
+    : thickness;
 
     const node = createBaseNode({
         id: config.id,
         owner: config.owner ?? context.owner,
         type: "divider",
         kind: "divider",
-        x: x + (isHorizontal ? margin : 0),
-        worldY: worldY + (isHorizontal ? 0 : margin),
+        x: x + (isVerticalDivider ? margin : 0),
+        worldY: worldY + (isVerticalDivider ? 0 : margin),
         width,
         height,
         interactive: false,
@@ -34,7 +37,7 @@ export function buildDividerNode(config, context) {
 
     return {
         node,
-        currentY: isHorizontal
+        currentY: isVerticalDivider
             ? worldY
             : worldY + margin * 2 + thickness
     };

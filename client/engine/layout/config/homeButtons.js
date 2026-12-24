@@ -21,7 +21,11 @@ UI.card({
                     color: "heading",
                     value: "Welcome to the Educational Lessons App"
                 }),
-                UI.spacer({ height: 24 }),
+               UI.divider({
+    color: "#ff0000",
+    thickness: 2,
+    margin: 12
+}),
                 UI.text({
                     id: "prompt",
                     typography: "body",
@@ -42,7 +46,12 @@ UI.card({
                         action: "openPlayerProfile",
                         text: "My Profile"
                     }),
-                    UI.spacer({ width: 24 }),
+                   UI.divider({
+    color: "#ff0000",
+    thickness: 2,
+    height: 20,
+    margin: 12
+}),
                     UI.button({
                         id: "continue-button",
                         action: "browseLessons",

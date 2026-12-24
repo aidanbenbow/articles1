@@ -72,7 +72,8 @@ export function buildHorizontalLayout({
             parent,
             currentY: rowY,
             contentX: cursorX,
-            contentWidth: childWidth
+            contentWidth: childWidth,
+            direction: "horizontal",
         });
 
         if (!result) continue;
