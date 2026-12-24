@@ -5,7 +5,9 @@ function getChildWidth(config, context, availableWidth) {
     if (typeof config.width === "number") {
         return Math.min(config.width, availableWidth);
     }
-
+if (config.type === "spacer") {
+    return config.width ?? 0;
+}
     if (config.type === "text") {
         const naturalWidth = measureIntrinsicTextWidth(
             config,

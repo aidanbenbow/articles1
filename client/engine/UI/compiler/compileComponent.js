@@ -1,5 +1,6 @@
 import { compileButton } from "./compileButton.js";
 import { compileCard } from "./compileCard.js";
+import { compileDivider } from "./compileDivider.js";
 import { compileImage } from "./compileImage.js";
 import { compileLayoutGroup } from "./compileLayoutGroup.js";
 import { compileSpacer } from "./compileSpacer.js";
@@ -13,7 +14,8 @@ const componentCompilers = {
   button: compileButton,
     grid: compileLayoutGroup,
     image: compileImage,
-    spacer: compileSpacer
+    spacer: compileSpacer,
+    divider: compileDivider
 };
 
 export function compileComponent(component, context = {}) {

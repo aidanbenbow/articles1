@@ -1,6 +1,7 @@
 import { buildButtonNode } from "../builders/buttonBuilder.js";
 import { buildCardNode } from "../builders/cardBuilder.js";
 import { buildCollectionNode } from "../builders/collectionBuilde.js";
+import { buildDividerNode } from "../builders/dividerBuilder.js";
 import { buildDragDropNode } from "../builders/dragDropNodeBuilder.js";
 import { buildDragDropParagraphNode } from "../builders/dragDropParagraphBuilder.js";
 import { buildDynamicSectionNode } from "../builders/dynamicSectionBuilder.js";
@@ -14,6 +15,7 @@ import { buildOrderingItemNode } from "../builders/orderingItemBuilder.js";
 import { buildOrderingNode } from "../builders/orderingNodeBuilder.js";
 import { buildProgressNode } from "../builders/progressNodeBuilder.js";
 import { buildQuizOptionNode } from "../builders/quizOptionBuilder.js";
+import { buildSpacerNode } from "../builders/spaceBuilder.js";
 import { buildSurveyOptionNode } from "../builders/surveyOptionBuilder.js";
 
 import { buildTextNode } from "../builders/textBuilder.js";
@@ -40,5 +42,7 @@ export const nodeBuilders = {
     dragDropParagraph: buildDragDropParagraphNode,
     ordering: buildOrderingNode,
     orderingItem: buildOrderingItemNode,
-    lessonResults: buildLessonResultsNode
+    lessonResults: buildLessonResultsNode,
+    spacer: buildSpacerNode,
+    divider: buildDividerNode,
 };

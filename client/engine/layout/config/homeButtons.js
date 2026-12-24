@@ -21,6 +21,7 @@ UI.card({
                     color: "heading",
                     value: "Welcome to the Educational Lessons App"
                 }),
+                UI.spacer({ height: 24 }),
                 UI.text({
                     id: "prompt",
                     typography: "body",
@@ -41,6 +42,7 @@ UI.card({
                         action: "openPlayerProfile",
                         text: "My Profile"
                     }),
+                    UI.spacer({ width: 24 }),
                     UI.button({
                         id: "continue-button",
                         action: "browseLessons",
@@ -51,20 +53,7 @@ UI.card({
                         action: "logout",
                         text: "Log Out"
                     }),
-                    UI.button({
-    id: "compiler-test-button",
-    text: "Compiler Test",
-    action: "showLogin",
-    width: 200,
-    height: 50,
-    disabled: true,
-    completed: true,
-    articleId: "test-article",
-    sectionId: "test-section",
-    itemIndex: 2,
-    direction: "next",
-    category: "lesson"
-})
+                   
                 ]
                 : [
                     UI.button({
