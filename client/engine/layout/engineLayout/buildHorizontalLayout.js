@@ -216,9 +216,9 @@ export function buildHorizontalLayout({
         nodes.push(...rowNodes);
 
         maxBottom = Math.max(
-            maxBottom,
-            rowY + rowHeight
-        );
+    maxBottom,
+    rowY + finalHeight
+);
 
         rowY += finalHeight + rowGap;
     }

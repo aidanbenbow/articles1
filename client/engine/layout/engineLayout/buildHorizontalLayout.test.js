@@ -108,6 +108,17 @@ test("flex spacers distribute independently across wrapped rows", () => {
         rowGap: 8,
         wrap: true
     });
+    test("zero-height spacer rows return the fallback row height", () => {
+    const result = runLayout([
+        spacer("first", { flex: 1 }),
+        spacer("second", { flex: 1 })
+    ], {
+        width: 200,
+        wrap: false
+    });
+
+    assert.equal(result.currentY, 24);
+});
 
     assert.equal(result.nodes.length, 3);
 
