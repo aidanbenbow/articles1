@@ -37,6 +37,7 @@ function getChildWidth(config, context, availableWidth) {
     );
 }
 
+
 export function buildHorizontalLayout({
     children = [],
     layout = {},
@@ -50,17 +51,160 @@ export function buildHorizontalLayout({
     const x = context.contentX;
     const width = context.contentWidth;
 
-    const nodes = [];
-    let rowNodes = [];
+    // Measure natural child widths.
+    const childWidths = children.map(child =>
+        getChildWidth(child, context, width)
+    );
 
-    let cursorX = x;
+    // Flexible spacers have no natural width.
+    const flexWeights = children.map(child =>
+        child.type === "spacer" && !Number.isFinite(child.width)
+            ? Math.max(0, Number(child.flex) || 0)
+            : 0
+    );
+
+    // Pass 1: determine rows using natural widths.
+    // Gaps are counted only between children, not after the last child.
+    const rows = [];
+
+    let currentRow = [];
+    let currentRowWidth = 0;
+
+    for (let i = 0; i < children.length; i++) {
+        const childWidth = childWidths[i];
+
+        const nextWidth =
+            currentRowWidth +
+            (currentRow.length > 0 ? gap : 0) +
+            childWidth;
+
+        // Exact fits remain on the current row.
+        if (
+            wrap &&
+            currentRow.length > 0 &&
+            nextWidth > width
+        ) {
+            rows.push(currentRow);
+
+            currentRow = [];
+            currentRowWidth = 0;
+        }
+
+        if (currentRow.length > 0) {
+            currentRowWidth += gap;
+        }
+
+        currentRow.push(i);
+        currentRowWidth += childWidth;
+    }
+
+    if (currentRow.length > 0) {
+        rows.push(currentRow);
+    }
+
+    // Pass 2: distribute flex space independently per row.
+    const nodes = [];
+
     let rowY = context.currentY;
-    let rowHeight = 0;
     let maxBottom = rowY;
 
-    function finishRow() {
-        // Automatically size vertical dividers using
-        // the tallest non-divider item in this row.
+    for (const row of rows) {
+        const rowFlex = row.reduce(
+            (total, index) => total + flexWeights[index],
+            0
+        );
+
+        const fixedWidth = row.reduce(
+            (total, index) =>
+                total +
+                (flexWeights[index] > 0
+                    ? 0
+                    : childWidths[index]),
+            0
+        );
+
+        const totalGaps = Math.max(0, row.length - 1) * gap;
+
+        const remainingWidth = Math.max(
+            0,
+            width - fixedWidth - totalGaps
+        );
+
+        const flexUnit = rowFlex > 0
+            ? remainingWidth / rowFlex
+            : 0;
+
+        let cursorX = x;
+        let rowHeight = 0;
+
+        const rowNodes = [];
+
+        for (let position = 0; position < row.length; position++) {
+            const index = row[position];
+            const child = children[index];
+
+            const childWidth =
+                flexWeights[index] > 0
+                    ? flexUnit * flexWeights[index]
+                    : childWidths[index];
+
+            const childConfig =
+                flexWeights[index] > 0
+                    ? { ...child, width: childWidth }
+                    : child;
+
+            const result = compileNode(childConfig, {
+                ...context,
+                parent,
+                currentY: rowY,
+                contentX: cursorX,
+                contentWidth: childWidth,
+                direction: "horizontal"
+            });
+
+            if (result) {
+                const childNodes = result.nodes ?? [];
+
+                rowNodes.push(...childNodes);
+
+                const contentNodes = childNodes.filter(
+                    node => node.type !== "divider"
+                );
+
+                if (contentNodes.length > 0) {
+                    const childBottom = Math.max(
+                        ...contentNodes.map(
+                            node => node.worldY + node.height
+                        )
+                    );
+
+                    rowHeight = Math.max(
+                        rowHeight,
+                        childBottom - rowY
+                    );
+                }
+
+                if (childNodes.length > 0) {
+                    const childRight = Math.max(
+                        ...childNodes.map(
+                            node => node.x + node.width
+                        )
+                    );
+
+                    cursorX = childRight;
+                } else {
+                    cursorX += childWidth;
+                }
+            } else {
+                cursorX += childWidth;
+            }
+
+            // Only add a gap when another child follows.
+            if (position < row.length - 1) {
+                cursorX += gap;
+            }
+        }
+
         const finalHeight = rowHeight || 24;
 
         for (const node of rowNodes) {
@@ -75,73 +219,9 @@ export function buildHorizontalLayout({
             maxBottom,
             rowY + rowHeight
         );
+
+        rowY += finalHeight + rowGap;
     }
-
-    for (const child of children) {
-        const childWidth = getChildWidth(
-            child,
-            context,
-            width
-        );
-
-        if (
-            wrap &&
-            cursorX > x &&
-            cursorX + childWidth > x + width
-        ) {
-            finishRow();
-
-            rowY += (rowHeight || 24) + rowGap;
-            cursorX = x;
-            rowHeight = 0;
-            rowNodes = [];
-        }
-
-        const result = compileNode(child, {
-            ...context,
-            parent,
-            currentY: rowY,
-            contentX: cursorX,
-            contentWidth: childWidth,
-            direction: "horizontal"
-        });
-
-        if (!result) continue;
-
-        const childNodes = result.nodes ?? [];
-
-        rowNodes.push(...childNodes);
-
-        if (!childNodes.length) continue;
-
-        // Dividers must not determine the row height.
-        const contentNodes = childNodes.filter(
-            node => node.type !== "divider"
-        );
-
-        if (contentNodes.length) {
-            const childBottom = Math.max(
-                ...contentNodes.map(
-                    node => node.worldY + node.height
-                )
-            );
-
-            rowHeight = Math.max(
-                rowHeight,
-                childBottom - rowY
-            );
-        }
-
-        const childRight = Math.max(
-            ...childNodes.map(
-                node => node.x + node.width
-            )
-        );
-
-        cursorX = childRight + gap;
-    }
-
-    finishRow();
 
     return {
         nodes,

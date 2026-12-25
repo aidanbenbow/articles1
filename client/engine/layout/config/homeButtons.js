@@ -33,14 +33,26 @@ UI.card({
                     value: appState.user
                         ? `Welcome back, ${appState.user.displayName || appState.user.email || ""}!`
                         : "Create an account or log in to continue."
-                })
+                }),
+             
+
+UI.row({
+    gap: 8,
+    wrap: true,
+    children: [
+        UI.text({ value: "First", width: 150 }),
+        UI.spacer({ flex: 1 }),
+        UI.text({ value: "Second", width: 150 }),
+        UI.text({ value: "Third", width: 150 })
+    ]
+})
+
+
             ]
+
+
         }),
-           UI.row([
-    UI.text("Short"),
-    UI.divider({ margin: 8 }),
-    UI.text("A taller piece\nof content\nwith three lines")
-]),
+        
              UI.row({
             gap: 6,
             wrap: true,
@@ -84,7 +96,7 @@ UI.card({
                     })
                 ]
         })
-        ]
+    ]
     })
 ,
         {
@@ -126,7 +138,7 @@ UI.card({
             ]
         },
      
-    
+   
     ]
 };
     
