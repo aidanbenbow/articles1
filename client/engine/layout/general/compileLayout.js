@@ -10,7 +10,8 @@ export function compileLayout(config, context) {
         ...context,
         metrics,
         contentX: metrics.padding,
-    contentWidth: metrics.contentWidth
+    contentWidth: metrics.contentWidth,
+    contentHeight: metrics.contentHeight,
     }
    
 // Support both static and dynamic node configurations
