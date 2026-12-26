@@ -22,7 +22,15 @@ const context = {
         reading: {
             maxReadableWidth: 300,
             paragraphGap: 3
-        }
+        },
+         survey: {
+    optionHeight: 48,
+    optionGap: 12
+},
+dragDrop: {
+    wordHeight: 30,
+    wordGap: 10
+}
     }
 };
 
@@ -136,7 +144,7 @@ test("measureNode measures text using the text layout function", () => {
     }
 });
 
-function mockCanvas() {
+export function mockCanvas() {
     const originalDocument = globalThis.document;
 
     globalThis.document = {
@@ -198,5 +206,79 @@ test("measureNode ignores invalid spacer flex weights", () => {
 });
 
 
+test("measureNode uses default progress height and padding", () => {
+    const result = measureNode(
+        {
+            type: "progress"
+        },
+        context
+    );
 
+    assert.deepEqual(result, {
+        layoutAdvance: 32
+    });
+});
 
+test("measureNode uses configured progress height and padding", () => {
+    const result = measureNode(
+        {
+            type: "progress",
+            height: 30
+        },
+        context
+    );
+
+    assert.deepEqual(result, {
+        layoutAdvance: 50
+    });
+});
+
+test("measureNode uses default survey option height and gap", () => {
+    const result = measureNode(
+        {
+            type: "surveyOption"
+        },
+        context
+    );
+
+    assert.deepEqual(result, {
+        layoutAdvance: 60
+    });
+});
+
+test("measureNode uses configured survey option height", () => {
+    const result = measureNode(
+        {
+            type: "surveyOption",
+            height: 70
+        },
+        context
+    );
+
+    assert.deepEqual(result, {
+        layoutAdvance: 82
+    });
+});
+
+test("measures dragDropWord using default height and gap", () => {
+    const result = measureNode(
+        {
+            type: "dragDropWord"
+        },
+        context
+    );
+
+    assert.equal(result.layoutAdvance, 40);
+});
+
+test("measures dragDropWord using configured height", () => {
+    const result = measureNode(
+        {
+            type: "dragDropWord",
+            height: 60
+        },
+        context
+    );
+
+    assert.equal(result.layoutAdvance, 70);
+});

@@ -66,7 +66,18 @@ export function measureNode(config, context) {
                 layoutAdvance: height + 4
             };
         }
+case "surveyOption": {
+    const height =
+        resolveValue(config.height, context) ??
+        context.metrics.survey.optionHeight;
 
+    const gap =
+        context.metrics.survey.optionGap;
+
+    return {
+        layoutAdvance: height + gap
+    };
+}
         case "button":
             return {
                 layoutAdvance:
@@ -222,6 +233,29 @@ case "card": {
     return {
         layoutAdvance: contentHeight + totalGaps + padding * 2,
         flex: 0
+    };
+}
+case "progress": {
+    const height =
+        resolveValue(config.height, context) ?? 12;
+
+    const padding =
+        context.metrics.padding ?? 0;
+
+    return {
+        layoutAdvance: height + padding
+    };
+}
+case "dragDropWord": {
+    const height =
+        resolveValue(config.height, context) ??
+        context.metrics.dragDrop.wordHeight;
+
+    const gap =
+        context.metrics.dragDrop.wordGap;
+
+    return {
+        layoutAdvance: height + gap
     };
 }
         default:

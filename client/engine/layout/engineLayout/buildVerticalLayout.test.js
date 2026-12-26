@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 
 import { buildVerticalLayout } from "./buildVerticalLayout.js";
 import { compileSpacer } from "../../UI/compiler/compileSpacer.js";
+import { mockCanvas } from "./measureNode.test.js";
 
 function spacer(id, props = {}) {
     return compileSpacer({ id, props });
@@ -20,14 +21,29 @@ function runLayout(children, options = {}) {
         children,
         layout: { gap },
         context: {
+            section: {
+    id: "test-section"
+},
             contentX: 0,
             contentWidth: 200,
             currentY: y,
             availableHeight,
             metrics: {
                 padding: 0,
-                button: { height: 48 }
-            }
+                button: { height: 48 },
+                colors: {
+        border: "#ccc",
+        primary: "#000"
+    },
+       survey: {
+    optionHeight: 48,
+    optionGap: 12
+            },
+        dragDrop: {
+    wordHeight: 30,
+    wordGap: 10
+}
+}
         },
         parent: null
     });
@@ -200,4 +216,65 @@ test("flex spacer distributes remaining space alongside a fixed-height nested ca
     assert.equal(result.nodes[0].height, 80);
     assert.equal(result.nodes[1].height, 120);
     assert.equal(result.currentY, 200);
+});
+test("flex spacer distributes remaining space alongside progress", () => {
+    const result = runLayout(
+        [
+            {
+                type: "progress",
+                id: "progress",
+                height: 12
+            },
+            spacer("flex", { flex: 1 })
+        ],
+        { availableHeight: 200 }
+    );
+
+    assert.equal(result.nodes.length, 2);
+    assert.equal(result.nodes[0].height, 12);
+    assert.equal(result.nodes[1].height, 188);
+    assert.equal(result.currentY, 200);
+});
+test("flex spacer distributes remaining space alongside survey option", () => {
+    const result = runLayout(
+        [
+            {
+                type: "surveyOption",
+                id: "survey-option",
+                height: 48
+            },
+            spacer("flex", { flex: 1 })
+        ],
+        { availableHeight: 200 }
+    );
+
+    assert.equal(result.nodes.length, 2);
+    assert.equal(result.nodes[0].height, 48);
+    assert.equal(result.nodes[1].height, 140);
+    assert.equal(result.currentY, 200);
+});
+test("flex spacer distributes remaining space alongside dragDropWord", () => {
+    const restoreCanvas = mockCanvas();
+
+    try {
+        const result = runLayout(
+            [
+                {
+                    type: "dragDropWord",
+                    id: "drag-word",
+                    text: "example",
+                    height: 30
+                },
+                spacer("flex", { flex: 1 })
+            ],
+            { availableHeight: 200 }
+        );
+
+        assert.equal(result.nodes.length, 2);
+        assert.equal(result.nodes[0].height, 30);
+        assert.equal(result.nodes[1].height, 160);
+        assert.equal(result.currentY, 200);
+    } finally {
+        restoreCanvas();
+    }
 });
