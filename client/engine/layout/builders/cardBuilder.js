@@ -11,10 +11,7 @@ export function buildCardNode(config, context) {
 
     const x = config.x ?? context.contentX ?? metrics.padding
 const width = config.width ?? context.contentWidth ?? metrics.contentWidth
-const availableHeight =
-    config.height != null
-        ? Math.max(0, node.height - padding * 2)
-        : undefined
+
  const node = createCardNode({
         id: config.id,
         owner: config.owner ?? owner,
@@ -30,6 +27,10 @@ const availableHeight =
         style:    config.style ?? {},
         children: []
     })
+    const availableHeight =
+    config.height != null
+        ? Math.max(0, node.height - padding * 2)
+        : undefined
      const result = layoutChildren({
         children: config.children ?? [],
         layout: config.layout ?? "vertical",
