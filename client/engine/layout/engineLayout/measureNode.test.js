@@ -1,0 +1,202 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+
+import { measureNode } from "./measureNode.js";
+import { calculateTextLayout } from "./calculateTextLayout.js";
+
+const context = {
+    currentY: 100,
+    contentX: 20,
+    contentWidth: 300,
+    direction: "vertical",
+
+    metrics: {
+        padding: 20,
+        contentWidth: 300,
+
+        button: {
+            height: 48,
+            width: 200
+        },
+
+        reading: {
+            maxReadableWidth: 300,
+            paragraphGap: 3
+        }
+    }
+};
+
+test("measureNode ignores invisible nodes", () => {
+    const result = measureNode(
+        {
+            type: "spacer",
+            height: 50,
+            visible: false
+        },
+        context
+    );
+
+    assert.equal(result, null);
+});
+
+test("measureNode measures fixed-height spacers", () => {
+    const result = measureNode(
+        {
+            type: "spacer",
+            height: 60
+        },
+        context
+    );
+
+   assert.deepEqual(result, {
+    layoutAdvance: 60,
+    flex: 0
+});
+});
+
+test("measureNode treats missing spacer height as zero", () => {
+    const result = measureNode(
+        {
+            type: "spacer"
+        },
+        context
+    );
+
+    assert.deepEqual(result, {
+    layoutAdvance: 0,
+    flex: 0
+});
+});
+
+test("measureNode uses configured button height", () => {
+    const result = measureNode(
+        {
+            type: "button",
+            height: 65
+        },
+        context
+    );
+
+    assert.deepEqual(result, {
+        layoutAdvance: 65
+    });
+});
+
+test("measureNode uses default button height", () => {
+    const result = measureNode(
+        {
+            type: "button"
+        },
+        context
+    );
+
+    assert.deepEqual(result, {
+        layoutAdvance: 48
+    });
+});
+
+test("measureNode includes divider margins and thickness", () => {
+    const result = measureNode(
+        {
+            type: "divider",
+            thickness: 2,
+            margin: 10
+        },
+        context
+    );
+
+    assert.deepEqual(result, {
+        layoutAdvance: 22
+    });
+});
+test("measureNode measures text using the text layout function", () => {
+    const restoreCanvas = mockCanvas();
+
+    try {
+        const config = {
+            type: "text",
+            text: "This is a test paragraph.",
+            typography: "body"
+        };
+
+        const textLayout = calculateTextLayout(
+            config,
+            context,
+            context.contentWidth
+        );
+
+        const result = measureNode(config, context);
+
+        assert.equal(
+            result.layoutAdvance,
+            textLayout.height + 4
+        );
+    } finally {
+        restoreCanvas();
+    }
+});
+
+function mockCanvas() {
+    const originalDocument = globalThis.document;
+
+    globalThis.document = {
+        createElement() {
+            return {
+                getContext() {
+                    return {
+                        font: "",
+                        measureText(text) {
+                            return {
+                                width: String(text).length * 7
+                            };
+                        }
+                    };
+                }
+            };
+        }
+    };
+
+    return () => {
+        if (originalDocument === undefined) {
+            delete globalThis.document;
+        } else {
+            globalThis.document = originalDocument;
+        }
+    };
+}
+
+test("measureNode measures flexible spacer weights", () => {
+    const result = measureNode(
+        {
+            type: "spacer",
+            height: 0,
+            flex: 2
+        },
+        context
+    );
+
+    assert.deepEqual(result, {
+        layoutAdvance: 0,
+        flex: 2
+    });
+});
+
+test("measureNode ignores invalid spacer flex weights", () => {
+    const result = measureNode(
+        {
+            type: "spacer",
+            height: 10,
+            flex: -2
+        },
+        context
+    );
+
+    assert.deepEqual(result, {
+        layoutAdvance: 10,
+        flex: 0
+    });
+});
+
+
+
+
