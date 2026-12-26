@@ -122,3 +122,82 @@ test("flex distribution accounts for vertical gaps", () => {
 
     assert.equal(result.currentY, 200);
 });
+test("flex spacer distributes space alongside a nested layout group", () => {
+    const result = runLayout(
+        [
+            {
+                type: "layoutGroup",
+                id: "group",
+                children: [
+                    {
+                        type: "spacer",
+                        id: "inside",
+                        height: 30
+                    }
+                ]
+            },
+            spacer("flex", { flex: 1 })
+        ],
+        { availableHeight: 200 }
+    );
+
+    assert.equal(result.nodes.length, 2);
+    assert.equal(result.nodes[0].height, 30);
+    assert.equal(result.nodes[1].height, 170);
+    assert.equal(result.currentY, 200);
+});
+test("flex spacer distributes space alongside an auto-height nested card", () => {
+    const result = runLayout(
+        [
+            {
+                type: "card",
+                id: "nested-card",
+                padding: 10,
+                card: {
+    cardPadding: 10
+},
+                children: [
+                    {
+                        type: "spacer",
+                        id: "card-content",
+                        height: 30
+                    }
+                ]
+            },
+            spacer("flex", { flex: 1 })
+        ],
+        { availableHeight: 200 }
+    );
+
+    assert.equal(result.nodes.length, 2);
+    assert.equal(result.nodes[0].height, 50);
+    assert.equal(result.nodes[1].height, 150);
+    assert.equal(result.currentY, 200);
+});
+
+test("flex spacer distributes remaining space alongside a fixed-height nested card", () => {
+    const result = runLayout(
+        [
+            {
+                type: "card",
+                id: "nested-card",
+                height: 80,
+                padding: 10,
+                children: [
+                    {
+                        type: "spacer",
+                        id: "card-content",
+                        height: 30
+                    }
+                ]
+            },
+            spacer("flex", { flex: 1 })
+        ],
+        { availableHeight: 200 }
+    );
+
+    assert.equal(result.nodes.length, 2);
+    assert.equal(result.nodes[0].height, 80);
+    assert.equal(result.nodes[1].height, 120);
+    assert.equal(result.currentY, 200);
+});

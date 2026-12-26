@@ -109,7 +109,121 @@ export function measureNode(config, context) {
                 layoutAdvance: margin * 2 + thickness
             };
         }
+case "layoutGroup": {
+    const layout = resolveValue(config.layout, context) ?? "vertical";
+    const layoutType =
+        typeof layout === "string"
+            ? layout
+            : layout.type ?? "vertical";
 
+    // Only measure nested vertical groups for now.
+    if (layoutType !== "vertical") return null;
+
+    const children = config.children ?? [];
+    const gap =
+        typeof layout === "object"
+            ? resolveValue(layout.gap, context) ?? 0
+            : 0;
+
+    const measurements = children
+        .map(child => measureNode(child, {
+            ...context,
+            direction: "vertical"
+        }))
+        .filter(Boolean);
+
+    if (measurements.length !== children.filter(
+        child => child.visible !== false
+    ).length) {
+        return null;
+    }
+
+    const layoutAdvance = measurements.reduce(
+        (total, measurement) =>
+            total + measurement.layoutAdvance,
+        0
+    );
+
+    return {
+        layoutAdvance:
+            layoutAdvance +
+            Math.max(0, measurements.length - 1) * gap
+    };
+}
+case "card": {
+    const configuredHeight = resolveValue(config.height, context);
+
+    // Fixed-height cards have a known outer height.
+    if (configuredHeight != null) {
+        return {
+            layoutAdvance: configuredHeight,
+            flex: 0
+        };
+    }
+
+    const padding =
+        resolveValue(config.padding, context) ??
+        context.metrics.card?.cardPadding ??
+        0;
+
+    const width =
+        resolveValue(config.width, context) ??
+        context.contentWidth ??
+        context.metrics.contentWidth;
+
+    const layout = resolveValue(config.layout, context) ?? "vertical";
+    const layoutType =
+        typeof layout === "string"
+            ? layout
+            : layout.type ?? "vertical";
+
+    // Only support vertical auto-height cards for now.
+    if (layoutType !== "vertical") return null;
+
+    const children = config.children ?? [];
+    const gap =
+        typeof layout === "object"
+            ? resolveValue(layout.gap, context) ?? 0
+            : 0;
+
+    const childContext = {
+        ...context,
+        contentWidth: Math.max(0, width - padding * 2),
+        availableHeight: undefined,
+        direction: "vertical"
+    };
+
+    const measurements = children.map(child =>
+        measureNode(child, childContext)
+    );
+
+    const visibleChildren = children.filter(child =>
+        child.visible == null ||
+        resolveValue(child.visible, childContext)
+    );
+
+    if (measurements.some((measurement, index) =>
+        visibleChildren[index] && measurement === null
+    )) {
+        return null;
+    }
+
+    const visibleMeasurements = measurements.filter(Boolean);
+
+    const contentHeight = visibleMeasurements.reduce(
+        (total, measurement) =>
+            total + measurement.layoutAdvance,
+        0
+    );
+
+    const totalGaps =
+        Math.max(0, visibleMeasurements.length - 1) * gap;
+
+    return {
+        layoutAdvance: contentHeight + totalGaps + padding * 2,
+        flex: 0
+    };
+}
         default:
             return null;
     }

@@ -37,10 +37,10 @@ export function buildVerticalLayout({
     const visibleMeasurements = measurements.filter(Boolean);
 
     const totalFlex = visibleMeasurements.reduce(
-        (total, measurement) =>
-            total + measurement.flex,
-        0
-    );
+    (total, measurement) =>
+        total + (measurement.flex ?? 0),
+    0
+);
 
     const totalNaturalHeight = visibleMeasurements.reduce(
         (total, measurement) =>
