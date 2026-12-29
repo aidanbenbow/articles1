@@ -87,32 +87,7 @@ UI.card({
     ]
     })
 ,
-UI.card({
-    id: "nested-overflow-test",
-    x: 40,
-    width: 280,
-    height: 180,
-    padding: 10,
-    color: "#eeeeee",
-    children: [
-        UI.card({
-            id: "nested-overflow-child",
-            x: 0,
-            width: 500,
-            height: 140,
-            padding: 0,
-            color: "#ffaaaa",
-            children: [
-                UI.button({
-                    id: "nested-overflow-button",
-                    text: "Nested overflow",
-                    width: 460,
-                    height: 200
-                })
-            ]
-        })
-    ]
-}),
+
         {
             id: 'weekly-leaderboard',
                 type: 'card',

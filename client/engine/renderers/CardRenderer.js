@@ -20,7 +20,7 @@ const radius =  style.radius ?? 12
     const { x, y } = rect
     const width = node.width || 200
     const height = node.height || 300
-
+ctx.save();
 try {
     ctx.beginPath();
     ctx.roundRect(x, y, width, height, radius);
