@@ -8,7 +8,7 @@ export function buildVerticalLayout({
     context,
     parent
 }) {
-    const gap = layout.gap ?? 0;
+    const gap = layout.rowGap ?? layout.gap ?? 0;
 
     // Measure children before compiling them.
     const measurements = children.map(child =>

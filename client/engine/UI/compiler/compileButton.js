@@ -16,12 +16,7 @@ export function compileButton(component) {
         x: props.x,
         worldY: props.y ?? props.worldY,
         metadata: props.metadata,
-        // articleId: props.articleId,
-        // articleData: props.articleData,
-        // sectionId: props.sectionId,
-        // itemIndex: props.itemIndex,
-        // direction: props.direction,
-        // category: props.category
+        
     };
 
    

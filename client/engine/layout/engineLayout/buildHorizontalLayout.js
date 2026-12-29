@@ -44,8 +44,8 @@ export function buildHorizontalLayout({
     context,
     parent
 }) {
-    const gap = layout.gap ?? context.metrics.gap;
-    const rowGap = layout.rowGap ?? gap;
+    const gap = layout.columnGap ?? layout.gap ?? context.metrics.gap;
+const rowGap = layout.rowGap ?? layout.gap ?? context.metrics.gap;
     const wrap = layout.wrap ?? false;
 
     const x = context.contentX;

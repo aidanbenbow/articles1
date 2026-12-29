@@ -16,6 +16,7 @@ function runLayout(children, options = {}) {
         width = 200,
         gap = 8,
         rowGap = 8,
+        columnGap,
         wrap = false,
         x = 0,
         y = 0
@@ -23,7 +24,7 @@ function runLayout(children, options = {}) {
 
     return buildHorizontalLayout({
         children,
-        layout: { gap, rowGap, wrap },
+        layout: { gap, rowGap,columnGap, wrap },
         context: {
             contentX: x,
             contentWidth: width,
@@ -129,4 +130,30 @@ test("flex spacers distribute independently across wrapped rows", () => {
     assert.equal(result.nodes[0].worldY, 0);
     assert.equal(result.nodes[1].worldY, 0);
     assert.equal(result.nodes[2].worldY, 32);
+});
+test("columnGap overrides gap between horizontal children", () => {
+    const result = runLayout([
+        spacer("first", { width: 40 }),
+        spacer("second", { width: 40 })
+    ], {
+        width: 200,
+        gap: 8,
+        columnGap: 20
+    });
+
+    assert.equal(result.nodes[1].x, 60);
+});
+
+test("rowGap controls spacing between wrapped rows", () => {
+    const result = runLayout([
+        spacer("first", { width: 60 }),
+        spacer("second", { width: 60 })
+    ], {
+        width: 100,
+        gap: 8,
+        rowGap: 20,
+        wrap: true
+    });
+
+    assert.equal(result.nodes[1].worldY, 44);
 });

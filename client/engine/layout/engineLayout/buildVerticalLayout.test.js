@@ -14,12 +14,13 @@ function runLayout(children, options = {}) {
     const {
         availableHeight,
         gap = 0,
+        rowGap,
         y = 0
     } = options;
 
     return buildVerticalLayout({
         children,
-        layout: { gap },
+        layout: { gap, rowGap },
         context: {
             section: {
     id: "test-section"
@@ -294,4 +295,16 @@ test("three flex spacers distribute available height by weight", () => {
     );
 
     assert.equal(result.currentY, 240);
+});
+test("rowGap overrides gap between vertical children", () => {
+    const result = runLayout([
+        spacer("first", { height: 30 }),
+        spacer("second", { height: 30 })
+    ], {
+        gap: 8,
+        rowGap: 20
+    });
+
+    assert.equal(result.nodes[0].worldY, 0);
+    assert.equal(result.nodes[1].worldY, 50);
 });
