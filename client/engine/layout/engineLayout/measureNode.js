@@ -132,9 +132,11 @@ case "layoutGroup": {
 
     const children = config.children ?? [];
     const gap =
-        typeof layout === "object"
-            ? resolveValue(layout.gap, context) ?? 0
-            : 0;
+    typeof layout === "object"
+        ? resolveValue(layout.rowGap, context) ??
+          resolveValue(layout.gap, context) ??
+          0
+        : 0;
 
     const measurements = children
         .map(child => measureNode(child, {
@@ -193,9 +195,11 @@ case "card": {
 
     const children = config.children ?? [];
     const gap =
-        typeof layout === "object"
-            ? resolveValue(layout.gap, context) ?? 0
-            : 0;
+    typeof layout === "object"
+        ? resolveValue(layout.rowGap, context) ??
+          resolveValue(layout.gap, context) ??
+          0
+        : 0;
 
     const childContext = {
         ...context,

@@ -339,3 +339,47 @@ test("measureNode derives image height from its natural aspect ratio", () => {
         layoutAdvance: 160
     });
 });
+test("measureNode uses rowGap for vertical layout groups", () => {
+    const result = measureNode(
+        {
+            type: "layoutGroup",
+            layout: {
+                type: "vertical",
+                gap: 8,
+                rowGap: 20
+            },
+            children: [
+                { type: "button", height: 40 },
+                { type: "button", height: 40 }
+            ]
+        },
+        context
+    );
+
+    assert.deepEqual(result, {
+        layoutAdvance: 100
+    });
+});
+test("measureNode uses rowGap when measuring auto-height cards", () => {
+    const result = measureNode(
+        {
+            type: "card",
+            padding: 20,
+            layout: {
+                type: "vertical",
+                gap: 8,
+                rowGap: 20
+            },
+            children: [
+                { type: "button", height: 40 },
+                { type: "button", height: 40 }
+            ]
+        },
+        context
+    );
+
+    assert.deepEqual(result, {
+        layoutAdvance: 140,
+        flex: 0
+    });
+});
