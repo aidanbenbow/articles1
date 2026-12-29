@@ -22,7 +22,7 @@ export function compileCard(component, context = {}) {
     spacing: props.spacing,
     owner: props.owner,
     columnSpan: props.columnSpan,
-
+visible: props.visible ?? true,
     children: compileChildren(children, context)
   };
 }

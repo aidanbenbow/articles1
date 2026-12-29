@@ -11,7 +11,7 @@ export function compileButton(component) {
         disabled: props.disabled,
         kind: props.kind,
         owner: props.owner,
-        visible: props.visible,
+        visible: props.visible ?? true,
         completed: props.completed,
         x: props.x,
         articleId: props.articleId,
