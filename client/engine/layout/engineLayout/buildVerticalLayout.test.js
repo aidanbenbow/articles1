@@ -278,3 +278,20 @@ test("flex spacer distributes remaining space alongside dragDropWord", () => {
         restoreCanvas();
     }
 });
+
+test("three flex spacers distribute available height by weight", () => {
+    const result = runLayout([
+        spacer("first", { flex: 1 }),
+        spacer("second", { flex: 2 }),
+        spacer("third", { flex: 3 })
+    ], {
+        availableHeight: 240
+    });
+
+    assert.deepEqual(
+        result.nodes.map(node => node.height),
+        [40, 80, 120]
+    );
+
+    assert.equal(result.currentY, 240);
+});

@@ -1,3 +1,4 @@
+import { getScreenPosition } from "../../modules/renderUtils.js";
 import { nodeRenderers } from "./nodeRenderers.js"
 
 export function renderNode(ctx, node, viewport, context) {
@@ -9,12 +10,26 @@ export function renderNode(ctx, node, viewport, context) {
         renderer(ctx, node, viewport, context)
     }
   
-    renderNodeChildren(
-        ctx,
-        node,
-        viewport,
-        context
-    )
+       if (node.type === "card" && node.children) {
+        const rect = getScreenPosition(node, viewport);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(
+            rect.x,
+            rect.y,
+            node.width,
+            node.height,
+            node.style?.card?.radius ?? 12
+        );
+        ctx.clip();
+
+        renderNodeChildren(ctx, node, viewport, context);
+
+        ctx.restore();
+    } else {
+        renderNodeChildren(ctx, node, viewport, context);
+    }
 }
 
 function renderNodeChildren(ctx, node, viewport, context) {

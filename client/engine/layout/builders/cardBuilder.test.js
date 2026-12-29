@@ -52,3 +52,30 @@ test("auto-height card does not stretch flexible spacers", () => {
     assert.equal(result.node.children[0].height, 0);
     assert.equal(result.node.height, 20);
 });
+test("fixed-height card allows children to overflow its bounds", () => {
+    const result = runCard({
+        id: "overflow-card",
+        height: 100,
+        padding: 10,
+        children: [
+            {
+                type: "spacer",
+                id: "oversized-child",
+                height: 150
+            }
+        ]
+    });
+
+    const card = result.node;
+    const child = card.children[0];
+
+    assert.equal(card.height, 100);
+    assert.equal(child.height, 150);
+    assert.equal(child.worldY, 10);
+
+    // The child extends below the card's bottom edge.
+    assert.ok(
+        child.worldY + child.height >
+        card.worldY + card.height
+    );
+});
