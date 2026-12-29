@@ -147,3 +147,24 @@ test("nested UI components are recursively compiled", () => {
 
     assert.equal(result.children[0].__uiComponent, undefined);
 });
+test("public y maps to worldY for positioned components", () => {
+    const components = [
+        UI.card({ y: 120 }),
+        UI.text({ y: 120 }),
+        UI.button({ y: 120 })
+    ];
+
+    for (const component of components) {
+        const result = compileComponent(component);
+
+        assert.equal(result.worldY, 120);
+        assert.equal(result.y, undefined);
+    }
+});
+test("legacy worldY remains accepted during the transition", () => {
+    const result = compileComponent(
+        UI.card({ worldY: 80 })
+    );
+
+    assert.equal(result.worldY, 80);
+});

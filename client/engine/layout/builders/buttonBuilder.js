@@ -4,7 +4,7 @@ import { resolveValue } from "./resolveValue.js"
 export function buildButtonNode(config, context) {
     const {  
         metrics,  owner,  contentX,  contentWidth} = context
-
+const metadata = config.metadata ?? {};
 const completed = resolveValue(config.completed, context)
 const disabled = resolveValue( config.disabled ?? (({ disabled }) => disabled), context )
     const width = config.width ?? metrics.button.width 
@@ -18,9 +18,9 @@ const buttonStyle = completed
     const node = createButtonNode({
         id: config.id,
         owner: config.owner?? owner,
-        articleId: resolveValue( config.articleId, context ),
+        articleId: resolveValue( metadata.articleId ??config.articleId, context ),
 
-articleData: resolveValue(
+articleData: resolveValue(metadata.articleData ??
         config.articleData,
         context
     ),
@@ -37,15 +37,15 @@ articleData: resolveValue(
             ),
             action: config.action ?? config.props?.action ?? null,
         typography: config.typography ?? 'body',
-        sectionId: resolveValue(
+        sectionId: resolveValue(metadata.sectionId ??
     config.sectionId ?? (({ section }) => section?.id),
     context
 ),
-itemIndex: resolveValue(
+itemIndex: resolveValue(metadata.itemIndex ??
     config.itemIndex ?? (({ index }) => index),
     context
 ),
-direction: resolveValue(
+direction: resolveValue(metadata.direction ??
     config.direction ?? (({ direction }) => direction),
     context
 ),
@@ -55,7 +55,7 @@ disabled: resolveValue(
 ),
 disabled,
 completed,
-category: config.category,
+category:metadata.category ??config.category,
     })
 
 

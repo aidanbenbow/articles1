@@ -11,7 +11,7 @@ export function compileCard(component, context = {}) {
     // Properties supported by buildCardNode()
     x: props.x,
     width: props.width,
-    worldY: props.worldY,
+    worldY: props.y ?? props.worldY,
     height: props.height,
     color: props.color,
     padding: props.padding,

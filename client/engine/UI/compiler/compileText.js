@@ -26,7 +26,7 @@ export function compileText(component, context = {}) {
 
         // Position
         x: props.x,
-        worldY: props.worldY,
+       worldY: props.y ?? props.worldY,
 
         // Metadata
         owner: props.owner,
