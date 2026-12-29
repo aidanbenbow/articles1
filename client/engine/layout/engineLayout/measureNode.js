@@ -259,10 +259,48 @@ case "dragDropWord": {
     };
 }
 case "image": {
-    const height = resolveValue(config.height, context) ?? 0;
+    const configuredHeight = resolveValue(config.height, context);
+
+    // An explicitly configured height takes priority.
+    if (configuredHeight != null) {
+        return {
+            layoutAdvance: configuredHeight
+        };
+    }
+
+    const width =
+        resolveValue(config.width, context) ??
+        context.contentWidth ??
+        context.metrics?.contentWidth;
+
+    const src = resolveValue(config.src, context);
+
+    const assetManager =
+        context.engine?.context?.getAssetManager?.();
+
+    if (!src || !assetManager || !width) {
+        return {
+            layoutAdvance: 0
+        };
+    }
+
+    const image = assetManager.loadImage(src);
+
+    // The image may still be loading. Its layout will be
+    // recalculated once the asset-loaded event is handled.
+    if (
+        !image?.complete ||
+        !image.naturalWidth ||
+        !image.naturalHeight
+    ) {
+        return {
+            layoutAdvance: 0
+        };
+    }
 
     return {
-        layoutAdvance: height
+        layoutAdvance:
+            width * (image.naturalHeight / image.naturalWidth)
     };
 }
         default:

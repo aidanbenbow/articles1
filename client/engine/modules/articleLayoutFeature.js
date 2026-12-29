@@ -28,6 +28,13 @@ this.analyticsLoadedFor = new Set()
         this.engine.on('appStateChanged', () => {
             this.layoutArticles()
         })
+        this._unsubscribe.push(
+    this.engine.on('assetLoaded', () => {
+        if (!this.layout || !this.screens) return;
+
+        this.layoutArticles();
+    })
+);
     }
     contextExports() {
         return {

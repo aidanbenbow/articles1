@@ -308,3 +308,34 @@ test("measureNode treats missing image height as zero", () => {
         layoutAdvance: 0
     });
 });
+test("measureNode derives image height from its natural aspect ratio", () => {
+    const image = {
+        complete: true,
+        naturalWidth: 400,
+        naturalHeight: 200
+    };
+
+    const imageContext = {
+        ...context,
+        engine: {
+            context: {
+                getAssetManager: () => ({
+                    loadImage: () => image
+                })
+            }
+        }
+    };
+
+    const result = measureNode(
+        {
+            type: "image",
+            src: "/images/hero.jpg",
+            width: 320
+        },
+        imageContext
+    );
+
+    assert.deepEqual(result, {
+        layoutAdvance: 160
+    });
+});

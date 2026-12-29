@@ -56,3 +56,34 @@ test("image builder advances layout by the image height", () => {
 
     assert.equal(result.currentY, 240);
 });
+test("buildImageNode derives height from the image aspect ratio", () => {
+    const image = {
+        complete: true,
+        naturalWidth: 400,
+        naturalHeight: 200
+    };
+
+    const imageContext = {
+        ...context,
+        engine: {
+            context: {
+                getAssetManager: () => ({
+                    loadImage: () => image
+                })
+            }
+        }
+    };
+
+    const result = buildImageNode(
+        {
+            id: "hero",
+            src: "/images/hero.jpg",
+            width: 320
+        },
+        imageContext
+    );
+
+    assert.equal(result.node.width, 320);
+    assert.equal(result.node.height, 160);
+    assert.equal(result.currentY, imageContext.currentY + 160);
+});

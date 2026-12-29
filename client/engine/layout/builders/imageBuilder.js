@@ -1,4 +1,3 @@
-
 import { createBaseNode } from "../nodeFactories/baseNode.js";
 import { resolveValue } from "./resolveValue.js";
 
@@ -7,8 +6,27 @@ export function buildImageNode(config, context) {
         resolveValue(config.width, context) ??
         context.contentWidth;
 
-    const height =
-        resolveValue(config.height, context) ?? 0;
+    const configuredHeight = resolveValue(config.height, context);
+    let height = configuredHeight ?? 0;
+
+    if (configuredHeight == null) {
+        const src = resolveValue(config.src, context);
+        const assetManager =
+            context.engine?.context?.getAssetManager?.();
+
+        if (src && assetManager && width) {
+            const image = assetManager.loadImage(src);
+
+            if (
+                image?.complete &&
+                image.naturalWidth &&
+                image.naturalHeight
+            ) {
+                height =
+                    width * (image.naturalHeight / image.naturalWidth);
+            }
+        }
+    }
 
     const node = createBaseNode({
         id: config.id,
