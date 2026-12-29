@@ -9,7 +9,7 @@ export const HOME_LAYOUT = {
 UI.card({
             id: "welcome",
             owner: "home",
-            layout: "content",
+            layout: { type: "vertical" },
 
             children: [
             UI.column({
