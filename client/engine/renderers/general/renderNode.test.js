@@ -40,7 +40,16 @@ function createMockContext() {
         clip() {
             calls.push({ type: "clip" });
         },
-
+drawImage(image, x, y, width, height) {
+    calls.push({
+        type: "drawImage",
+        image,
+        x,
+        y,
+        width,
+        height
+    });
+},
         get saveDepth() {
             return saveDepth;
         }
@@ -190,4 +199,49 @@ test("canvas state is restored when a child renderer throws", () => {
             nodeRenderers.testChild = originalTestChild;
         }
     }
+});
+test("renderNode renders an image through the registered renderer", () => {
+    const image = {
+        complete: true,
+        naturalWidth: 400,
+        naturalHeight: 200
+    };
+
+    const loadedUrls = [];
+
+    const renderContext = {
+        assetManager: {
+            loadImage(url) {
+                loadedUrls.push(url);
+                return image;
+            }
+        }
+    };
+
+    const ctx = createMockContext();
+
+    renderNode(ctx, {
+        id: "hero",
+        type: "image",
+        src: "/images/hero.jpg",
+        x: 20,
+        worldY: 30,
+        width: 200,
+        height: 100,
+        radius: 12
+    }, viewport, renderContext);
+
+    assert.deepEqual(loadedUrls, ["/images/hero.jpg"]);
+
+    const drawCall = ctx.calls.find(
+        call => call.type === "drawImage"
+    );
+
+    assert.ok(drawCall);
+    assert.equal(drawCall.image, image);
+    assert.equal(drawCall.x, 20);
+    assert.equal(drawCall.y, 30);
+    assert.equal(drawCall.width, 200);
+    assert.equal(drawCall.height, 100);
+    assert.equal(ctx.saveDepth, 0);
 });
