@@ -34,7 +34,7 @@ UI.card({
                         ? `Welcome back, ${appState.user.displayName || appState.user.email || ""}!`
                         : "Create an account or log in to continue."
                 }),
-             
+      
 
             ]
 
@@ -88,46 +88,47 @@ UI.card({
     })
 ,
 
-        {
-            id: 'weekly-leaderboard',
-                type: 'card',
-                owner: 'home',
-                layout: 'content',
-                children: [
-                     {
-                        id: 'weekly-title',
-                        type: 'text',
-                        typography: 'title',
-                        color: 'heading',
-                        value: '🏆 Weekly Leaderboard'
-                    },
-                    {
-            id: 'weekly-week',
-            type: 'text',
-            typography: 'body',
-            color: 'text',
-            value: `Week ${weeklyLeaderboard?.weekKey || ''}`
-        },
-             ...(weeklyLeaderboard?.players?.length
-            ? weeklyLeaderboard.players.slice(0, 5).map((player, index) => ({
-                id: `weekly-player-${player.userId}`,
-                type: 'text',
-                typography: 'body',
-                color: 'text',
-                value: `${player.rank || index + 1}. ${player.displayName || 'Learner'} — ${player.weeklyScore} points`
-            }))
-             : [{
-                        id: 'weekly-empty',
-                        type: 'text',
-                        typography: 'body',
-                        color: 'text',
-                        value: 'No weekly rankings yet. Complete a lesson to appear here!'
-                    }]
-                )
+      UI.card({
+    id: "weekly-leaderboard",
+    owner: "home",
+    layout: "content",
+    children: [
+        UI.column({
+            gap: 8,
+            children: [
+                UI.text({
+                    id: "weekly-title",
+                    typography: "title",
+                    color: "heading",
+                    value: "🏆 Weekly Leaderboard"
+                }),
+                UI.text({
+                    id: "weekly-week",
+                    typography: "body",
+                    color: "text",
+                    value: `Week ${weeklyLeaderboard?.weekKey || ""}`
+                }),
+                ...(weeklyLeaderboard?.players?.length
+                    ? weeklyLeaderboard.players.slice(0, 5).map((player, index) =>
+                        UI.text({
+                            id: `weekly-player-${player.userId}`,
+                            typography: "body",
+                            color: "text",
+                            value: `${player.rank || index + 1}. ${player.displayName || "Learner"} — ${player.weeklyScore} points`
+                        })
+                    )
+                    : [
+                        UI.text({
+                            id: "weekly-empty",
+                            typography: "body",
+                            color: "text",
+                            value: "No weekly rankings yet. Complete a lesson to appear here!"
+                        })
+                    ])
             ]
-        },
-     
-   
+        })
+    ]
+}),
     ]
 };
     
