@@ -5,6 +5,7 @@ import { buildDividerNode } from "../builders/dividerBuilder.js";
 import { buildDragDropNode } from "../builders/dragDropNodeBuilder.js";
 import { buildDragDropParagraphNode } from "../builders/dragDropParagraphBuilder.js";
 import { buildDynamicSectionNode } from "../builders/dynamicSectionBuilder.js";
+import { buildImageNode } from "../builders/imageBuilder.js";
 import { buildLayoutGroup } from "../builders/layoutGroupBuilder.js";
 import { buildLessonHeaderNode } from "../builders/lessonHeaderBuilder.js";
 
@@ -45,4 +46,5 @@ export const nodeBuilders = {
     lessonResults: buildLessonResultsNode,
     spacer: buildSpacerNode,
     divider: buildDividerNode,
+    image: buildImageNode,
 };
