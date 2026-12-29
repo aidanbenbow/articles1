@@ -10,10 +10,12 @@ export function renderNode(ctx, node, viewport, context) {
         renderer(ctx, node, viewport, context)
     }
   
-       if (node.type === "card" && node.children) {
-        const rect = getScreenPosition(node, viewport);
+    if (node.type === "card" && node.children) {
+    const rect = getScreenPosition(node, viewport);
 
-        ctx.save();
+    ctx.save();
+
+    try {
         ctx.beginPath();
         ctx.roundRect(
             rect.x,
@@ -25,11 +27,12 @@ export function renderNode(ctx, node, viewport, context) {
         ctx.clip();
 
         renderNodeChildren(ctx, node, viewport, context);
-
+    } finally {
         ctx.restore();
-    } else {
-        renderNodeChildren(ctx, node, viewport, context);
     }
+} else {
+    renderNodeChildren(ctx, node, viewport, context);
+}
 }
 
 function renderNodeChildren(ctx, node, viewport, context) {
