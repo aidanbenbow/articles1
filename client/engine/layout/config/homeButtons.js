@@ -91,7 +91,7 @@ UI.card({
       UI.card({
     id: "weekly-leaderboard",
     owner: "home",
-    layout: "content",
+   layout: { type: "vertical" },
     children: [
         UI.column({
             gap: 8,
