@@ -7,6 +7,7 @@ import { renderDragDropGap } from "../dragDrop/dragDropGapRenderer.js";
 import { renderDragDrop } from "../dragDrop/dragDropRenderer.js";
 import { renderDragDropWord } from "../dragDrop/dragDropWordRenderer.js";
 import { renderHome } from "../homeRenderer.js";
+import { renderImage } from "../imageRenderer.js";
 import { renderHeading } from "../lesson/headerRenderer.js";
 import { renderLessonResults } from "../lesson/lessonResultsRenderer.js";
 import { renderLessonTitle } from "../lesson/lessonTitleRenderer.js";
@@ -45,5 +46,6 @@ export const nodeRenderers = {
     dragDropGap: renderDragDropGap,
     quiz: renderQuiz,
     quizOption: renderQuizOption,
-    divider: renderDivider
+    divider: renderDivider,
+    image: renderImage,
 }

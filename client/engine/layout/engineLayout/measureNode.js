@@ -258,6 +258,13 @@ case "dragDropWord": {
         layoutAdvance: height + gap
     };
 }
+case "image": {
+    const height = resolveValue(config.height, context) ?? 0;
+
+    return {
+        layoutAdvance: height
+    };
+}
         default:
             return null;
     }

@@ -282,3 +282,29 @@ test("measures dragDropWord using configured height", () => {
 
     assert.equal(result.layoutAdvance, 70);
 });
+test("measureNode measures images using their configured height", () => {
+    const result = measureNode(
+        {
+            type: "image",
+            height: 120
+        },
+        context
+    );
+
+    assert.deepEqual(result, {
+        layoutAdvance: 120
+    });
+});
+
+test("measureNode treats missing image height as zero", () => {
+    const result = measureNode(
+        {
+            type: "image"
+        },
+        context
+    );
+
+    assert.deepEqual(result, {
+        layoutAdvance: 0
+    });
+});
