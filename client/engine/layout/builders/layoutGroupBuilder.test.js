@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-
+import { buildHorizontalLayout } from "../engineLayout/buildHorizontalLayout.js";
 import { buildLayoutGroup } from "./layoutGroupBuilder.js";
 
 test("layout group constrains horizontal children to its configured width", () => {
@@ -48,4 +48,63 @@ test("layout group inherits parent width when width is omitted", () => {
     assert.equal(result.nodes.length, 2);
     assert.equal(result.nodes[0].worldY, 0);
     assert.equal(result.nodes[1].worldY, 0);
+});
+test("flexBasis controls a layout group's preferred width in a row", () => {
+    const result = buildHorizontalLayout({
+        children: [
+            {
+                type: "layoutGroup",
+                flexBasis: 80,
+                layout: { type: "vertical", gap: 0 },
+                children: []
+            },
+            {
+                type: "spacer",
+                width: 40,
+                height: 10
+            }
+        ],
+        layout: { gap: 0 },
+        context: {
+            contentX: 10,
+            contentWidth: 200,
+            currentY: 0,
+            metrics: { gap: 0 },
+            parent: null
+        },
+        parent: null
+    });
+
+    assert.equal(result.nodes.length, 1);
+    assert.equal(result.nodes[0].x, 90);
+});
+test("explicit width takes precedence over flexBasis in a row", () => {
+    const result = buildHorizontalLayout({
+        children: [
+            {
+                type: "layoutGroup",
+                width: 120,
+                flexBasis: 80,
+                layout: { type: "vertical", gap: 0 },
+                children: []
+            },
+            {
+                type: "spacer",
+                width: 40,
+                height: 10
+            }
+        ],
+        layout: { gap: 0 },
+        context: {
+            contentX: 10,
+            contentWidth: 200,
+            currentY: 0,
+            metrics: { gap: 0 },
+            parent: null
+        },
+        parent: null
+    });
+
+    assert.equal(result.nodes.length, 1);
+    assert.equal(result.nodes[0].x, 130);
 });

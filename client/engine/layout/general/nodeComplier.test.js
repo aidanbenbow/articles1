@@ -29,3 +29,25 @@ test("compileNode builds an image node", () => {
     assert.equal(result.nodes[0].radius, 12);
     assert.equal(result.currentY, 220);
 });
+test("compileNode skips an invisible layout group", () => {
+    const result = compileNode(
+        {
+            id: "hidden-group",
+            type: "layoutGroup",
+            visible: false,
+            layout: { type: "vertical", gap: 0 },
+            children: [
+                { type: "spacer", width: 50, height: 20 }
+            ]
+        },
+        {
+            currentY: 0,
+            contentX: 0,
+            contentWidth: 200,
+            metrics: { gap: 0 },
+            parent: null
+        }
+    );
+
+    assert.equal(result, null);
+});
