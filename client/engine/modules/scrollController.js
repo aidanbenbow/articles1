@@ -46,7 +46,7 @@ export class ScrollController {
 
         const deltaY = currentY - this._touchStart
         this._touchStart = currentY
-        this.onDelta?.(deltaY)
+        this.onDelta?.(-deltaY)
     }
 
     _onTouchEnd() {
