@@ -10,8 +10,10 @@ export class AppController {
             const user = await this.appState.initializeAuth();
 
             if (user) {
-                await this.engine.context.ensureProgressLoaded();
-            }
+    await this.engine.context.ensureProgressLoaded();
+} else {
+    await this.engine.context.loadWeeklyLeaderBoard();
+}
 
             this.emitStateChanged();
             return user;

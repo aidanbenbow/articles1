@@ -188,17 +188,21 @@ export function registerLessonProgressHandlers(
     // Get current weekly leaderboard
     app.get(
         '/api/weekly-leaderboard',
-        // requireAuth,
+        
         async (req, res) => {
             try {
                 const snapshot =
                     await lessonProgressService.getWeeklyLeaderboard();
 
-                res.json(snapshot || {
-                    weekKey: null,
-                    players: [],
-                    updatedAt: null
-                });
+                res.json({
+    weekKey: snapshot?.weekKey ?? null,
+    updatedAt: snapshot?.updatedAt ?? null,
+    players: (snapshot?.players ?? []).map(player => ({
+        rank: player.rank,
+        displayName: player.displayName || "Learner",
+        weeklyScore: player.weeklyScore
+    }))
+});;
 
             } catch (error) {
                 console.error(
