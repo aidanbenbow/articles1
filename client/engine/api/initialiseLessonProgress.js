@@ -45,13 +45,13 @@ export async function fetchLeaderboard() {
 
 
 export async function fetchWeeklyLeaderboard() {
-    const headers = await getAuthHeaders();
+    // const headers = await getAuthHeaders();
 
-    const response = await fetch('/api/weekly-leaderboard', {
-        method: 'GET',
-        headers
-    });
-
+    // const response = await fetch('/api/weekly-leaderboard', {
+    //     method: 'GET',
+    //     headers
+    // });
+   const response = await fetch('/api/weekly-leaderboard');
     if (!response.ok) {
         throw new Error(
             `Failed to load weekly leaderboard: ${response.status}`

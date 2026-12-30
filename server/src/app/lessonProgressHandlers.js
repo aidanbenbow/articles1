@@ -188,7 +188,7 @@ export function registerLessonProgressHandlers(
     // Get current weekly leaderboard
     app.get(
         '/api/weekly-leaderboard',
-        requireAuth,
+        // requireAuth,
         async (req, res) => {
             try {
                 const snapshot =
