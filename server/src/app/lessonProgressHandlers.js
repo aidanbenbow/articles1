@@ -202,7 +202,7 @@ export function registerLessonProgressHandlers(
         displayName: player.displayName || "Learner",
         weeklyScore: player.weeklyScore
     }))
-});;
+});
 
             } catch (error) {
                 console.error(
