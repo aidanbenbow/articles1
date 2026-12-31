@@ -30,6 +30,7 @@ export const nodeRenderers = {
     emailInput: renderNameInput,
     passwordInput: renderNameInput,
     confirmationCodeInput: renderNameInput,
+    input: renderNameInput,
     heading: renderHeading,
     paragraph: renderParagraph,
     lessonTitle: renderLessonTitle,
