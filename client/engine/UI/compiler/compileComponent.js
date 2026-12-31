@@ -3,6 +3,7 @@ import { compileCard } from "./compileCard.js";
 import { compileDivider } from "./compileDivider.js";
 import { compileImage } from "./compileImage.js";
 import { compileInput } from "./compileInput.js";
+import { compileKeyboard } from "./compileKeyboard.js";
 import { compileLayoutGroup } from "./compileLayoutGroup.js";
 import { compileSpacer } from "./compileSpacer.js";
 import { compileText } from "./compileText.js";
@@ -17,7 +18,8 @@ const componentCompilers = {
     image: compileImage,
     spacer: compileSpacer,
     divider: compileDivider,
-    input: compileInput
+    input: compileInput,
+    keyboard: compileKeyboard,
 };
 
 export function compileComponent(component, context = {}) {
