@@ -176,4 +176,23 @@ cancelDrag() {
 completeDrop(target) {
     return this.dragManager.completeDrop(target)
 }
+
+showKeyboard(layout = "text") {
+    this.state = {
+        ...this.state,
+        keyboardVisible: true,
+        keyboardLayout: layout
+    };
+
+    this.emitLayoutChanged();
+}
+
+hideKeyboard() {
+    this.state = {
+        ...this.state,
+        keyboardVisible: false
+    };
+
+    this.emitLayoutChanged();
+}
 }
