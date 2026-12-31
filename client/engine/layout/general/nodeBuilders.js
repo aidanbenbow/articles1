@@ -7,6 +7,7 @@ import { buildDragDropParagraphNode } from "../builders/dragDropParagraphBuilder
 import { buildDynamicSectionNode } from "../builders/dynamicSectionBuilder.js";
 import { buildHorizontalScrollNode } from "../builders/horizontalScrollNodeBuilder.js";
 import { buildImageNode } from "../builders/imageBuilder.js";
+import { buildKeyboardNode } from "../builders/keyboardNodeBuilder.js";
 import { buildLayoutGroup } from "../builders/layoutGroupBuilder.js";
 import { buildLessonHeaderNode } from "../builders/lessonHeaderBuilder.js";
 
@@ -50,4 +51,5 @@ export const nodeBuilders = {
     divider: buildDividerNode,
     image: buildImageNode,
     horizontalScroll: buildHorizontalScrollNode,
+    keyboard: buildKeyboardNode
 };
