@@ -220,9 +220,13 @@ if (dropTarget) {
             !this.pointerState.moved &&
             this.pointerState.target
         ) {
-            await this.interaction.handleTargetNode(
-                this.pointerState.target
-            )
+            const target = this.pointerState.target;
+
+if (target.type === "keyboardKey") {
+    this._handleKeyboardKey(target);
+} else {
+    await this.interaction.handleTargetNode(target);
+}
         }
     } catch (error) {
         console.error('Pointer action failed:', error)
@@ -271,6 +275,37 @@ _resetPointerState(){
 startScrollX: 0,
 horizontalScrollActive: false
     }
+}
+_handleKeyboardKey(key) {
+    const focusedNode = this.engine.context.getFocusedNode?.();
+
+    if (!focusedNode?.stateKey) return;
+
+    if (key.keyAction === "done") {
+        this.engine.context.clearFocusedNode();
+        this.interaction.hideKeyboard();
+        return;
+    }
+
+    const stateKey = focusedNode.stateKey;
+    let value = this.interaction.state[stateKey] ?? "";
+
+    if (key.keyAction === "character") {
+        value += key.value ?? "";
+    } else if (key.keyAction === "space") {
+        value += " ";
+    } else if (key.keyAction === "backspace") {
+        value = value.slice(0, -1);
+    } else {
+        return;
+    }
+
+    focusedNode.value = value;
+    focusedNode.text = focusedNode.inputType === "password"
+        ? "•".repeat(value.length)
+        : value || focusedNode.placeholder;
+
+    this.interaction.setInputValue(stateKey, value);
 }
     _onKeyDown = (event) => {
         if (event.target === this.mobileInput.element) return;
