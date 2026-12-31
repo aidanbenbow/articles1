@@ -2,6 +2,7 @@ import { compileButton } from "./compileButton.js";
 import { compileCard } from "./compileCard.js";
 import { compileDivider } from "./compileDivider.js";
 import { compileImage } from "./compileImage.js";
+import { compileInput } from "./compileInput.js";
 import { compileLayoutGroup } from "./compileLayoutGroup.js";
 import { compileSpacer } from "./compileSpacer.js";
 import { compileText } from "./compileText.js";
@@ -15,7 +16,8 @@ const componentCompilers = {
     grid: compileLayoutGroup,
     image: compileImage,
     spacer: compileSpacer,
-    divider: compileDivider
+    divider: compileDivider,
+    input: compileInput
 };
 
 export function compileComponent(component, context = {}) {
