@@ -16,10 +16,13 @@ this.actionDispatcher = new ActionDispatcher(engine)
             selectedNodeId: null,
             searchTerm: '',
             focusedNodeId: null,
+            keyboardVisible: false,
+keyboardLayout: "text",
             playerName: '',
             email: '',
     password: '',
     confirmationCode: '',
+    
         }
         this.dragManager = new DragManager(engine)
     }
