@@ -28,7 +28,19 @@ attach() {
         this.mobileInput.attach();
 
 this._onInputFocus = node => {
-    this.mobileInput.focus(node);
+    if (node.keyboardMode === "custom") {
+        this.mobileInput.blur();
+
+        const layout =
+            node.inputType === "email" ? "email" :
+            node.inputType === "number" ? "numeric" :
+            "text";
+
+        this.interaction?.showKeyboard(layout);
+    } else {
+        this.interaction?.hideKeyboard();
+        this.mobileInput.focus(node);
+    }
 };
 
 this.engine.on('focusInput', this._onInputFocus);
