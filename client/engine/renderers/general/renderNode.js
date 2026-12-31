@@ -30,6 +30,7 @@ export function renderNode(ctx, node, viewport, context) {
     } finally {
         ctx.restore();
     }
+    return
 } 
 if (node.type === "horizontalScroll" && node.children) {
         const rect = getScreenPosition(node, viewport);

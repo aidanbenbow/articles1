@@ -14,12 +14,10 @@ test("horizontal viewport offset shifts node screen coordinates", () => {
         height: 50
     };
 const rect = getScreenRect(node, { x: 40, y: 20 });
-    assert.deepEqual(rect, {
-    x: 110,
-    y: 60,
-    width: 100,
-    height: 50
-});
+  assert.equal(rect.x, 110);
+assert.equal(rect.y, 60);
+assert.equal(rect.width, 100);
+assert.equal(rect.height, 50);
 
     
 
