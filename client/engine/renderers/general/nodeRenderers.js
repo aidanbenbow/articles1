@@ -53,6 +53,6 @@ export const nodeRenderers = {
     quizOption: renderQuizOption,
     divider: renderDivider,
     image: renderImage,
-    KeyboardEvent: renderKeyboard,
-    KeyboardKeyEvent: renderKeyboardKey
+    keyboard: renderKeyboard,
+keyboardKey: renderKeyboardKey
 }
