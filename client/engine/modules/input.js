@@ -14,6 +14,9 @@ export class Input {
             startX: 0,
 startY: 0,
 moved: false,
+horizontalScroll: null,
+startScrollX: 0,
+horizontalScrollActive: false
         }
         this.selectedNode = null
         this.interaction = null
@@ -71,6 +74,11 @@ if (targetNode?.type === 'button') {
         true
     )
 }
+const horizontalScroll = this._findHorizontalScrollAt(
+    layoutNodes,
+    x,
+    y
+);
     this.pointerState = {
         isDown: true,
         target: targetNode,
@@ -78,7 +86,10 @@ if (targetNode?.type === 'button') {
         y,
         startX: x,
         startY: y,
-        moved: false
+        moved: false,
+        horizontalScroll,
+startScrollX: horizontalScroll?.scrollX ?? 0,
+horizontalScrollActive: false,
     }
    try{
     this.canvas?.setPointerCapture(event.pointerId)
@@ -99,6 +110,45 @@ _onPointerMove = (event) => {
     }
     const dx = x - this.pointerState.startX
     const dy = y - this.pointerState.startY
+
+    const horizontalScroll = this.pointerState.horizontalScroll;
+
+if (
+    horizontalScroll &&
+    (
+        this.pointerState.horizontalScrollActive ||
+        (
+            Math.abs(dx) > 5 &&
+            Math.abs(dx) > Math.abs(dy)
+        )
+    )
+) {
+    this.pointerState.moved = true;
+    this.pointerState.horizontalScrollActive = true;
+
+    const maxScrollX = Math.max(
+        0,
+        horizontalScroll.contentWidth - horizontalScroll.width
+    );
+
+    const nextScrollX = Math.max(
+        0,
+        Math.min(
+            maxScrollX,
+            this.pointerState.startScrollX - dx
+        )
+    );
+
+    if (nextScrollX !== horizontalScroll.scrollX) {
+        horizontalScroll.scrollX = nextScrollX;
+
+        this.engine.emit('layoutChanged', {
+            layout: this.engine.context.getLayout()
+        });
+    }
+
+    return;
+}
 
     if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
         this.pointerState.moved = true
@@ -204,7 +254,10 @@ _resetPointerState(){
         y:0,
         startX:0,
         startY:0,
-        moved:false
+        moved:false,
+        horizontalScroll: null,
+startScrollX: 0,
+horizontalScrollActive: false
     }
 }
     _onKeyDown = (event) => {
@@ -280,6 +333,98 @@ _normalisePointerEvent(event) {
         const y = event.clientY - rect.top
         return { x, y }
     }
+_findHorizontalScrollAt(nodes, x, y) {
+    const viewport = this.engine.context.getViewport();
+    let found = null;
+
+    let rootNodes;
+
+    if (Array.isArray(nodes)) {
+        rootNodes = nodes;
+    } else if (nodes instanceof Map) {
+        rootNodes = [...nodes.values()];
+    } else if (nodes?.layoutNodes instanceof Map) {
+        rootNodes = [...nodes.layoutNodes.values()];
+    } else if (nodes?.layoutNodes) {
+        rootNodes = Array.isArray(nodes.layoutNodes)
+            ? nodes.layoutNodes
+            : Object.values(nodes.layoutNodes);
+    } else {
+        rootNodes = [];
+    }
+
+    const visit = (node, currentViewport, clip) => {
+        if (!node) return;
+
+        const nodeX = node.x - (currentViewport?.x ?? 0);
+        const nodeY =
+            (node.worldY ?? node.y ?? 0) -
+            (currentViewport?.y ?? 0);
+
+        if (
+            clip &&
+            (
+                x < clip.left ||
+                x > clip.right ||
+                y < clip.top ||
+                y > clip.bottom
+            )
+        ) {
+            return;
+        }
+
+        let childViewport = currentViewport;
+        let childClip = clip;
+
+        if (node.type === "horizontalScroll") {
+            const bounds = {
+                left: Math.max(nodeX, clip?.left ?? nodeX),
+                right: Math.min(
+                    nodeX + node.width,
+                    clip?.right ?? nodeX + node.width
+                ),
+                top: Math.max(nodeY, clip?.top ?? nodeY),
+                bottom: Math.min(
+                    nodeY + node.height,
+                    clip?.bottom ?? nodeY + node.height
+                )
+            };
+
+            if (
+                x < bounds.left ||
+                x > bounds.right ||
+                y < bounds.top ||
+                y > bounds.bottom
+            ) {
+                return;
+            }
+
+            found = node;
+            childClip = bounds;
+            childViewport = {
+                ...currentViewport,
+                x: (currentViewport?.x ?? 0) + (node.scrollX ?? 0)
+            };
+        }
+
+        const children = Array.isArray(node.children)
+            ? node.children
+            : node.children
+                ? Object.values(node.children).flat()
+                : [];
+
+        for (const child of children) {
+            visit(child, childViewport, childClip);
+        }
+    };
+
+    for (const node of rootNodes) {
+        visit(node, viewport, null);
+    }
+
+    return found;
+}
+
     hitTest(nodes, x, y) {
 
     const viewport = this.engine.context.getViewport()
