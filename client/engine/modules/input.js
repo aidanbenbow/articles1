@@ -283,11 +283,50 @@ _normalisePointerEvent(event) {
     hitTest(nodes, x, y) {
 
     const viewport = this.engine.context.getViewport()
-const hitNode = (node) => {
+const hitNode = (node, currentViewport = viewport, clip = null) => {
 
     if(!node) return null
-        const nodeY =  (node.worldY ?? node.y ?? 0) - viewport.y;
+     const nodeX = node.x - (currentViewport?.x ?? 0);
+        const nodeY =  (node.worldY ?? node.y ?? 0) - (currentViewport?.y ?? 0);
 
+// Ignore anything outside an inherited clipping region.
+    if (
+        clip &&
+        (
+            x < clip.left ||
+            x > clip.right ||
+            y < clip.top ||
+            y > clip.bottom
+        )
+    ) {
+        return null;
+    }
+
+let childViewport = currentViewport;
+    let childClip = clip;
+if (node.type === "horizontalScroll") {
+        const bounds = {
+            left: Math.max(nodeX, clip?.left ?? nodeX),
+            right: Math.min(nodeX + node.width, clip?.right ?? nodeX + node.width),
+            top: Math.max(nodeY, clip?.top ?? nodeY),
+            bottom: Math.min(nodeY + node.height, clip?.bottom ?? nodeY + node.height)
+        };
+         // Children must only receive hits inside the scroll viewport.
+        if (
+            x < bounds.left ||
+            x > bounds.right ||
+            y < bounds.top ||
+            y > bounds.bottom
+        ) {
+            return null;
+        }
+
+        childClip = bounds;
+        childViewport = {
+            ...currentViewport,
+            x: (currentViewport?.x ?? 0) + (node.scrollX ?? 0)
+        };
+    }
         // Children should get first chance to handle the click.
         if (node.children) {
             const children = Array.isArray(node.children)
@@ -296,7 +335,7 @@ const hitNode = (node) => {
 
             // Reverse order so visually topmost/later children win.
             for (let i = children.length - 1; i >= 0; i--) {
-                const hit = hitNode(children[i]);
+                const hit = hitNode(children[i], currentViewport, clip);
 
                 if (hit) {
                     return hit;
@@ -314,16 +353,16 @@ const hitNode = (node) => {
         }
 
         if (
-            x >= node.x &&
-            x <= node.x + node.width &&
-            y >= nodeY &&
-            y <= nodeY + node.height
-        ) {
-       
-            return node;
-        }
+        x >= nodeX &&
+        x <= nodeX + node.width &&
+        y >= nodeY &&
+        y <= nodeY + node.height
+    ) {
+        return node;
+    }
 
-        return null;}
+        return null
+    }
        let rootNodes
 
         if (Array.isArray(nodes)) {
@@ -349,8 +388,7 @@ const hitNode = (node) => {
         ) {
     
 
-            const hit =
-                hitNode(rootNodes[i])
+            const hit = hitNode(rootNodes[i], viewport, null);
 
             if (hit) {
                 return hit
