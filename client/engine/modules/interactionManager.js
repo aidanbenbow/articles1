@@ -69,6 +69,23 @@ setConfirmationCode(value = '') {
     this.state = { ...this.state, confirmationCode: value };
     this.emitLayoutChanged();
 }
+setInputValue(stateKey, value = '') {
+    if (!Object.prototype.hasOwnProperty.call(this.state, stateKey)) {
+        return;
+    }
+
+    if (stateKey === 'searchTerm') {
+        this.setSearchTerm(value);
+        return;
+    }
+
+    this.state = {
+        ...this.state,
+        [stateKey]: value
+    };
+
+    this.emitLayoutChanged();
+}
 getFocusedNode() {
     return this.engine.context.getFocusedNode?.() ?? null;
 }
