@@ -38,23 +38,22 @@ export class MobileTextInput {
 const node = this.activeNode;
 const interaction = this.engine.context.getInteractionManager();
             node.value = value;
-            if (node.type === 'passwordInput') {
-                node.text = '•'.repeat(value.length);
-            } else {
-                node.text = value;
-            }
-const setters = {
-                nameInput: 'setPlayerName',
-                emailInput: 'setEmail',
-                passwordInput: 'setPassword',
-                confirmationCodeInput: 'setConfirmationCode',
-            };
+            if (node.type === 'input' && node.stateKey) {
+    interaction?.setInputValue(node.stateKey, value);
+} else {
+    const setters = {
+        nameInput: 'setPlayerName',
+        emailInput: 'setEmail',
+        passwordInput: 'setPassword',
+        confirmationCodeInput: 'setConfirmationCode',
+    };
 
-            const setter = setters[node.type];
+    const setter = setters[node.type];
 
-            if (setter) {
-                interaction?.[setter]?.(value);
-            }
+    if (setter) {
+        interaction?.[setter]?.(value);
+    }
+}
         });
 
         input.addEventListener('keydown', (event) => {
@@ -79,15 +78,26 @@ const values = {
             confirmationCodeInput: state.confirmationCode,
         };
         const inputTypes = {
-        nameInput: 'text',
-        emailInput: 'email',
-        passwordInput: 'password',
-        confirmationCodeInput: 'text',
-    };
-    this.element.type = inputTypes[node.type] ?? 'text';
-    this.element.inputMode =
-        node.type === 'confirmationCodeInput' ? 'numeric' : 'text';
-         this.element.value = values[node.type] ?? node.value ?? '';
+    nameInput: 'text',
+    emailInput: 'email',
+    passwordInput: 'password',
+    confirmationCodeInput: 'text',
+};
+
+this.element.type =
+    node.type === 'input'
+        ? node.inputType ?? 'text'
+        : inputTypes[node.type] ?? 'text';
+
+this.element.inputMode =
+    node.type === 'input'
+        ? (node.inputType === 'number' ? 'numeric' : 'text')
+        : (node.type === 'confirmationCodeInput' ? 'numeric' : 'text');
+
+this.element.value =
+    node.type === 'input'
+        ? state[node.stateKey] ?? node.value ?? ''
+        : values[node.type] ?? node.value ?? '';
 
         // Keep focus directly inside the user's tap interaction.
         this.element.focus({ preventScroll: true });
