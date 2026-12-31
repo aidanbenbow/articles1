@@ -60,7 +60,7 @@ const width = resolve( config.width, Math.min(inputLayout.width, contentWidth ??
 
         inputType: config.inputType ?? "text",
 stateKey,
-
+keyboardMode: config.keyboardMode ?? "native",
         text: type === "passwordInput"
             ? "•".repeat(value.length)
             : value || placeholder,
