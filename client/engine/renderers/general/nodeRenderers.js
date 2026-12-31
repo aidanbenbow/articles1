@@ -21,6 +21,10 @@ import { renderLessonHeader } from "../renderLessonHeader.js";
 import { renderSurveyOption } from "../survey/surveyOption.js";
 import { renderSurvey } from "../survey/surveyRenderer.js";
 import { renderText } from "../TextRenderer.js";
+import {
+    renderKeyboard,
+    renderKeyboardKey
+} from "../keyboardRenderer.js";
 
 export const nodeRenderers = {
     text: renderText,
@@ -49,4 +53,6 @@ export const nodeRenderers = {
     quizOption: renderQuizOption,
     divider: renderDivider,
     image: renderImage,
+    KeyboardEvent: renderKeyboard,
+    KeyboardKeyEvent: renderKeyboardKey
 }
