@@ -24,16 +24,17 @@ const type = config.type ?? "nameInput";
         confirmationCodeInput: "confirmationCode"
     };
 
-    const stateKey = stateKeys[type];
-    const value = stateKey
-        ? interaction?.[stateKey] ?? ""
-        : "";
+    const stateKey = config.stateKey ?? stateKeys[type];
+const value = stateKey
+    ? interaction?.[stateKey] ?? config.value ?? ""
+    : resolve(config.value, "");
 
     const defaultPlaceholders = {
         nameInput: "Enter your name...",
         emailInput: "Enter your email...",
         passwordInput: "Enter your password...",
-        confirmationCodeInput: "Enter verification code..."
+        confirmationCodeInput: "Enter verification code...",
+        input: "Enter text..."
     };
 
     const placeholder = resolve(
@@ -56,6 +57,9 @@ const width = resolve( config.width, Math.min(inputLayout.width, contentWidth ??
         width,
         height,
         color: resolve(config.color, "#ffffff"),
+
+        inputType: config.inputType ?? "text",
+stateKey,
 
         text: type === "passwordInput"
             ? "•".repeat(value.length)
