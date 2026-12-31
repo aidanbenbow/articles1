@@ -30,9 +30,35 @@ export function renderNode(ctx, node, viewport, context) {
     } finally {
         ctx.restore();
     }
-} else {
+} 
+if (node.type === "horizontalScroll" && node.children) {
+        const rect = getScreenPosition(node, viewport);
+
+        const childViewport = {
+            ...viewport,
+            x: (viewport?.x ?? 0) + (node.scrollX ?? 0)
+        };
+
+        ctx.save();
+
+        try {
+            ctx.beginPath();
+            ctx.rect(rect.x, rect.y, node.width, node.height);
+            ctx.clip();
+
+            renderNodeChildren(
+                ctx,
+                node,
+                childViewport,
+                context
+            );
+        } finally {
+            ctx.restore();
+        }
+return;
+    }
+
     renderNodeChildren(ctx, node, viewport, context);
-}
 }
 
 function renderNodeChildren(ctx, node, viewport, context) {
