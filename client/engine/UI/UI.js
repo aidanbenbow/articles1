@@ -11,4 +11,5 @@ export const UI = {
   spacer: (props = {}) => createComponent("spacer", props),
     divider: (props = {}) => createComponent("divider", props),
     input: (props = {}) => createComponent("input", props),
+    keyboard: (props = {}) => createComponent("keyboard", props),
 };
