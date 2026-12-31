@@ -335,7 +335,7 @@ if (node.type === "horizontalScroll") {
 
             // Reverse order so visually topmost/later children win.
             for (let i = children.length - 1; i >= 0; i--) {
-                const hit = hitNode(children[i], currentViewport, clip);
+                const hit = hitNode(children[i], childViewport, childClip);
 
                 if (hit) {
                     return hit;
