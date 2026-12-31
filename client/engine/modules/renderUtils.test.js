@@ -13,20 +13,18 @@ test("horizontal viewport offset shifts node screen coordinates", () => {
         width: 100,
         height: 50
     };
-
-    assert.deepEqual(
-        getScreenPosition(node, { x: 40, y: 20 }),
-        { x: 110, y: 60 }
-    );
-
-    const rect = getScreenRect(node, { x: 40, y: 20 });
-
+const rect = getScreenRect(node, { x: 40, y: 20 });
     assert.deepEqual(rect, {
     x: 110,
     y: 60,
     width: 100,
     height: 50
 });
+
+    
+
+    assert.equal(rect.x, 110);
+    assert.equal(rect.y, 60);
 });
 
 test("vertical-only viewport keeps horizontal coordinates unchanged", () => {

@@ -19,7 +19,7 @@ function resolveScrollY(viewportOrScrollY) {
 export function getScreenRect(node, viewportOrScrollY) {
     const scrollY = resolveScrollY(viewportOrScrollY)
     return {
-        x: node.x,
+        x: node.x-(viewportOrScrollY?.x || 0),
         y: node.worldY - scrollY,
         width: node.width,
         height: node.height,
