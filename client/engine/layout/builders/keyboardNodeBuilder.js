@@ -3,6 +3,11 @@ import { createBaseNode } from "../nodeFactories/baseNode.js";
 import { resolveValue } from "./resolveValue.js";
 
 export function buildKeyboardNode(config, context) {
+    const interaction = context.getInteractionState?.();
+
+if (!interaction?.keyboardVisible) {
+    return null;
+}
     const width =
         resolveValue(config.width, context) ??
         context.contentWidth;
