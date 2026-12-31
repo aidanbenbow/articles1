@@ -9,5 +9,6 @@ export const UI = {
   grid: (props = {}) => createComponent("grid", props),
   image: (props = {}) => createComponent("image", props),
   spacer: (props = {}) => createComponent("spacer", props),
-    divider: (props = {}) => createComponent("divider", props)
+    divider: (props = {}) => createComponent("divider", props),
+    input: (props = {}) => createComponent("input", props),
 };
