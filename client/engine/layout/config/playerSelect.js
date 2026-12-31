@@ -35,7 +35,16 @@ export const PLAYER_SELECT_LAYOUT = {
                 color: 'muted',
                 value: 'Choose a topic and continue your learning journey.'
             },
-            ...categories,
+            {
+            id: 'category-scroll',
+            type: 'horizontalScroll',
+            height: 220,
+            gap: 12,
+            children: categories.map(category => ({
+                ...category,
+                width: 260
+            }))
+        },
             {
                 id: 'analytics-button',
                 type: 'button',
