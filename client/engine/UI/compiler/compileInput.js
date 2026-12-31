@@ -17,6 +17,7 @@ export function compileInput(component) {
         visible: props.visible ?? true,
         x: props.x,
         worldY: props.y ?? props.worldY,
-        owner: props.owner
+        owner: props.owner,
+        keyboardMode: props.keyboardMode ?? "native",
     };
 }
