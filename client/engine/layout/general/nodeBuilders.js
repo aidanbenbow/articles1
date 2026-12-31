@@ -31,6 +31,7 @@ export const nodeBuilders = {
     nameInput: buildNameInputNode,
     emailInput: buildNameInputNode,
     passwordInput: buildNameInputNode,
+    input: buildNameInputNode,
     confirmationCodeInput: buildNameInputNode,
     card: buildCardNode,
     layoutGroup: buildLayoutGroup,
