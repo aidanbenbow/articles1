@@ -251,7 +251,7 @@ if (target.type === "keyboardKey") {
     }
 }
 _onPointerCancel = () => {
-    console.log('POINTER CANCEL:', this.pointerState)
+    
     const target = this.pointerState.target
 
     if (target?.type === 'button') {
