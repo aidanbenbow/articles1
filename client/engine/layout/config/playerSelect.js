@@ -2,6 +2,7 @@ import {
    
     getWelcomeTitle
 } from "../../helpers/homeText.js";
+import { UI } from "../../UI/UI.js";
 import { categoryCardsLayout } from "../createLayouts/categoryNodeCard.js";
 import { playerStatsCardLayout } from "../createLayouts/playerStatsCard.js";
 
@@ -19,14 +20,13 @@ export const PLAYER_SELECT_LAYOUT = {
                 color: 'heading',
                 value: getWelcomeTitle
             },
-                    {
-    id: "keyboard-test-input",
-    type: "input",
+    UI.input({
+    id: "category-search",
     stateKey: "searchTerm",
-    placeholder: "Test the custom keyboard...",
+    placeholder: "Search topics...",
     keyboardMode: "custom",
     inputType: "text"
-},
+}),
             stats,
             
            {
