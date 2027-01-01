@@ -34,6 +34,16 @@ this.analyticsLoadedFor = new Set()
 
         this.layoutArticles();
     })
+    
+);
+this._unsubscribe.push(
+    this.engine.on('searchChanged', () => {
+        const screen = this.engine.context.app?.getState()?.screen;
+
+        if (screen !== 'playerSelect') return;
+
+        this.layoutArticles();
+    })
 );
     }
     contextExports() {
@@ -87,12 +97,14 @@ analytics: new AnalyticsScreen(this.engine, this.layout),
 const appState = this.engine.context.app.getState()
 
 this.clearScreenLayout()
-
+const interactionState =
+    this.engine.context.getInteractionManager().getInteractionState();
 const context = {
     layout: this.layout,
     engine: this.engine,
     articleNodes,
-    appState
+    appState,
+    searchTerm: interactionState.searchTerm??'',
 }
 
 const screen = this.screens[appState.screen]
