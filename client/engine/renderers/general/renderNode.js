@@ -3,7 +3,12 @@ import { nodeRenderers } from "./nodeRenderers.js"
 
 export function renderNode(ctx, node, viewport, context) {
     if (!node) return
-
+    if (
+        node.type === "keyboard" &&
+        !context.interactionState?.keyboardVisible
+    ) {
+        return;
+    }
     const renderer = nodeRenderers[node.type]
 
     if (renderer) {
