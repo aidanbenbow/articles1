@@ -11,7 +11,7 @@ export class PlayerSelectLayout extends BaseScreenLayout {
     }
 
     build(context) {
-        const {appState } = context
+        const {appState, searchTerm='' } = context
       const lessonDataService =
             this.engine.context.getLessonDataService?.()
 
@@ -25,6 +25,14 @@ export class PlayerSelectLayout extends BaseScreenLayout {
     groupedLessons,
     categoryStats
   );
+  const query = searchTerm.trim().toLowerCase();
+
+const filteredCategories = query
+    ? categories.filter(({ category, metadata }) =>
+        category.toLowerCase().includes(query) ||
+        (metadata.description ?? '').toLowerCase().includes(query)
+    )
+    : categories;
         const userId = appState?.user?.id
         const playerStats = this.engine.context.getPlayerStats(userId) || {}
     const availableLessons =
@@ -43,10 +51,9 @@ const displayStats = {
 };
         this.compile(PLAYER_SELECT_LAYOUT, {
             ...context,
-            categories,
-        playerStats: displayStats,
-            appState,
-            
+            categories: filteredCategories,
+            playerStats: displayStats,
+            appState
         })
     }
 }
