@@ -19,7 +19,14 @@ export const PLAYER_SELECT_LAYOUT = {
                 color: 'heading',
                 value: getWelcomeTitle
             },
-            
+                    {
+    id: "keyboard-test-input",
+    type: "input",
+    stateKey: "searchTerm",
+    placeholder: "Test the custom keyboard...",
+    keyboardMode: "custom",
+    inputType: "text"
+},
             stats,
             
            {
@@ -53,14 +60,7 @@ export const PLAYER_SELECT_LAYOUT = {
                 action: 'openAnalytics',
                 text: '📊 View Learning Analytics'
             },
-            {
-    id: "keyboard-test-input",
-    type: "input",
-    stateKey: "searchTerm",
-    placeholder: "Test the custom keyboard...",
-    keyboardMode: "custom",
-    inputType: "text"
-},
+    
 {
     id: "app-keyboard",
     type: "keyboard",
