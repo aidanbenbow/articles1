@@ -184,7 +184,7 @@ showKeyboard(layout = "text") {
         keyboardVisible: true,
         keyboardLayout: layout
     };
-console.log("CUSTOM KEYBOARD STATE:", this.state.keyboardVisible);
+
     this.emitLayoutChanged();
 }
 
