@@ -18,9 +18,13 @@ if (!interaction?.keyboardVisible) {
         resolveValue(config.height, context) ?? 190;
 
     const x = context.contentX ?? context.metrics.padding;
-    const worldY = context.currentY;
-    const gap = config.gap ?? 6;
-    const keyHeight = config.keySize ?? 38;
+    const worldY =
+    context.engine.context.getScroll() +
+    context.metrics.screenHeight -
+    height;
+
+const gap = config.gap ?? 4;
+const keyHeight = config.keySize ?? 28;
 
     const rows = [
         ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
@@ -96,6 +100,6 @@ if (!interaction?.keyboardVisible) {
 
     return {
         node,
-        currentY: worldY + height
+       currentY: context.currentY
     };
 }
