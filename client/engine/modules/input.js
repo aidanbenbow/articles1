@@ -479,6 +479,13 @@ _findHorizontalScrollAt(nodes, x, y) {
 const hitNode = (node, currentViewport = viewport, clip = null) => {
 
     if(!node) return null
+if (
+    node.type === "keyboard" &&
+    !this.interaction?.getInteractionState()?.keyboardVisible
+) {
+    return null;
+}
+
      const nodeX = node.x - (currentViewport?.x ?? 0);
         const nodeY =  (node.worldY ?? node.y ?? 0) - (currentViewport?.y ?? 0);
 
