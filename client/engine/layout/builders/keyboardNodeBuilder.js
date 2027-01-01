@@ -7,9 +7,6 @@ export function buildKeyboardNode(config, context) {
     .getInteractionManager()
     .getInteractionState();
 
-if (!interaction?.keyboardVisible) {
-    return null;
-}
     const width =
         resolveValue(config.width, context) ??
         context.contentWidth;
