@@ -178,12 +178,13 @@ completeDrop(target) {
 }
 
 showKeyboard(layout = "text") {
+
     this.state = {
         ...this.state,
         keyboardVisible: true,
         keyboardLayout: layout
     };
-
+console.log("CUSTOM KEYBOARD STATE:", this.state.keyboardVisible);
     this.emitLayoutChanged();
 }
 

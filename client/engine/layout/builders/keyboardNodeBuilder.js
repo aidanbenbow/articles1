@@ -3,7 +3,9 @@ import { createBaseNode } from "../nodeFactories/baseNode.js";
 import { resolveValue } from "./resolveValue.js";
 
 export function buildKeyboardNode(config, context) {
-    const interaction = context.getInteractionState?.();
+    const interaction = context.engine.context
+    .getInteractionManager()
+    .getInteractionState();
 
 if (!interaction?.keyboardVisible) {
     return null;

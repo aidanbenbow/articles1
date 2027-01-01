@@ -28,6 +28,7 @@ attach() {
         this.mobileInput.attach();
 
 this._onInputFocus = node => {
+    console.log("INPUT FOCUS:", node.id, node.keyboardMode);
     if (node.keyboardMode === "custom") {
         this.mobileInput.blur();
 
