@@ -1,6 +1,7 @@
 import { compileButton } from "./compileButton.js";
 import { compileCard } from "./compileCard.js";
 import { compileDivider } from "./compileDivider.js";
+import { compileHorizontalScroll } from "./compileHorizontalScroll.js";
 import { compileImage } from "./compileImage.js";
 import { compileInput } from "./compileInput.js";
 import { compileKeyboard } from "./compileKeyboard.js";
@@ -20,6 +21,7 @@ const componentCompilers = {
     divider: compileDivider,
     input: compileInput,
     keyboard: compileKeyboard,
+    horizontalScroll: compileHorizontalScroll,
 };
 
 export function compileComponent(component, context = {}) {
