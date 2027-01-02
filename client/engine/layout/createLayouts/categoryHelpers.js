@@ -38,3 +38,22 @@ export function prepareCategories(
             return b.popularity - a.popularity;
         });
 }
+
+export function getSuggestedCategories(categories, limit = 3) {
+    const inProgress = categories.filter(
+        category =>
+            category.completedLessons > 0 &&
+            !category.completed
+    );
+
+    const notStarted = categories.filter(
+        category =>
+            category.completedLessons === 0 &&
+            !category.completed
+    );
+
+    return [
+        ...inProgress,
+        ...notStarted
+    ].slice(0, limit);
+}
