@@ -1,7 +1,7 @@
 
 
 import { PLAYER_SELECT_LAYOUT } from "../config/playerSelect.js"
-import { prepareCategories } from "../createLayouts/categoryHelpers.js"
+import { getSuggestedCategories, prepareCategories } from "../createLayouts/categoryHelpers.js"
 import { BaseScreenLayout } from "./basicScreenLayout.js"
 
 export class PlayerSelectLayout extends BaseScreenLayout {
@@ -32,6 +32,8 @@ const filteredCategories = query
         category.toLowerCase().includes(query)
     )
     : categories;
+    const suggestedCategories =
+    getSuggestedCategories(categories);
         const userId = appState?.user?.id
         const playerStats = this.engine.context.getPlayerStats(userId) || {}
     const availableLessons =
