@@ -1,6 +1,6 @@
 export const categoryCardsLayout = (context) => {
     const categories = context.categories ?? [];
-
+const idPrefix = context.idPrefix ?? "category";
     return categories.map((categoryData) => {
         const {
             category,
@@ -14,7 +14,7 @@ export const categoryCardsLayout = (context) => {
         const borderColor = completed ? '#bbf7d0' : '#e5e7eb';
 
         return {
-            id: `category-card-${category}`,
+            id: `${idPrefix}-card-${category}`,
             type: 'card',
             kind: 'categoryCard',
             padding: 12,
@@ -34,7 +34,7 @@ export const categoryCardsLayout = (context) => {
             },
             children: [
                 {
-                    id: `category-heading-row-${category}`,
+                    id: `${idPrefix}-heading-row-${category}`,
                     type: 'card',
                     padding: 0,
                     style: {
@@ -50,7 +50,7 @@ export const categoryCardsLayout = (context) => {
                     },
                     children: [
                         {
-                            id: `category-icon-${category}`,
+                            id: `${idPrefix}-icon-${category}`,
                             type: 'text',
                             width: 30,
                             typography: 'categoryTitle',
@@ -58,7 +58,7 @@ export const categoryCardsLayout = (context) => {
                             value: metadata.icon
                         },
                         {
-                            id: `category-title-${category}`,
+                            id: `${idPrefix}-title-${category}`,
                             type: 'text',
                             typography: 'categoryTitle',
                             color: 'heading',
@@ -67,7 +67,7 @@ export const categoryCardsLayout = (context) => {
                     ]
                 },
                 ...(metadata.description ? [{
-                    id: `category-description-${category}`,
+                    id: `${idPrefix}-description-${category}`,
                     type: 'text',
                     typography: 'categoryDescription',
                     paragraphGap: 1,
@@ -75,7 +75,7 @@ export const categoryCardsLayout = (context) => {
                     value: metadata.description
                 }] : []),
                 {
-                    id: `category-footer-${category}`,
+                    id: `${idPrefix}-footer-${category}`,
                     type: 'card',
                     padding: 0,
                     style: {
@@ -92,14 +92,14 @@ export const categoryCardsLayout = (context) => {
                     },
                     children: [
                         {
-                            id: `category-progress-${category}`,
+                            id: `${idPrefix}-progress-${category}`,
                             type: 'text',
                             typography: 'categoryMeta',
                             color: 'muted',
                             value: `${completedLessons}/${totalLessons} completed`
                         },
                         {
-                            id: `category-button-${category}`,
+                            id: `${idPrefix}-button-${category}`,
                             type: 'button',
                             kind: 'lessonOption',
                             action: 'openCategory',
