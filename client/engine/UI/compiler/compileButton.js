@@ -16,6 +16,7 @@ export function compileButton(component) {
         x: props.x,
         worldY: props.y ?? props.worldY,
         metadata: props.metadata,
+        category: props.category,
         
     };
 
