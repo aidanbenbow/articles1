@@ -15,7 +15,10 @@ export function buildNameInputNode(config, context) {
     const resolve = (value, fallback = null) =>
         resolveValue(value, context) ?? fallback;
 const type = config.type ?? "nameInput";
-    const interaction = context.getInteractionState?.();
+    const interaction =
+    context.engine.context
+        .getInteractionManager()
+        .getInteractionState();
 
     const stateKeys = {
         nameInput: "playerName",
