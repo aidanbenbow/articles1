@@ -1,6 +1,10 @@
+
+import { UI } from "../../UI/UI.js";
+
 export const categoryCardsLayout = (context) => {
     const categories = context.categories ?? [];
-const idPrefix = context.idPrefix ?? "category";
+    const idPrefix = context.idPrefix ?? "category";
+
     return categories.map((categoryData) => {
         const {
             category,
@@ -10,13 +14,12 @@ const idPrefix = context.idPrefix ?? "category";
             totalLessons
         } = categoryData;
 
-        const surface = completed ? '#f0fdf4' : '#ffffff';
-        const borderColor = completed ? '#bbf7d0' : '#e5e7eb';
+        const surface = completed ? "#f0fdf4" : "#ffffff";
+        const borderColor = completed ? "#bbf7d0" : "#e5e7eb";
 
-        return {
+        return UI.card({
             id: `${idPrefix}-card-${category}`,
-            type: 'card',
-            kind: 'categoryCard',
+            kind: "categoryCard",
             padding: 12,
             style: {
                 card: {
@@ -28,91 +31,60 @@ const idPrefix = context.idPrefix ?? "category";
                     shadowOffsetY: 0
                 }
             },
-            layout: {
-                type: 'vertical',
-                gap: 5
-            },
             children: [
-                {
+                UI.row({
                     id: `${idPrefix}-heading-row-${category}`,
-                    type: 'card',
-                    padding: 0,
-                    style: {
-                        card: {
-                            surface,
-                            borderWidth: 0,
-                            radius: 0
-                        }
-                    },
-                    layout: {
-                        type: 'horizontal',
-                        gap: 8
-                    },
+                    gap: 8,
                     children: [
-                        {
+                        UI.text({
                             id: `${idPrefix}-icon-${category}`,
-                            type: 'text',
                             width: 30,
-                            typography: 'categoryTitle',
-                            color: 'heading',
+                            typography: "categoryTitle",
+                            color: "heading",
                             value: metadata.icon
-                        },
-                        {
+                        }),
+                        UI.text({
                             id: `${idPrefix}-title-${category}`,
-                            type: 'text',
-                            typography: 'categoryTitle',
-                            color: 'heading',
+                            typography: "categoryTitle",
+                            color: "heading",
                             value: category
-                        }
+                        })
                     ]
-                },
-                ...(metadata.description ? [{
-                    id: `${idPrefix}-description-${category}`,
-                    type: 'text',
-                    typography: 'categoryDescription',
-                    paragraphGap: 1,
-                    color: 'text',
-                    value: metadata.description
-                }] : []),
-                {
+                }),
+
+                ...(metadata.description ? [
+                    UI.text({
+                        id: `${idPrefix}-description-${category}`,
+                        typography: "categoryDescription",
+                        paragraphGap: 1,
+                        color: "text",
+                        value: metadata.description
+                    })
+                ] : []),
+
+                UI.row({
                     id: `${idPrefix}-footer-${category}`,
-                    type: 'card',
-                    padding: 0,
-                    style: {
-                        card: {
-                            surface,
-                            borderWidth: 0,
-                            radius: 0
-                        }
-                    },
-                    layout: {
-                        type: 'horizontal',
-                        gap: 8,
-                        wrap: true
-                    },
+                    gap: 8,
+                    wrap: true,
                     children: [
-                        {
+                        UI.text({
                             id: `${idPrefix}-progress-${category}`,
-                            type: 'text',
-                            typography: 'categoryMeta',
-                            color: 'muted',
+                            typography: "categoryMeta",
+                            color: "muted",
                             value: `${completedLessons}/${totalLessons} completed`
-                        },
-                        {
+                        }),
+                        UI.button({
                             id: `${idPrefix}-button-${category}`,
-                            type: 'button',
-                            kind: 'lessonOption',
-                            action: 'openCategory',
+                            kind: "lessonOption",
+                            action: "openCategory",
                             category,
                             width: 150,
                             height: 36,
-                            text: completed
-                                ? 'Review →'
-                                : 'Explore →'
-                        }
+                            text: completed ? "Review →" : "Explore →"
+                        })
                     ]
-                }
+                })
             ]
-        };
+        });
     });
 };
