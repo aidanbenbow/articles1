@@ -12,6 +12,10 @@ export const PLAYER_SELECT_LAYOUT = {
     nodes: (context) => {
         const stats = playerStatsCardLayout(context);
         const categories = categoryCardsLayout(context)
+        const suggestedCards = categoryCardsLayout({
+    categories: context.suggestedCategories ?? [],
+    idPrefix: "suggested"
+});
         return [
             {
                 id: 'title',

@@ -12,4 +12,6 @@ export const UI = {
     divider: (props = {}) => createComponent("divider", props),
     input: (props = {}) => createComponent("input", props),
     keyboard: (props = {}) => createComponent("keyboard", props),
+    horizontalScroll: (props = {}) =>
+    createComponent("horizontalScroll", props),
 };
