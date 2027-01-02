@@ -28,9 +28,8 @@ export class PlayerSelectLayout extends BaseScreenLayout {
   const query = searchTerm.trim().toLowerCase();
 
 const filteredCategories = query
-    ? categories.filter(({ category, metadata }) =>
-        category.toLowerCase().includes(query) ||
-        (metadata.description ?? '').toLowerCase().includes(query)
+    ? categories.filter(({ category }) =>
+        category.toLowerCase().includes(query)
     )
     : categories;
         const userId = appState?.user?.id
