@@ -53,6 +53,7 @@ const displayStats = {
         this.compile(PLAYER_SELECT_LAYOUT, {
             ...context,
             categories: filteredCategories,
+            suggestedCategories,
             playerStats: displayStats,
             appState
         })
